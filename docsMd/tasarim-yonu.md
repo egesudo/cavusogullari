@@ -197,7 +197,7 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 | 9 | Nasıl sipariş verilir | 3 adım yatay | Dikey | ikonlar | A14 |
 | 10 | **Konum ve saat** | Sol kart (adres, tel, yol tarifi), sağda harita kapağı üzerinde D2'den kırpılmış cephe, asılı AÇIĞIZ/KAPALI | Dikey akış | D2 | A12 |
 | 11 | SSS | Akordeon | Aynı | metin | yok |
-| 12 | Footer | Üstünde altın "pasta… baklava… fırın…" şeridi, yasal bilgiler | Aynı | metin | A3 |
+| 12 | Footer | Altın "pasta ◆ baklava ◆ fırın", çevresinde renkli çay, baklava, pasta dilimi ve kurabiye (`Treats.tsx`); zeminde silik baklava dilimleri, altta tepsi desenli büyük "Çavuşoğulları" | Çizimler tek sıra ve bölüm yanlarında | `baklava-desen.svg`, `baklava-tepsi.svg` | A3, A9 |
 
 Kategori sayfalarında başlık bandı: kategori adı + dilim deseni; Baklava sayfasında V1'den kırpılmış bant.
 

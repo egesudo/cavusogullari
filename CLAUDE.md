@@ -36,5 +36,6 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Açılış ekranı: `components/Splash.tsx` + `public/acilis.js` (karar, ilk kareden önce) + `index.css` (süre ve hareket). Ana sayfada, sekme başına bir kez. Denemek için yeni sekme aç.
 - Özel gün pastası ve Hikâyemiz sayfalarına işletmeden teyit edilmemiş bilgi (usta adı, aile hikâyesi, hazırlık süresi, fiyat) YAZILMAZ. Teyitli: kuruluş 1985; doğum günü, nişan, düğün pastası yapılıyor.
 - Dükkândan kareler: fotoğrafların üstüne ve büyüyen pencereye yazı KONMAZ (kullanıcı kararı), `shots.json` `title` yalnızca ekran okuyucu içindir. Saçılma yerleri `index.css` `.baski:nth-child` içinde, kare eklenince oraya da yer yazılır.
+- Renkli pastane çizimleri `components/Treats.tsx` içinde (footer). Süstür, `aria-hidden` kalır, yazının üstüne binmez.
 - Site PWA: `scripts/sw.js` derlemede `dist/sw.js` olur. Sayfalar önce ağdan gelir, kayıtlı kopya yalnızca internetsizken. Manifest `npm run share` ile yazılır, elle düzenleme.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

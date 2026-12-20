@@ -552,3 +552,16 @@ g:nth-of-type(9) > .acilis-oge > * {
     transition: rotate var(--dur-base) var(--ease-out), scale var(--dur-base) var(--ease-out);
   }
 }
+
+/* Footer: zeminde baklava dilimi çizimleri, altta tepsi dolusu dilimle yazılmış ad */
+.baklava-desen {
+  background: url('/images/baklava-desen.svg') center top / 200px;
+}
+.baklava-yazi {
+  padding-bottom: 0.12em;
+  font-size: min(12.7vw, 10rem);
+  letter-spacing: -0.02em;
+  color: transparent;
+  background: url('/images/baklava-tepsi.svg') center / clamp(16px, 2.6vw, 32px);
+  background-clip: text;
+}

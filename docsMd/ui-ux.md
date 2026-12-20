@@ -45,7 +45,7 @@ Güncel palet, gerekçesi ve kontrastlar: `tasarim-yonu.md` §4. Tek kaynak `src
 8. **Nasıl sipariş verilir:** 3 adım (Seç → Sepete ekle → WhatsApp'ta onayla)
 9. **Konum ve saatler:** harita kapağı, adres, telefon, yol tarifi
 10. **SSS:** 6–8 kısa soru
-11. **Footer:** adres, saat, yasal bağlantılar, ticari unvan/vergi no
+11. **Footer:** WhatsApp düğmesi, iki adresin açık/kapalı durumu, adres, saat, yasal bağlantılar, ticari unvan/vergi no
 
 ### Hero başlık adayları (seçim bekliyor)
 
