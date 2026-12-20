@@ -19,7 +19,7 @@ const font = (f) => embed(`fonts/${f}`, 'font/woff2')
 const [serif, serifExt, sans, sansExt, logo, pattern] = await Promise.all([
   font('fraunces-latin-wght-normal.woff2'), font('fraunces-latin-ext-wght-normal.woff2'),
   font('figtree-latin-wght-normal.woff2'), font('figtree-latin-ext-wght-normal.woff2'),
-  embed('favicon.svg', 'image/svg+xml'), embed('images/dilim-desen.svg', 'image/svg+xml'),
+  embed('images/logo-800.webp', 'image/webp'), embed('images/dilim-desen.svg', 'image/svg+xml'),
 ])
 const tokens = await readFile(join(root, 'src', 'styles', 'tokens.css'), 'utf8')
 const color = (name) => {
@@ -46,10 +46,10 @@ await Promise.all(
       i{position:absolute;inset:0;background:${color('altin-500')};opacity:.15;mask:url(${pattern}) center/64px 80px}
       main{position:relative;display:flex;align-items:center;justify-content:space-between;height:630px;padding:0 80px}
       h1{font:600 ${title.length > 18 ? 76 : 92}px/1.08 S;color:${color('altin-300')};max-width:600px}p{margin-top:28px}
-      header{display:flex;align-items:center;gap:20px;font:600 34px S;margin-bottom:44px}header img{width:72px}
+      header{display:flex;align-items:center;gap:20px;margin-bottom:36px}header img{display:block;width:250px;padding:14px 20px;border-radius:20px;background:#fff;box-sizing:content-box}
       .k{width:384px;height:512px;object-fit:cover;border-radius:50% 50% 20px 20px/37.5% 37.5% 20px 20px;border:3px solid ${color('altin-500')}}
-    b{position:absolute;inset:auto 0 0;height:18px;background:linear-gradient(${color('kirmizi-600')} 0 6px,#fff 6px 12px,${color('yesil-700')} 12px)}
-    </style><i></i><b></b><main><div><header><img src="${logo}">${text(business.name)}</header><h1>${text(title)}</h1><p>Halkalı, ${text(business.address.district)}</p></div><img class="k" src="${photo}"></main>`
+    b{position:absolute;inset:auto 0 0;height:18px;background:linear-gradient(${color('kirmizi-600')} 0 6px,#fff 6px 12px,${color('yesil-500')} 12px)}
+    </style><i></i><b></b><main><div><header><img src="${logo}"></header><h1>${text(title)}</h1><p>Halkalı, ${text(business.address.district)}</p></div><img class="k" src="${photo}"></main>`
     const page = join(tmp, `${name}.html`)
     const shot = join(tmp, `${name}.png`)
     await writeFile(page, html)
@@ -60,16 +60,23 @@ await Promise.all(
 )
 await rm(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
 
-// Simgeler: telefon ana ekranı için köşesi dolu zemin, tarayıcı için saydam
-const svg = await readFile(join(pub, 'favicon.svg'))
-const icon = (size) => sharp(svg, { density: 600 }).resize(size).png()
-const solid = (size) => sharp({ create: { width: size, height: size, channels: 3, background: color('granit-900') } })
+// Simgeler: telefon ana ekranında logonun tamamı; tarayıcı sekmesinde logodaki Ç, kırmızı halka içinde
+const full = await readFile(join(pub, 'images', 'logo-800.webp'))
+const solid = async (size) =>
+  sharp({ create: { width: size, height: size, channels: 3, background: '#fff' } })
+    .composite([{ input: await sharp(full).resize(Math.round(size * 0.92)).png().toBuffer() }])
+    .png()
 await Promise.all([
-  ...[192, 512].map((s) => icon(s).toFile(join(pub, `icon-${s}.png`))),
-  solid(180).composite([{ input: await icon(156).toBuffer() }]).png().toFile(join(pub, 'apple-touch-icon.png')),
+  ...[192, 512].map(async (s) => (await solid(s)).toFile(join(pub, `icon-${s}.png`))),
+  (await solid(180)).toFile(join(pub, 'apple-touch-icon.png')),
 ])
+const k = media.logo.width >= 800 ? 800 / 950 : 1
+const letter = await sharp(full).extract({ left: Math.round(552 * k), top: Math.round(8 * k), width: Math.round(76 * k), height: Math.round(90 * k) }).resize({ height: 116 }).png().toBuffer()
+const ring = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192"><circle cx="96" cy="96" r="87" fill="#fff" stroke="${color('kirmizi-600')}" stroke-width="16"/></svg>`)
+const tab = await sharp(ring).composite([{ input: letter }]).png().toBuffer()
+
 // favicon.ico: içinde tek 48 px PNG
-const png = await icon(48).toBuffer()
+const png = await sharp(tab).resize(48).png().toBuffer()
 const head = Buffer.alloc(22)
 head.writeUInt16LE(1, 2)
 head.writeUInt16LE(1, 4)

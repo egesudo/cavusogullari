@@ -44,7 +44,7 @@ html:has(dialog[open]) {
   /* Logodaki kırmızı-beyaz-yeşil halkanın düz hali: üst çubuğun altı ve footer */
   .bant {
     height: 6px;
-    background: linear-gradient(var(--kirmizi-600) 0 2px, #fff 2px 4px, var(--yesil-700) 4px);
+    background: linear-gradient(var(--kirmizi-600) 0 2px, #fff 2px 4px, var(--yesil-500) 4px);
   }
 
   /* Baklava dilimi deseni: rengi bulunduğu öğenin metin renginden alır. */

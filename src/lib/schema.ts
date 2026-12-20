@@ -16,6 +16,7 @@ export function bakery(base: string): Node {
     '@id': `${base}/#bakery`,
     name: business.name,
     url: `${base}/`,
+    foundingDate: String(business.founded),
     telephone: business.phone,
     image: [`${base}/og/ana.jpg`],
     logo: `${base}/icon-512.png`,

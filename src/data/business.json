@@ -2,8 +2,9 @@
   "name": "Çavuşoğulları Pastahanesi",
   "siteUrl": "TODO",
   "updatedAt": "2026-12-20",
+  "founded": 1985,
   "schemaType": "Bakery",
-  "brand": { "subtitle": "Gaziantepli", "sign": "Gaziantepli Çavuşoğulları", "slogan": "Damağınıza yakışan lezzet" },
+  "brand": { "sign": "Gaziantepli Çavuşoğulları", "slogan": "Damağınıza yakışan lezzet" },
   "address": {
     "street": "Halkalı Merkez, Karadut Sokağı No:14",
     "postalCode": "34303",

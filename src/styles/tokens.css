@@ -3,9 +3,10 @@
   /* Marka: logo, ışıklı tabela ve tezgâhtan alındı (tasarim-yonu.md §4) */
   --granit-900: #1B1A19;  /* siyah granit tezgâh ve tabela: metin, koyu bölüm, footer */
   --granit-700: #45403B;  /* alan ve seçenek kenarlığı, koyu zeminde ince çizgi */
-  --kirmizi-600: #BE1E2D; /* logo kırmızısı: birincil buton, fiyat, bağlantı, hata */
+  --kirmizi-600: #CB1F29; /* logo kırmızısı: birincil buton, fiyat, bağlantı, hata */
   --kirmizi-900: #7A0F1A; /* kırmızı butonun üzerine gelince */
   --yesil-700: #17633A;   /* logodaki defne: halka, "Gaziantepli", süs ikonu */
+  --yesil-500: #009A4B;   /* logonun canlı yeşili: yalnızca çizgi ve halka */
   --kutu-50: #FFFDFA;     /* beyaz baklava kutusu: sayfa zemini */
   --mermer-100: #F4F1EB;  /* açık mermer: bölüm zemini */
   --mermer-300: #DDD6CA;  /* kart kenarı ve ayraç */
@@ -44,6 +45,7 @@
   --color-kirmizi-600: var(--kirmizi-600);
   --color-kirmizi-900: var(--kirmizi-900);
   --color-yesil-700: var(--yesil-700);
+  --color-yesil-500: var(--yesil-500);
   --color-kutu-50: var(--kutu-50);
   --color-mermer-100: var(--mermer-100);
   --color-mermer-300: var(--mermer-300);

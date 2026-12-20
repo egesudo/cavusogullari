@@ -36,6 +36,16 @@
       576
     ]
   },
+  "logo": {
+    "width": 950,
+    "height": 502,
+    "widths": [
+      320,
+      480,
+      800,
+      950
+    ]
+  },
   "urun-aile-boyu-karisik-ekler": {
     "width": 1200,
     "height": 1255,

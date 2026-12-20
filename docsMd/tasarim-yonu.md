@@ -57,9 +57,10 @@ Aralık 2026'da işletmenin Instagram hesabı (@gazianteplicavusogullari), logos
   /* Marka: logo, ışıklı tabela ve tezgâhtan alındı (tasarim-yonu.md §4) */
   --granit-900: #1B1A19;  /* siyah granit tezgâh ve tabela: metin, koyu bölüm, footer */
   --granit-700: #45403B;  /* alan ve seçenek kenarlığı, koyu zeminde ince çizgi */
-  --kirmizi-600: #BE1E2D; /* logo kırmızısı: birincil buton, fiyat, bağlantı, hata */
+  --kirmizi-600: #CB1F29; /* logo kırmızısı: birincil buton, fiyat, bağlantı, hata */
   --kirmizi-900: #7A0F1A; /* kırmızı butonun üzerine gelince */
   --yesil-700: #17633A;   /* logodaki defne: halka, "Gaziantepli", süs ikonu */
+  --yesil-500: #009A4B;   /* logonun canlı yeşili: yalnızca çizgi ve halka */
   --kutu-50: #FFFDFA;     /* beyaz baklava kutusu: sayfa zemini */
   --mermer-100: #F4F1EB;  /* açık mermer: bölüm zemini */
   --mermer-300: #DDD6CA;  /* kart kenarı ve ayraç */
@@ -72,6 +73,8 @@ Aralık 2026'da işletmenin Instagram hesabı (@gazianteplicavusogullari), logos
   --altin-500: #C9A24A;   /* altın mozaik; açık zeminde yalnızca süs */
   --altin-300: #E6C97A;   /* koyu zeminde başlık */
 ```
+
+Logo (`scripts/media.mjs` hazırlar) saydam zeminlidir, koyu zeminde beyaz etiket üzerine konur. Üzerindeki "Pasta - Baklava - Börek" satırı küçük boyda okunmadığı için alınmaz. Sekme simgesi logodaki Ç harfidir.
 
 Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçenek granit siyahı. Yeşil buton yalnızca WhatsApp'ındır.
 

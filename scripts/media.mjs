@@ -62,7 +62,7 @@ async function write(name, image) {
 
 await mkdir(out, { recursive: true })
 // Önceki çıktılar silinir ki ölçüsü değişen görselin eski dosyaları kalmasın.
-for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
+for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan|logo).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
 const jobs = []
 /** Büyütülecek küçük kareler: [ad, görsel] */
 const small = []
@@ -87,6 +87,24 @@ for (const [name, shot, x, y] of LISTING) {
   const area = { left: x + 4, top: y + 4, width: 129, height: 129 }
   small.push([name, () => sharp(join(raw, `Ekran görüntüsü 2026-12-20 ${shot}.png`)).extract(area)])
 }
+
+// İşletme logosu: ekran görüntüsünden kesilir, beyaz zemin saydam olur, iki renk tek tona çekilir. Alttaki "Pasta - Baklava - Börek" satırı alınmaz.
+const LOGO = { file: 'WhatsApp Image 2026-12-20 at 18.12.42.jpeg', left: 100, top: 302, width: 950, height: 502, red: [216, 35, 42], green: [0, 154, 75] }
+async function logo() {
+  const { file, red, green, ...area } = LOGO
+  const { data, info } = await sharp(join(raw, file)).extract(area).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const ink = Buffer.alloc(info.width * info.height * 4)
+  for (let i = 0, o = 0; i < data.length; i += 3, o += 4) {
+    const [r, g, b] = data.subarray(i, i + 3)
+    if (Math.max(r, g, b) - Math.min(r, g, b) < 30) continue // beyaz zemin ve gri lekeler
+    const isRed = r > g
+    ink.set(isRed ? red : green, o)
+    ink[o + 3] = Math.min(255, Math.round(isRed ? ((255 - g) / (255 - red[1])) * 255 : 255 - r))
+  }
+  return sharp(ink, { raw: { width: info.width, height: info.height, channels: 4 } })
+}
+const logoImage = await logo()
+jobs.push(['logo', () => logoImage])
 
 // 2) Gerçek köşe cephe fotoğrafı (D2)
 jobs.push(['dis-cephe-kose', () => sharp(join(raw, 'çavuşoğlu3.webp')).rotate()])

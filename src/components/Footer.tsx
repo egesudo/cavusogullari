@@ -26,9 +26,10 @@ export default function Footer() {
       </div>
       <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-4">
         <div className="max-sm:col-span-2">
-          <Logo dark />
+          <span className="inline-block rounded-card bg-white px-4 py-3"><Logo alt={`Gaziantepli ${business.name} logosu`} className="h-20" /></span>
           <p className="mt-4 font-serif text-lg text-altin-300">{business.brand.slogan}</p>
-          <p className="mt-1">{hoursText}</p>
+          <p className="mt-1">Kuruluş {business.founded}</p>
+          <p>{hoursText}</p>
         </div>
 
         <address className="not-italic max-sm:col-span-2">
