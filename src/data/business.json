@@ -7,7 +7,7 @@
   "schemaType": "Bakery",
   "brand": { "sign": "Gaziantepli Çavuşoğulları", "slogan": "Damağınıza yakışan lezzet" },
   "address": {
-    "street": "Halkalı Merkez, Karadut Sokağı No:14",
+    "street": "Halkalı Merkez, 1. Karadut Sokağı No:14",
     "postalCode": "34303",
     "district": "Küçükçekmece",
     "city": "İstanbul",
@@ -19,7 +19,7 @@
   "delivery": { "pickup": true, "courier": true },
   "hours": { "label": "Her gün", "opens": "09:00", "closes": "00:00" },
   "googleRating": { "value": 4.4, "asOf": "2026-12" },
-  "mapsUrl": "TODO",
+  "maps": { "cid": "11145977977992693620", "placeId": "ChIJq8EJXE-kyhQRdMeUxOp3rpo", "lat": 41.0350638, "lng": 28.7968371 },
   "instagramUrl": "https://www.instagram.com/gazianteplicavusogullari/",
   "legal": { "title": "TODO", "taxNo": "TODO", "mersis": "TODO" }
 }

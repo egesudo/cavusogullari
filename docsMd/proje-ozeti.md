@@ -54,7 +54,7 @@ Halkalı'daki pastanenin ürünlerini ve fiyatlarını göstermek, müşterinin 
 
 1. **Alan adı.** O gelmeden site aramalarda çıkmaz.
 2. **Baklava sayfası.** Instagram'da en çok öne çıkan ürün baklava, ama çeşit ve fiyat olmadığı için sayfası yok. "Halkalı baklava" aramasını karşılayacak sayfa budur.
-3. **Google İşletme Profili bağlantısı.** Sitede ad, adres, telefon ve saat profildekiyle birebir aynı olmalı. Adres yazımı teyit bekliyor: sokak levhasında "1. Karadut Sokağı" gibi görünüyor, sitede "Karadut Sokağı" yazıyor.
+3. **Google İşletme Profili.** Profil var (4,4 puan) ve site ona bağlı. Profilde iki düzeltme gerekiyor: adres **1. Karadut Sokağı No:14** yapılacak, alan adı gelince web sitesi eklenecek. Ad, adres, telefon ve saat siteyle birebir aynı kalmalı.
 4. **Gerçek ürün fotoğrafları.**
 5. **Ziyaret ölçümü.** Kaç kişinin geldiği ve WhatsApp'a bastığı şu an ölçülmüyor. Çerezsiz bir araç seçilebilir.
 

@@ -64,7 +64,7 @@
 | 17 | ✅ | **Çözüldü:** 1 kg = 500 g fiyatının iki katı (20 Aralık 2026) | Kullanıcı |
 | 18 | 🟡 | **Baklava çeşit adları ve 500 g fiyatları.** Baklava kategori sayfası bunsuz yayınlanmaz | İşletme |
 | 19 | 🟡 | Gerçek fotoğraflar: ürün başına bir kare + yatay cephe, D2'nin orijinal çözünürlüğü (`tasarim-yonu.md` §9) | İşletme |
-| 20 | 🟢 | Adres yazımı: sokak levhasında "1. Karadut Sokağı" görünüyor, raporda "Karadut Sokağı No:14". Google profiliyle aynı yazım teyit edilmeli | İşletme |
+| 20 | ✅ | Adres yazımı: **1. Karadut Sokağı No:14** (kullanıcı onayladı). Google profilinde de aynı yazılır | Kullanıcı |
 | 21 | ✅ | **Çözüldü:** "Gaziantepli" marka alt başlığında ve rozette kullanılır. Resmî ad "Çavuşoğulları Pastahanesi" kalır | Kullanıcı |
 
 ## 4. Teslim edilecek varlıklar (görsel / video)

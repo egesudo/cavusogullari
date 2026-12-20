@@ -28,7 +28,7 @@ Kelime doldurma yapılmaz. Her sayfa tek bir niyete cevap verir.
 | Tatlılar & Ekler | Soğuk Baklava, Ekler ve Tatlılar, Çavuşoğulları | Soğuk baklava, ekler ve geleneksel tatlılar. Fiyatlar KDV dahil, WhatsApp'tan sipariş kolay. |
 | Baklava | Halkalı Baklava Çeşitleri ve Fiyatları, Çavuşoğulları | Tepsi baklava çeşitleri 500 g fiyatlarıyla. Halkalı Merkez'den alın ya da WhatsApp'tan sipariş verin. |
 | Hakkımızda | Hakkımızda, Çavuşoğulları Pastahanesi | Güler yüz, taze ürün ve ikram kültürüyle Halkalı'da hizmet veren pastane. |
-| İletişim | Adres, Telefon ve Saatler, Çavuşoğulları Pastahanesi | Karadut Sokağı No:14, Halkalı Merkez, Küçükçekmece. Her gün 09:00–00:00. Tel: 0542 327 34 27. |
+| İletişim | Adres, Telefon ve Saatler, Çavuşoğulları Pastahanesi | 1. Karadut Sokağı No:14, Halkalı Merkez, Küçükçekmece. Her gün 09:00–00:00. Tel: 0542 327 34 27. |
 
 Her sayfada **tek H1**, benzersiz title/description, kendine işaret eden `canonical`.
 
@@ -47,7 +47,7 @@ Ana sayfada, `business.json`'dan **otomatik üretilir** (elle kopyalanmaz):
   "image": ["https://ALANADI/images/dis-cephe.webp"],
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Halkalı Merkez, Karadut Sokağı No:14",
+    "streetAddress": "Halkalı Merkez, 1. Karadut Sokağı No:14",
     "postalCode": "34303",
     "addressLocality": "Küçükçekmece",
     "addressRegion": "İstanbul",
@@ -102,7 +102,7 @@ Ek şemalar: kategori sayfalarında `BreadcrumbList`, SSS'te `FAQPage` (zengin s
 
 ## 6. GEO
 
-- **Cevap önce:** her sayfanın ilk 1–2 cümlesi olgusal ve alıntılanabilir olur. Örnek: *"Çavuşoğulları Pastahanesi, İstanbul Küçükçekmece Halkalı Merkez, Karadut Sokağı No:14'te hizmet veren bir pastanedir. Her gün 09:00–00:00 arası açıktır."*
+- **Cevap önce:** her sayfanın ilk 1–2 cümlesi olgusal ve alıntılanabilir olur. Örnek: *"Çavuşoğulları Pastahanesi, İstanbul Küçükçekmece Halkalı Merkez, 1. Karadut Sokağı No:14'te hizmet veren bir pastanedir. Her gün 09:00–00:00 arası açıktır."*
 - **SSS bölümü (8 soru):** Nerede? Saatler? Nasıl sipariş verilir? Yaş pasta için ne kadar önce sipariş gerekir? Teslimat var mı? (cevap: paket servis var, bölge ve ücret WhatsApp'tan sorulur) Alerjen bilgisi? Soğuk baklava var mı? Fiyatlar KDV dahil mi? (Cevaplar işletmeden teyit edilir, tahminle yazılmaz.)
 - **Yapılandırılmış sunum:** fiyatlar gerçek HTML `<table>` ile, madde işaretli listelerle. Yapay zekâ araçları düz, taranabilir metni daha doğru alıntılar.
 - **Güncellik:** fiyat sayfalarında "Son güncelleme: Aralık 2026" ve `dateModified`.

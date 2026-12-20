@@ -64,7 +64,7 @@ docs/          bu md dosyaları
   "name": "Çavuşoğulları Pastahanesi",
   "schemaType": "Bakery",
   "address": {
-    "street": "Halkalı Merkez, Karadut Sokağı No:14",
+    "street": "Halkalı Merkez, 1. Karadut Sokağı No:14",
     "postalCode": "34303",
     "district": "Küçükçekmece",
     "city": "İstanbul",
@@ -76,7 +76,7 @@ docs/          bu md dosyaları
   "delivery": { "pickup": true, "courier": true },
   "hours": { "label": "Her gün", "opens": "09:00", "closes": "00:00" },
   "googleRating": { "value": 4.4, "asOf": "2026-12" },
-  "mapsUrl": "TODO",
+  "maps": { "cid": "…", "placeId": "…", "lat": 41.0350638, "lng": 28.7968371 },
   "instagramUrl": "TODO",
   "legal": { "title": "TODO", "taxNo": "TODO", "mersis": "TODO" }
 }

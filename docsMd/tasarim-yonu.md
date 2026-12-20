@@ -253,7 +253,7 @@ HTML'de `mp4` kaynağı, `muted playsinline loop` ve `poster` verilir.
 | 2 | Baklava çeşit adları ve 500 g fiyatları | Kategori sayfası bunsuz yayınlanmaz |
 | 3 | Logo dosyası (kemerli yuvarlak logo) | Rozet ve favicon için |
 | 4 | "Gaziantepli" ifadesi sitede marka alt başlığı olsun mu | Tabelada var. Resmî ad "Çavuşoğulları Pastahanesi" kalır |
-| 5 | Adres yazımı: sokak levhasında "1. Karadut Sokağı" görünüyor | Raporda "Karadut Sokağı No:14". Google profiliyle aynı olmalı |
+| 5 | Adres yazımı | Karar verildi: **1. Karadut Sokağı No:14**. Google profilinde de aynı yazılır |
 | 6 | D2'nin orijinal çözünürlüğü ve yatay cephe çekimi | Hero ve OG için |
 | 7 | V1/V2 videolarının yeniden çekimi | İsteğe bağlı iyileştirme |
 

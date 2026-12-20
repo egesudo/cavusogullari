@@ -1,6 +1,7 @@
 import { business, groupsOf, known, pricesUpdatedAt, productsIn } from '../data'
 import type { Product } from '../data/types'
 import { faq } from './faq'
+import { mapsUrl } from './maps'
 import { optionsOf } from './pricing'
 
 type Node = Record<string, unknown>
@@ -10,7 +11,7 @@ const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
 /** İşletme kimliği (seo-geo.md §3). AggregateRating ve Review bilerek yok. */
 export function bakery(base: string): Node {
   const { address: a, hours } = business
-  const sameAs = [known(business.mapsUrl), known(business.instagramUrl)].filter(Boolean)
+  const sameAs = [mapsUrl, known(business.instagramUrl)].filter(Boolean)
   return {
     '@type': business.schemaType,
     '@id': `${base}/#bakery`,
@@ -28,9 +29,11 @@ export function bakery(base: string): Node {
       addressRegion: a.city,
       addressCountry: a.country,
     },
+    geo: { '@type': 'GeoCoordinates', latitude: business.maps.lat, longitude: business.maps.lng },
+    hasMap: mapsUrl,
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: hours.opens, closes: hours.closes }],
     hasMenu: `${base}/lezzetlerimiz`,
-    ...(sameAs.length && { sameAs }),
+    sameAs,
   }
 }
 
