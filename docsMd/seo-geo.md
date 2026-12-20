@@ -27,7 +27,8 @@ Kelime doldurma yapılmaz. Her sayfa tek bir niyete cevap verir.
 | Sütlü Tatlılar | Sütlü Tatlılar ve Fiyatları, Çavuşoğulları Halkalı | Günlük hazırlanan sütlü tatlılar, gramaj ve porsiyon fiyatlarıyla. |
 | Tatlılar & Ekler | Soğuk Baklava, Ekler ve Tatlılar, Çavuşoğulları | Soğuk baklava, ekler ve geleneksel tatlılar. Fiyatlar KDV dahil, WhatsApp'tan sipariş kolay. |
 | Baklava | Halkalı Baklava Çeşitleri ve Fiyatları, Çavuşoğulları | Tepsi baklava çeşitleri 500 g fiyatlarıyla. Halkalı Merkez'den alın ya da WhatsApp'tan sipariş verin. |
-| Hakkımızda | Hakkımızda, Çavuşoğulları Pastahanesi | Güler yüz, taze ürün ve ikram kültürüyle Halkalı'da hizmet veren pastane. |
+| Özel gün pastası | Doğum Günü ve Özel Gün Pastası, Çavuşoğulları Halkalı | Halkalı'da doğum günü, nişan ve kutlama pastası için gününüzü ve kişi sayısını seçin, fiyatı WhatsApp'tan sorun. |
+| Hikâyemiz | Hikâyemiz, Çavuşoğulları Pastahanesi | 1985 yılından bugüne Çavuşoğulları: tabelamız, tezgâhımız ve Halkalı'daki dükkânımızdan gerçek kareler. |
 | İletişim | Adres, Telefon ve Saatler, Çavuşoğulları Pastahanesi | 1. Karadut Sokağı No:14, Halkalı Merkez, Küçükçekmece. Her gün 09:00–00:00. Tel: 0542 327 34 27. |
 
 Her sayfada **tek H1**, benzersiz title/description, kendine işaret eden `canonical`.

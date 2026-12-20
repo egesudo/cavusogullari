@@ -8,6 +8,7 @@ import Hero from '../components/Hero'
 import Icon, { type IconName } from '../components/Icon'
 import InstagramSection from '../components/InstagramSection'
 import MapFacade from '../components/MapFacade'
+import OccasionTeaser from '../components/OccasionTeaser'
 import OpenSign from '../components/OpenSign'
 import ProductCard from '../components/ProductCard'
 import ReviewMarquee from '../components/ReviewMarquee'
@@ -20,7 +21,7 @@ import { addressLine, directionsUrl } from '../lib/maps'
 import { hoursText } from '../lib/open-status'
 import { buildAskLink } from '../lib/whatsapp'
 
-const headingClass = 'belir text-3xl font-semibold sm:text-4xl'
+const headingClass = 'belir text-h2 font-semibold'
 const featured = products.filter((p) => p.featured)
 
 // Alıntılar reviews.json'daki yorumlardan kelimesi kelimesine alınır.
@@ -100,6 +101,8 @@ export default function Home() {
         </Container>
       </section>
 
+      <OccasionTeaser />
+
       <section aria-labelledby="tezgah" className="relative overflow-hidden bg-granit-900 py-bolum text-mermer-100">
         <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
         <Container className="relative grid items-center gap-10 md:grid-cols-2">
@@ -143,6 +146,7 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            <Button variant="ikincil" href="/hakkimizda" className="mt-9">Hikâyemiz ve dükkândan kareler</Button>
           </div>
         </Container>
       </section>

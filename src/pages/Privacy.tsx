@@ -13,11 +13,11 @@ const sections: Section[] = [
   },
   {
     title: 'Sitede ne toplanıyor?',
-    text: 'Sitede üyelik, ödeme ve izleme çerezi yoktur. Sepete yazdığınız ad, not ve teslim zamanı bize veya bir sunucuya gönderilmez, yalnızca WhatsApp’ta açılan mesaj metnine eklenir. Mesajı göndermeden önce değiştirebilir veya silebilirsiniz.',
+    text: 'Sitede üyelik, ödeme ve izleme çerezi yoktur. Sepete ve özel gün pastası formuna yazdıklarınız bize veya bir sunucuya gönderilmez, yalnızca WhatsApp’ta açılan mesaj metnine eklenir. Mesajı göndermeden önce değiştirebilir veya silebilirsiniz.',
   },
   {
     title: 'Cihazınızda saklananlar',
-    text: 'Sepetinizdeki ürünler, varsa pasta yazısı ve animasyon tercihiniz yalnızca kendi tarayıcınızda saklanır. Sepeti boşaltınca ürünler silinir. Ad, not ve teslim zamanı saklanmaz, sayfayı kapatınca kaybolur. Sitenin sayfaları ve görselleri de internetsiz açılabilmesi için cihazınızda tutulur, kişisel bilgi içermez. Tarayıcınızın site verilerini silerek hepsini kaldırabilirsiniz.',
+    text: 'Sepetinizdeki ürünler, varsa pasta yazısı ve animasyon tercihiniz yalnızca kendi tarayıcınızda saklanır. Sepeti boşaltınca ürünler silinir. Ad, not ve teslim zamanı saklanmaz, sayfayı kapatınca kaybolur. Açılış ekranını gördüğünüz bilgisi sekmeyi kapatınca silinir. Sitenin sayfaları ve görselleri de internetsiz açılabilmesi için cihazınızda tutulur, kişisel bilgi içermez. Tarayıcınızın site verilerini silerek hepsini kaldırabilirsiniz.',
   },
   {
     title: 'WhatsApp’tan yazarsanız',

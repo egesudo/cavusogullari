@@ -9,7 +9,7 @@ function ReviewList({ copy = false }: { copy?: boolean }) {
   return (
     <ul aria-hidden={copy || undefined} className="flex shrink-0 gap-5 pr-5">
       {reviews.map((r) => (
-        <li key={r.id} className="flex w-72 shrink-0 snap-start flex-col rounded-card border border-mermer-300 bg-white p-6 shadow-kart sm:w-88">
+        <li key={r.id} className="relative flex w-72 shrink-0 snap-start flex-col rounded-card border border-mermer-300 bg-white p-6 shadow-kart sm:w-88">
           <p className="flex text-karamel-500">
             <span className="sr-only">5 üzerinden {r.rating} yıldız</span>
             {Array.from({ length: r.rating }, (_, i) => <Icon key={i} name="yildiz" className="size-5" />)}

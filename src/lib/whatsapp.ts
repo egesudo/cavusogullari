@@ -86,6 +86,38 @@ export function buildOrderMessage({ items, delivery = 'gel-al', date, time, name
   return lines.join('\n')
 }
 
+export interface CakeRequest {
+  occasion: string
+  guests: string
+  /** Örnek alınan pastanın adı */
+  cake?: string
+  /** "2026-12-24" */
+  date?: string
+  inscription?: string
+  note?: string
+}
+
+/** Özel gün pastası isteği: sipariş değil, soru. Fiyat yazmaz. */
+export function buildCakeMessage({ occasion, guests, cake, date, inscription, note }: CakeRequest): string {
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(date ?? '') ? date!.split('-').reverse().join('.') : ''
+  const rows = [
+    ['Gün', occasion],
+    ['Kaç kişilik', guests.replace(' kişilik', '')],
+    ['Örnek pasta', cake],
+    ['Teslim günü', day],
+    ['Üzerine yazı', cleanInput(inscription ?? '', LIMITS.inscription)],
+    ['Not', cleanInput(note ?? '', LIMITS.note)],
+  ]
+  return [
+    `Merhaba ${business.name}, özel gün pastası için bilgi almak istiyorum.`,
+    '',
+    ...rows.flatMap(([label, value]) => (value ? `${label}: ${value}` : [])),
+    '',
+    'Yapabilir misiniz, fiyatı ne olur?',
+  ].join('\n')
+}
+export const buildCakeLink = (request: CakeRequest) => buildWaLink(business.whatsapp, buildCakeMessage(request))
+
 /** Numara yalnızca business.json'dan gelir. */
 export const buildOrderLink = (order: Order) => buildWaLink(business.whatsapp, buildOrderMessage(order))
 

@@ -75,7 +75,8 @@ export default function Footer() {
         <nav aria-labelledby="footer-bilgi">
           <h2 id="footer-bilgi" className={headingClass}>Bilgi</h2>
           <ul>
-            <li><Link to="/hakkimizda" className={linkClass}>Hakkımızda</Link></li>
+            <li><Link to="/ozel-gun-pastasi" className={linkClass}>Özel gün pastası</Link></li>
+            <li><Link to="/hakkimizda" className={linkClass}>Hikâyemiz</Link></li>
             <li><Link to="/iletisim" className={linkClass}>İletişim ve konum</Link></li>
             <li><Link to="/siparis-bilgilendirme" className={linkClass}>Sipariş bilgilendirme</Link></li>
             <li><Link to="/gizlilik" className={linkClass}>Gizlilik</Link></li>

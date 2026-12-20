@@ -1,4 +1,4 @@
-import { business } from '../data'
+import { business, shots } from '../data'
 import { formatMonth } from '../lib/format'
 import Button from './Button'
 import Container from './Container'
@@ -6,13 +6,7 @@ import Icon from './Icon'
 import Logo from './Logo'
 import Picture from './Picture'
 
-// Dükkânın kendi videolarından kareler (scripts/video.mjs). Instagram'dan içerik çekilmez.
-const shots = [
-  { name: 'kare-tepsiler', alt: 'Yan yana duran sarı, yeşil ve kızarmış baklava tepsileri' },
-  { name: 'kare-pastalar', alt: 'Cam vitrinde raf raf dizilmiş yaş pastalar' },
-  { name: 'kare-tezgah', alt: 'Tezgâhta halka tatlısı, tulumba ve baklava tepsileri' },
-  { name: 'kare-vitrin', alt: 'Dükkânın içi: altın harflerle pasta ve baklava yazısı, altında pasta vitrini' },
-]
+const frames = shots.filter((s) => s.instagram)
 
 /**
  * Instagram'ın hazır kutusu kullanılmaz: dış betik ve çerez getirir (security.md), girişsiz ziyaretçiye kayıt penceresi açar.
@@ -37,13 +31,13 @@ export default function InstagramSection() {
               </span>
             </p>
           </div>
-          <h2 id="instagram" className="belir mt-8 text-3xl font-semibold text-altin-300 sm:text-4xl">Tepsiler Instagram’da</h2>
+          <h2 id="instagram" className="belir mt-8 text-h2 font-semibold text-altin-300">Tepsiler Instagram’da</h2>
           <p className="mt-4 max-w-prose text-lg">Baklava ve tatlı videolarımızı Instagram’da paylaşıyoruz. Takip edin, canınız çekince uğrayın.</p>
           <Button href={url} icon={<Icon name="instagram" />} className="mt-8">Instagram’da takip edin</Button>
         </div>
         <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`@${handle} Instagram profilini aç`} className="group block rounded-card">
           <span className="grid grid-cols-2 gap-2 sm:gap-3">
-            {shots.map(({ name, alt }) => (
+            {frames.map(({ name, alt }) => (
               <span key={name} className="block overflow-hidden rounded-xl">
                 <Picture
                   name={name}

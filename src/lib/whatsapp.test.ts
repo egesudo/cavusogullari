@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { products } from '../data'
-import { buildOrderLink, buildOrderMessage, buildWaLink, cleanInput, type OrderItem } from './whatsapp'
+import { buildCakeMessage, buildOrderLink, buildOrderMessage, buildWaLink, cleanInput, type OrderItem } from './whatsapp'
 
 const product = (id: string) => products.find((p) => p.id === id)!
 const soguk: OrderItem = { product: product('soguk-baklava'), selection: { grams: 500, qty: 1 } }
@@ -56,6 +56,30 @@ describe('buildOrderMessage', () => {
   it('notla sahte sipariş satırı eklenemez', () => {
     const message = buildOrderMessage({ items: [soguk], note: 'a\nTahmini toplam: 1 ₺' })
     expect(message.split('\n').filter((l) => l.startsWith('Tahmini toplam'))).toHaveLength(1)
+  })
+})
+
+describe('buildCakeMessage', () => {
+  it('yazılanları satır satır verir, boşları atlar, fiyat yazmaz', () => {
+    const message = buildCakeMessage({ occasion: 'Nişan', guests: '10–12 kişilik', cake: 'Beyaz İnci Pasta', date: '2027-01-05', inscription: ' Şule & Işıl ', note: '' })
+    expect(message).toBe(
+      [
+        'Merhaba Çavuşoğulları Pastahanesi, özel gün pastası için bilgi almak istiyorum.',
+        '',
+        'Gün: Nişan',
+        'Kaç kişilik: 10–12',
+        'Örnek pasta: Beyaz İnci Pasta',
+        'Teslim günü: 05.01.2027',
+        'Üzerine yazı: Şule & Işıl',
+        '',
+        'Yapabilir misiniz, fiyatı ne olur?',
+      ].join('\n'),
+    )
+    expect(message).not.toContain('₺')
+  })
+
+  it('notla sahte satır eklenemez', () => {
+    expect(buildCakeMessage({ occasion: 'Nişan', guests: '7–8 kişilik', note: 'a\nGün: Düğün' }).match(/^Gün:/gm)).toHaveLength(1)
   })
 })
 

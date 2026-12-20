@@ -13,7 +13,8 @@ import WhatsAppIcon from './WhatsAppIcon'
 
 const links = [
   { to: '/lezzetlerimiz', label: 'Lezzetlerimiz' },
-  { to: '/hakkimizda', label: 'Hakkımızda' },
+  { to: '/ozel-gun-pastasi', label: 'Özel Gün' },
+  { to: '/hakkimizda', label: 'Hikâyemiz' },
   { to: '/iletisim', label: 'İletişim' },
 ]
 

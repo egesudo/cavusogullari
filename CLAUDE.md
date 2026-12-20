@@ -33,5 +33,7 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Zemin krem, kartlar beyaz (kullanıcı kararı 2026-12-20). Denetim ve önerilen işler: docsMd/denetim.md.
 - Yeni hareket eklerken: `prefers-reduced-motion` ve footer anahtarı (`data-hareket='kapali'`) ikisi de denenir, içerik yarı saydam kalmamalı. Efektler yalnızca `src/lib/effects.ts` içinde, Motion'ın küçük çekirdeğiyle (`motion/mini`) yazılır; `motion/react` eklenmez (telefona ~45 KB).
 - İkonlar Lucide'dan, yalnızca `components/Icon.tsx` üzerinden (Türkçe adla). Pakette olmayan ekler, baklava, çay bardağı ve Instagram orada elle çizilidir.
+- Açılış ekranı: `components/Splash.tsx` + `public/acilis.js` (karar, ilk kareden önce) + `index.css` (süre ve hareket). Ana sayfada, sekme başına bir kez. Denemek için yeni sekme aç.
+- Özel gün pastası ve Hikâyemiz sayfalarına işletmeden teyit edilmemiş bilgi (usta, aile hikâyesi, hazırlık süresi, fiyat) YAZILMAZ.
 - Site PWA: `scripts/sw.js` derlemede `dist/sw.js` olur. Sayfalar önce ağdan gelir, kayıtlı kopya yalnızca internetsizken. Manifest `npm run share` ile yazılır, elle düzenleme.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

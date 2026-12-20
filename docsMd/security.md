@@ -75,7 +75,7 @@ Notlar: `wa.me` bağlantıları form değil, normal yönlendirmedir, CSP'ye tak�
 
 | Konu | Karar |
 |---|---|
-| Kişisel veri toplama | Yok (form, üyelik, veritabanı yok). `/gizlilik` sayfasında bu açıkça yazılır |
+| Kişisel veri toplama | Yok (üyelik, veritabanı yok; sepet ve özel gün pastası alanları yalnızca WhatsApp mesajını yazar). `/gizlilik` sayfasında bu açıkça yazılır |
 | Çerez | Zorunlu olmayan çerez kullanılmaz, onay banner'ı gerekmez. Analitik eklenirse çerezsiz olanı seçilir |
 | Google Haritalar | Tıklayınca yüklenen kapak. Kullanıcı tıklamadan Google'a istek gitmez |
 | Fontlar | Self-host, Google Fonts'a istek yok |

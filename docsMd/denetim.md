@@ -105,3 +105,27 @@ Uygulama sırasında çıkan ve düzeltilen iki sorun:
 §7'deki 2,5 sn civarı değerler, ekran boyutunu yanlış hesaplayan eski ölçüm yöntemine aittir; yalnızca kendi aralarında karşılaştırılabilir.
 
 Yolda çıkan ve düzeltilenler: Motion gizli öğede hata fırlatıp sepeti bozabiliyordu (gizli öğe artık atlanır); çevrimdışı kopya ilk yüklemeyle yarışmasın diye sayfa açıldıktan 6 saniye sonra indirilir.
+
+## 9. Açılış ekranı ve premium görünüm (20 Aralık 2026)
+
+Karar: altyapı, sepet ve WhatsApp akışı korunur, görünüm büyür ve sakinleşir.
+
+| Ne | Nasıl |
+|---|---|
+| Açılış ekranı | Siyah granit ve altın, logo, 8 pastane çizimi. Ana sayfada, ziyaret başına bir kez, yaklaşık 2 sn. Dokununca geçilir |
+| Tipografi ve boşluk | Bölüm başlıkları `--metin-h2`, ana başlık `--metin-vitrin`, bölüm arası en çok 8rem |
+| Özel gün pastası | `/ozel-gun-pastasi`: gün, kişi sayısı, örnek pasta, tarih, yazı. Fiyat vermez, WhatsApp'tan sorar |
+| Hikâyemiz | `/hakkimizda`: 1985, tabela, tezgâh, müşteri sözü ve büyüyen "Dükkândan kareler" |
+
+| Ölçüm (yavaş 4G, 2 kat yavaş işlemci, 5 ölçümün ortancası) | Önce (`c8566a5`) | Sonra |
+|---|---|---|
+| JS (gzip) | 120 KB | 124 KB |
+| Ana içerik, açılış ekranının altında | 1,32 sn | 1,33 sn |
+| Düğmelerin hazır olması | 3,07 sn | 3,47 sn |
+| Düzen kayması | 0 | 0 |
+
+İlk ziyarette sayfa, açılış ekranı kalkınca görünür: hızlı bağlantıda yaklaşık 2 sn, yavaş bağlantıda 3 sn'nin biraz üzeri.
+
+Yolda çıkan ve düzeltilen: "hareketi azalt" açıkken ana sayfa yana kayıyordu (ekran okuyucu metni yorum şeridinden taşıyordu).
+
+İşletmeden beklenen: ustalar ve aile hikâyesi, 1985 teyidi, hangi özel gün pastalarının yapıldığı ve kaç gün önceden istendiği.

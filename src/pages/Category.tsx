@@ -23,6 +23,15 @@ export default function Category({ category: c }: { category: CategoryInfo }) {
       </PageHeader>
       <Container className="space-y-10 py-8 sm:space-y-12 sm:py-10">
         <CategoryNav />
+        {c.slug === 'yas-pasta' && (
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-card bg-mermer-100 p-6 sm:px-8">
+            <div>
+              <h2 className="text-2xl font-semibold">Özel bir gün mü var?</h2>
+              <p className="mt-1">Günü, kişi sayısını ve yazıyı seçin, size özel pastayı konuşalım.</p>
+            </div>
+            <Button variant="ikincil" href="/ozel-gun-pastasi">Özel gün pastası</Button>
+          </div>
+        )}
         {groups.map(([group, items]) => (
           <section key={group} aria-label={group}>
             <h2 className={groups.length > 1 ? 'mb-6 text-3xl font-semibold' : 'sr-only'}>{groups.length > 1 ? group : 'Çeşitler'}</h2>

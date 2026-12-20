@@ -8,6 +8,7 @@ import Contact from './Contact'
 import Home from './Home'
 import Menu from './Menu'
 import NotFound from './NotFound'
+import OccasionCake from './OccasionCake'
 import OrderInfo from './OrderInfo'
 import Privacy from './Privacy'
 
@@ -59,11 +60,20 @@ export const pages: Page[] = [
     element: <Category category={c} />,
   })),
   {
-    path: '/hakkimizda',
-    name: 'Hakkımızda',
+    path: '/ozel-gun-pastasi',
+    name: 'Özel gün pastası',
     updated: business.updatedAt,
-    title: `Hakkımızda, ${business.name}`,
-    description: "Güler yüz, taze ürün ve ikram kültürüyle Halkalı'da hizmet veren pastane.",
+    og: 'yas-pasta',
+    title: 'Doğum Günü ve Özel Gün Pastası, Çavuşoğulları Halkalı',
+    description: "Halkalı'da doğum günü, nişan ve kutlama pastası için gününüzü ve kişi sayısını seçin, fiyatı WhatsApp'tan sorun.",
+    element: <OccasionCake />,
+  },
+  {
+    path: '/hakkimizda',
+    name: 'Hikâyemiz',
+    updated: business.updatedAt,
+    title: `Hikâyemiz, ${business.name}`,
+    description: `${business.founded} yılından bugüne Çavuşoğulları: tabelamız, tezgâhımız ve Halkalı'daki dükkânımızdan gerçek kareler.`,
     element: <About />,
   },
   {

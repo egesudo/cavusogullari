@@ -36,7 +36,7 @@ Güncel palet, gerekçesi ve kontrastlar: `tasarim-yonu.md` §4. Tek kaynak `src
 ## 5. Ana sayfa bölüm sırası
 
 1. **Üst şerit:** "Bugün açığız · 09:00–00:00" (tarayıcıda hesaplanır) + telefon
-2. **Header (yapışkan):** logo · Lezzetlerimiz · Hakkımızda · İletişim · **[WhatsApp ile Sipariş]**
+2. **Header (yapışkan):** logo · Lezzetlerimiz · Özel Gün · Hikâyemiz · İletişim · **[WhatsApp ile Sipariş]**
 3. **Hero:** H1 + 1 cümle alt metin + 2 buton (Lezzetleri Keşfet / WhatsApp ile Sipariş) + fotoğraf. Altında güven şeridi: `4,4 ★ Google · Her gün 09:00–00:00 · Halkalı`
 4. **Kategori kartları:** Yaş Pasta, Kuru Pasta, Sütlü Tatlılar, Tatlılar & Ekler, Baklava
 5. **Öne çıkanlar:** soğuk baklava, ekler, pastalar
