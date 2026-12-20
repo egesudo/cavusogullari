@@ -55,7 +55,8 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="relative overflow-hidden bg-granit-900 text-mermer-100">
+    // content-visibility: footer ekrana yaklaşınca çizilir, altın parıltı ve buhar da o zaman başlar (yükseklikler yaklaşık)
+    <footer className="relative overflow-hidden bg-granit-900 text-mermer-100 [contain-intrinsic-size:auto_97rem] [content-visibility:auto] lg:[contain-intrinsic-size:auto_68rem]">
       <div aria-hidden className="bant" />
       <div aria-hidden className="baklava-desen absolute inset-0 opacity-12" />
 

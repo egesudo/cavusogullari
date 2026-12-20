@@ -79,6 +79,7 @@ Arama sonuçlarında hangi sırada çıkılacağı garanti edilemez. Yeni bir si
 | Sık sorulanlar | `src/data/faq.json` |
 | Yorumlar | `src/data/reviews.json` |
 | Şube adresi ve saati (`branches`), takipçi sayısı ve tarihi (`instagram`) | `src/data/business.json` |
+| Dönen vitrinin ürünleri | `src/data/showcase.json` ve `scripts/vitrin.mjs`, sonra `npm run vitrin` ve `npm run media -- vitrin` |
 | Gerçek ürün fotoğrafı ekleme | `image-video/urun/` (ad ürün kimliği, kısa kenar en az 600 piksel), sonra `npm run media` |
 
 Her değişiklikten sonra `npm test` ve `npm run build` çalıştırılır, sonra GitHub'a yüklenir. `image-video/` klasörü depoda yoktur, **ayrıca yedekleyin**.

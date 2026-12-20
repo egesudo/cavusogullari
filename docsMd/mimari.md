@@ -27,7 +27,7 @@
 | Yol | Sayfa | Not |
 |---|---|---|
 | `/` | Ana sayfa | Bölüm sırası `ui-ux.md` içinde |
-| `/lezzetlerimiz` | Katalog özeti | 4 kategori kartı + öne çıkanlar |
+| `/lezzetlerimiz` | Katalog özeti | Dönen vitrin (`Showcase.tsx`, ürünler `showcase.json`), kategori kartları, fiyat listesi |
 | `/lezzetlerimiz/yas-pasta` | Yaş Pasta | Asıl SEO sayfası |
 | `/lezzetlerimiz/kuru-pasta` | Kuru Pasta | |
 | `/lezzetlerimiz/sutlu-tatlilar` | Sütlü Tatlılar | |

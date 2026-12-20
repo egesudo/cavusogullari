@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import { business, categories, pricesUpdatedAt, products, productsIn, publishedCategories, reviews } from '.'
 import media from './media.json'
+import showcase from './showcase.json'
 
 const unique = (xs: string[]) => new Set(xs).size === xs.length
 const positive = (n: number) => Number.isInteger(n) && n > 0
@@ -61,4 +62,14 @@ it('ürün görsellerinin hepsi işlenmiş', () => {
 
 it('fiyatı olmayan kategori yayınlanmaz', () => {
   for (const c of categories) expect(publishedCategories.includes(c)).toBe(productsIn(c.slug).length > 0)
+})
+
+it('dönen vitrinin ürünleri satışta ve kesilmiş görseli var', () => {
+  const ids = [showcase.center, ...showcase.around]
+  expect(unique(ids)).toBe(true)
+  expect(showcase.around).toHaveLength(8) // index.css halkayı 8 yere böler
+  for (const id of ids) {
+    expect(products.find((p) => p.id === id)?.available, id).toBe(true)
+    expect(Object.keys(media)).toContain(`vitrin-${id}`)
+  }
 })

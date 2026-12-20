@@ -35,6 +35,7 @@ it.each([
   ['yesil-700', 'mermer-100', 4.5],
   ['mermer-100', 'granit-900', 4.5],
   ['altin-300', 'granit-900', 4.5],
+  ['altin-300', 'kirmizi-600', 3], // dönen vitrin: yalnızca büyük yazı
   ['altin-500', 'granit-900', 4.5],
   // Odak halkası, kenarlık ve büyük öğeler
   ['karamel-500', 'kutu-50', 3],

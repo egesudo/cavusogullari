@@ -39,3 +39,5 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Renkli pastane çizimleri `components/Treats.tsx` içinde (footer). Süstür, `aria-hidden` kalır, yazının üstüne binmez.
 - Site PWA: `scripts/sw.js` derlemede `dist/sw.js` olur. Sayfalar önce ağdan gelir, kayıtlı kopya yalnızca internetsizken. Manifest `npm run share` ile yazılır, elle düzenleme.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.
+- Dönen vitrin (Lezzetlerimiz başı): `components/Showcase.tsx`, ürünler `src/data/showcase.json` (çevrede tam 8 ürün, `index.css` halkayı 8'e böler). Zemini kesilmiş görseller `npm run vitrin` (`scripts/vitrin.mjs`) ile `image-video/vitrin/` içine, sonra `npm run media -- vitrin` ile siteye girer. Kırmızı zemin burada kullanıcı kararıdır, üstünde altın yalnızca büyük yazıda.
+- `npm run media` bütün görselleri baştan üretir (4-5 dakika). Tek grup için adın başını yaz: `npm run media -- vitrin`.

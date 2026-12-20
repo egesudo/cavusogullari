@@ -301,6 +301,157 @@ html:has(dialog[open]) {
   }
 }
 
+/* Dönen vitrin (Showcase.tsx). Ürünler elips üzerinde döner; öndeki büyür, arkadaki pastanın arkasından geçer (sıra translateZ ile).
+   Hareket kapalıyken animasyon durur ama ürünler gecikme sayesinde halkadaki yerinde kalır. */
+.vitrin {
+  background: radial-gradient(60rem 40rem at 72% 45%, var(--kirmizi-600) 35%, transparent 100%) var(--kirmizi-900);
+}
+@media (width < 64rem) {
+  .vitrin {
+    background: linear-gradient(var(--kirmizi-600) 75%, var(--kirmizi-900) 130%) var(--kirmizi-600);
+  }
+}
+.vitrin-sahne {
+  container-type: inline-size;
+}
+.vitrin-tur {
+  position: relative;
+  height: 84cqw;
+  transform-style: preserve-3d;
+}
+.vitrin-orta,
+.vitrin-urun {
+  position: absolute;
+}
+.vitrin-orta {
+  top: 14cqw;
+  left: 23cqw;
+  width: 54cqw;
+}
+.vitrin-urun {
+  --rx: 37cqw;
+  --ry: 26cqw;
+  top: 30cqw;
+  left: 36.5cqw;
+  width: 27cqw;
+  animation: vitrin-tur 40s linear infinite paused;
+}
+.vitrin-urun:nth-child(2) {
+  animation-delay: -2.5s;
+}
+.vitrin-urun:nth-child(3) {
+  animation-delay: -37.5s;
+}
+.vitrin-urun:nth-child(4) {
+  animation-delay: -32.5s;
+}
+.vitrin-urun:nth-child(5) {
+  animation-delay: -27.5s;
+}
+.vitrin-urun:nth-child(6) {
+  animation-delay: -22.5s;
+}
+.vitrin-urun:nth-child(7) {
+  animation-delay: -17.5s;
+}
+.vitrin-urun:nth-child(8) {
+  animation-delay: -12.5s;
+}
+.vitrin-urun:nth-child(9) {
+  animation-delay: -7.5s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vitrin-urun {
+    animation-play-state: running;
+  }
+  [data-bekle] .vitrin-urun,
+  .vitrin-tur:has(:focus-visible, :active) .vitrin-urun {
+    animation-play-state: paused;
+  }
+  @media (hover: hover) {
+    .vitrin-tur:has(button:hover) .vitrin-urun {
+      animation-play-state: paused;
+    }
+  }
+}
+@keyframes vitrin-tur {
+  0% {
+    transform: translate3d(calc(var(--rx) * -0.383), calc(var(--ry) * 0.924), 55.433px) scale(1.101);
+  }
+  4.167% {
+    transform: translate3d(calc(var(--rx) * -0.131), calc(var(--ry) * 0.991), 59.487px) scale(1.118);
+  }
+  8.333% {
+    transform: translate3d(calc(var(--rx) * 0.131), calc(var(--ry) * 0.991), 59.487px) scale(1.118);
+  }
+  12.5% {
+    transform: translate3d(calc(var(--rx) * 0.383), calc(var(--ry) * 0.924), 55.433px) scale(1.101);
+  }
+  16.667% {
+    transform: translate3d(calc(var(--rx) * 0.609), calc(var(--ry) * 0.793), 47.601px) scale(1.068);
+  }
+  20.833% {
+    transform: translate3d(calc(var(--rx) * 0.793), calc(var(--ry) * 0.609), 36.526px) scale(1.022);
+  }
+  25% {
+    transform: translate3d(calc(var(--rx) * 0.924), calc(var(--ry) * 0.383), 22.961px) scale(0.966);
+  }
+  29.167% {
+    transform: translate3d(calc(var(--rx) * 0.991), calc(var(--ry) * 0.131), 7.832px) scale(0.903);
+  }
+  33.333% {
+    transform: translate3d(calc(var(--rx) * 0.991), calc(var(--ry) * -0.131), -7.832px) scale(0.837);
+  }
+  37.5% {
+    transform: translate3d(calc(var(--rx) * 0.924), calc(var(--ry) * -0.383), -22.961px) scale(0.774);
+  }
+  41.667% {
+    transform: translate3d(calc(var(--rx) * 0.793), calc(var(--ry) * -0.609), -36.526px) scale(0.718);
+  }
+  45.833% {
+    transform: translate3d(calc(var(--rx) * 0.609), calc(var(--ry) * -0.793), -47.601px) scale(0.672);
+  }
+  50% {
+    transform: translate3d(calc(var(--rx) * 0.383), calc(var(--ry) * -0.924), -55.433px) scale(0.639);
+  }
+  54.167% {
+    transform: translate3d(calc(var(--rx) * 0.131), calc(var(--ry) * -0.991), -59.487px) scale(0.622);
+  }
+  58.333% {
+    transform: translate3d(calc(var(--rx) * -0.131), calc(var(--ry) * -0.991), -59.487px) scale(0.622);
+  }
+  62.5% {
+    transform: translate3d(calc(var(--rx) * -0.383), calc(var(--ry) * -0.924), -55.433px) scale(0.639);
+  }
+  66.667% {
+    transform: translate3d(calc(var(--rx) * -0.609), calc(var(--ry) * -0.793), -47.601px) scale(0.672);
+  }
+  70.833% {
+    transform: translate3d(calc(var(--rx) * -0.793), calc(var(--ry) * -0.609), -36.526px) scale(0.718);
+  }
+  75% {
+    transform: translate3d(calc(var(--rx) * -0.924), calc(var(--ry) * -0.383), -22.961px) scale(0.774);
+  }
+  79.167% {
+    transform: translate3d(calc(var(--rx) * -0.991), calc(var(--ry) * -0.131), -7.832px) scale(0.837);
+  }
+  83.333% {
+    transform: translate3d(calc(var(--rx) * -0.991), calc(var(--ry) * 0.131), 7.832px) scale(0.903);
+  }
+  87.5% {
+    transform: translate3d(calc(var(--rx) * -0.924), calc(var(--ry) * 0.383), 22.961px) scale(0.966);
+  }
+  91.667% {
+    transform: translate3d(calc(var(--rx) * -0.793), calc(var(--ry) * 0.609), 36.526px) scale(1.022);
+  }
+  95.833% {
+    transform: translate3d(calc(var(--rx) * -0.609), calc(var(--ry) * 0.793), 47.601px) scale(1.068);
+  }
+  100% {
+    transform: translate3d(calc(var(--rx) * -0.383), calc(var(--ry) * 0.924), 55.433px) scale(1.101);
+  }
+}
+
 /* Footer'daki "Animasyonları durdur" anahtarı <html data-hareket="kapali"> yazar. */
 :root[data-hareket='kapali'] * {
   animation-play-state: paused !important;

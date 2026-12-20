@@ -11,6 +11,7 @@
     "test": "vitest run",
     "media": "node scripts/media.mjs",
     "video": "node scripts/video.mjs",
+    "vitrin": "node scripts/vitrin.mjs",
     "share": "node scripts/share.mjs"
   },
   "dependencies": {

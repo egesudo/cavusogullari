@@ -141,6 +141,7 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 | A17 | **Açılış ekranı** | Ana sayfa, ziyaret başına bir kez | Siyah granit, ortada logo, çevresinde 8 altın çizgi çizim. 2 sn sonunda baklava dilimi gibi açılır (`clip-path`). Kararı `public/acilis.js` ilk kareden önce verir, hareket yalnızca CSS'tedir. Dokununca geçilir | Düşük |
 | A18 | **Gökyüzü** | Hikâyemiz, "Bizde bir gün" | Sabah kreminden gece granitine geçen şerit, 4 çizim. Güneş yay boyunca ilerleyip hilale döner (4,5 sn, bir kez). Telefonda ve tablette şerit dikeydir, güneş hareket etmez. O anki adım "Şu an" ile işaretlenir | Düşük |
 | A19 | **Saçılmış baskılar** | Hikâyemiz, "Dükkândan kareler" | Siyah tezgâhta eğik duran, kenarından çikolata ve krema akan 5 baskı. Tek tek bırakılır, üzerine gelinen doğrulur. Yazı gösterilmez | Düşük |
+| A20 | **Dönen vitrin** | Lezzetlerimiz sayfasının başı | Logo kırmızısı zeminde, standda yaş pasta; 8 çeşit çevresinde 40 saniyede bir tur döner. Yalnızca CSS (`index.css` "Dönen vitrin"), sıra `translateZ` ile. Üzerine gelince, klavyeyle gezerken ve pencere açıkken bekler, hareket kapalıyken ürünler halkada durur. "Vitrinde şimdi" öne gelen ürünün adını ve fiyatını yazar | Orta |
 | A16 | **Pencere, sepet, menü, sorular** | Ürün penceresi, sepet, mobil menü, SSS | `@starting-style` ile açılış, `afterExit` ile kapanış | Düşük |
 
 ### 5.3 Örnek: dilim açılışı (A2)
@@ -171,7 +172,7 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 |---|---|
 | `prefers-reduced-motion: reduce` | A1, A2, A3, A5, A6, A7, A8, A9, A13, A15, A16 kapalı. Yorum şeridi yatay kaydırılabilir diziye döner, videolar poster karede durur |
 | `Save-Data` açık veya yavaş bağlantı | Videolar yüklenmez, poster gösterilir |
-| 5 sn'den uzun otomatik hareket (A4, A10) | Görünür **Duraklat** düğmesi veya hareketi duraklatan ortak "Animasyonları durdur" anahtarı (footer'da) |
+| 5 sn'den uzun otomatik hareket (A4, A10, A20) | Görünür **Duraklat** düğmesi veya hareketi duraklatan ortak "Animasyonları durdur" anahtarı (footer'da) |
 | Odak | Animasyon odak halkasını gizlemez. Tüm etkileşimler klavyeyle de çalışır |
 
 ### 5.5 Sonraya bırakılan fikirler (V2)

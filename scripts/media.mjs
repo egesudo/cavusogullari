@@ -1,5 +1,6 @@
 // Ham görselleri (image-video/) siteye hazırlar: keser, AVIF/WebP üretir, EXIF/GPS siler.
 // Kullanım: npm run media
+// Yalnızca adı uyanlar (hızlı): npm run media -- vitrin
 // Küçük kareler Real-ESRGAN ile 4 kat büyütülür ve image-video/net/ içinde saklanır. Program projede yoktur;
 // yeni kare eklenince bir kez: REALESRGAN=<realesrgan-ncnn-vulkan.exe yolu> npm run media
 // Gerçek fotoğraf gelince: ürün kimliğiyle image-video/urun/ içine koy (örn. soguk-baklava.jpg), komutu yeniden çalıştır.
@@ -41,7 +42,8 @@ const rows = [
 ]
 
 /** name → { width, height, widths }: Picture bileşeni buradan okur. */
-const manifest = {}
+const only = process.argv[2] ?? ''
+const manifest = only ? JSON.parse(await readFile(join(root, 'src', 'data', 'media.json'), 'utf8')) : {}
 
 async function write(name, image) {
   const { data, info } = await image.toBuffer({ resolveWithObject: true })
@@ -62,7 +64,7 @@ async function write(name, image) {
 
 await mkdir(out, { recursive: true })
 // Önceki çıktılar silinir ki ölçüsü değişen görselin eski dosyaları kalmasın.
-for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan|kare|logo|usta).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
+for (const f of await readdir(out)) if (/^(urun|vitrin|dis-cephe|baklava|dukkan|kare|logo|usta).*-\d+\.(avif|webp)$/.test(f) && f.startsWith(only)) await rm(join(out, f))
 const jobs = []
 /** Büyütülecek küçük kareler: [ad, görsel] */
 const small = []
@@ -136,6 +138,10 @@ for (const [name, image] of small) {
   jobs.push([name, existsSync(sharpCopy) ? () => sharp(sharpCopy) : image])
 }
 
+// Dönen vitrinin zemini kesilmiş ürünleri (npm run vitrin üretir)
+const cutouts = join(raw, 'vitrin')
+for (const file of existsSync(cutouts) ? await readdir(cutouts) : []) jobs.push([parse(file).name, () => sharp(join(cutouts, file))])
+
 // 4) Gerçek ürün fotoğrafları: ürünün geçici karesinin yerine geçer. 600 px'ten küçük dosya panodaki kareden iyi değildir, atlanır.
 const { products } = JSON.parse(await readFile(join(root, 'src', 'data', 'products.json'), 'utf8'))
 const real = join(raw, 'urun')
@@ -155,7 +161,8 @@ for (const file of existsSync(real) ? await readdir(real) : []) {
 }
 if (skipped.length) console.warn(`urun/ içinde atlanan ${skipped.length} dosya (600 px'ten küçük veya adı ürün kimliği değil): ${skipped.join(', ')}`)
 
-await Promise.all(jobs.map(([name, image]) => write(name, image().toColourspace('srgb').png())))
+const todo = jobs.filter(([name]) => name.startsWith(only))
+await Promise.all(todo.map(([name, image]) => write(name, image().toColourspace('srgb').png())))
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)))
 await writeFile(join(root, 'src', 'data', 'media.json'), JSON.stringify(sorted, null, 2) + '\n')
-console.log(`${jobs.length} görsel işlendi`)
+console.log(`${todo.length} görsel işlendi`)

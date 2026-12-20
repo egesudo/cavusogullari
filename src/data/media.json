@@ -372,5 +372,87 @@
       800,
       900
     ]
+  },
+  "vitrin-cilek-muz-cikolata": {
+    "width": 1000,
+    "height": 884,
+    "widths": [
+      320,
+      480,
+      800,
+      1000
+    ]
+  },
+  "vitrin-frambuazli-trilece": {
+    "width": 640,
+    "height": 458,
+    "widths": [
+      320,
+      480,
+      640
+    ]
+  },
+  "vitrin-guvec-sutlac": {
+    "width": 640,
+    "height": 515,
+    "widths": [
+      320,
+      480,
+      640
+    ]
+  },
+  "vitrin-ibiza-tatli": {
+    "width": 640,
+    "height": 401,
+    "widths": [
+      320,
+      480,
+      640
+    ]
+  },
+  "vitrin-karamelli-trilece": {
+    "width": 640,
+    "height": 453,
+    "widths": [
+      320,
+      480,
+      640
+    ]
+  },
+  "vitrin-karisik-ekler": {
+    "width": 640,
+    "height": 405,
+    "widths": [
+      320,
+      480,
+      640
+    ]
+  },
+  "vitrin-kazandibi": {
+    "width": 640,
+    "height": 478,
+    "widths": [
+      320,
+      480,
+      640
+    ]
+  },
+  "vitrin-soguk-baklava": {
+    "width": 640,
+    "height": 410,
+    "widths": [
+      320,
+      480,
+      640
+    ]
+  },
+  "vitrin-tatli-kuru-pasta": {
+    "width": 640,
+    "height": 465,
+    "widths": [
+      320,
+      480,
+      640
+    ]
   }
 }
