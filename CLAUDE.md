@@ -27,5 +27,7 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Hosting Vercel: ayarlar ve güvenlik başlıkları `vercel.json` içinde. CSP satır içi stile izin vermez, `style={{}}` yazma. Alan adı yokken Vercel adresi (`tempUrl`) yalnızca paylaşım etiketlerinde kullanılır, sayfalar `noindex` kalır.
 - Yasal unvan, vergi no, MERSİS `business.json` → `legal`. "TODO" kaldıkça sitede görünmez, dolunca footer ve yasal sayfalarda çıkar.
 - Paylaşım görselleri ve simgeler `npm run share` ile üretilir (Chrome gerekir). Kategori görseli veya adı değişince yeniden çalıştır.
+- Instagram yerleştirme kodu (embed) KULLANILMAZ, gönderiler girişsiz açılmadığı için bağlantı profile gider. Takipçi sayısı `business.json` → `instagram`, tarihiyle birlikte güncellenir.
+- Şubeler `business.json` → `branches`. Online sipariş ve teslim saati denetimi ana pastanenin saatine göredir.
 - Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

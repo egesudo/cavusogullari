@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { business, pricesUpdatedAt, publishedCategories } from '../data'
 import { hoursText } from '../lib/open-status'
-import { faqPage, menu } from '../lib/schema'
+import { branches, faqPage, menu } from '../lib/schema'
 import About from './About'
 import Category from './Category'
 import Contact from './Contact'
@@ -34,7 +34,7 @@ export const pages: Page[] = [
     path: '/',
     name: 'Ana sayfa',
     updated: pricesUpdatedAt,
-    schema: () => [faqPage()],
+    schema: (base) => [faqPage(), ...branches(base)],
     title: `${business.name}, Halkalı Küçükçekmece Pastane`,
     description: `Halkalı Merkez'de yaş pasta, ekler, soğuk baklava ve sütlü tatlılar. ${hoursText} açığız. WhatsApp'tan kolayca sipariş verin.`,
     element: <Home />,
@@ -71,7 +71,8 @@ export const pages: Page[] = [
     name: 'İletişim ve konum',
     updated: business.updatedAt,
     title: `Adres, Telefon ve Saatler, ${business.name}`,
-    description: `${business.address.street}, ${business.address.district}. ${hoursText}. Tel: ${business.phoneDisplay}.`,
+    description: `${business.address.street}, ${business.address.district}. ${hoursText}. Tel: ${business.phoneDisplay}. ${business.branches[0].name} şubesi de bu sayfada.`,
+    schema: branches,
     element: <Contact />,
   },
   {

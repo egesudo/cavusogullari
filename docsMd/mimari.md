@@ -77,7 +77,8 @@ docs/          bu md dosyaları
   "hours": { "label": "Her gün", "opens": "09:00", "closes": "00:00" },
   "googleRating": { "value": 4.4, "asOf": "2026-12" },
   "maps": { "cid": "…", "placeId": "…", "lat": 41.0350638, "lng": 28.7968371 },
-  "instagramUrl": "TODO",
+  "branches": [{ "id": "halkali-meydan", "name": "Halkalı Meydan", "…": "adres, saat, harita" }],
+  "instagram": { "url": "…", "handle": "gazianteplicavusogullari", "followers": 29700, "asOf": "2026-12" },
   "legal": { "title": "TODO", "taxNo": "TODO", "mersis": "TODO" }
 }
 ```

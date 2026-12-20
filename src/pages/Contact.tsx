@@ -1,3 +1,4 @@
+import BranchCard from '../components/BranchCard'
 import Button from '../components/Button'
 import Container from '../components/Container'
 import Icon from '../components/Icon'
@@ -16,12 +17,12 @@ export default function Contact() {
   return (
     <>
       <PageHeader title="İletişim ve konum">
-        <p>{business.name} Halkalı Merkez’dedir. {hoursText} arası açıktır.</p>
+        <p>Halkalı’da iki adresteyiz. Siparişleriniz için aynı numaradan ulaşabilirsiniz.</p>
       </PageHeader>
-      <Container className="grid gap-10 py-bolum lg:grid-cols-2">
+      <Container className="grid gap-10 pt-bolum pb-10 lg:grid-cols-2">
         <div>
-          <h2 className="sr-only">İletişim bilgileri</h2>
-          <dl className="space-y-6 text-lg">
+          <h2 className="text-2xl font-semibold">{business.name}</h2>
+          <dl className="mt-6 space-y-6 text-lg">
             <div>
               <dt className={termClass}><Icon name="konum" /> Adres</dt>
               <dd className="mt-1">{addressLine}</dd>
@@ -34,6 +35,10 @@ export default function Contact() {
               <dt className={termClass}><Icon name="telefon" /> Telefon</dt>
               <dd><a href={`tel:${business.phone}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{business.phoneDisplay}</a></dd>
             </div>
+            <div>
+              <dt className={termClass}><Icon name="instagram" /> Instagram</dt>
+              <dd><a href={business.instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">@{business.instagram.handle}</a></dd>
+            </div>
           </dl>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href={directionsUrl} icon={<Icon name="yolTarifi" />}>Yol tarifi al</Button>
@@ -42,6 +47,7 @@ export default function Contact() {
         </div>
         <MapFacade />
       </Container>
+      <Container className="pb-bolum"><BranchCard /></Container>
     </>
   )
 }

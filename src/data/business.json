@@ -20,6 +20,23 @@
   "hours": { "label": "Her gün", "opens": "09:00", "closes": "00:00" },
   "googleRating": { "value": 4.4, "asOf": "2026-12" },
   "maps": { "cid": "11145977977992693620", "placeId": "ChIJq8EJXE-kyhQRdMeUxOp3rpo", "lat": 41.0350638, "lng": 28.7968371 },
-  "instagramUrl": "https://www.instagram.com/gazianteplicavusogullari/",
+  "branches": [
+    {
+      "id": "halkali-meydan",
+      "name": "Halkalı Meydan",
+      "mapsName": "Çavuşoğulları Baklava Halkalı Meydan",
+      "address": {
+        "street": "Halkalı Merkez, 1. İkitelli Caddesi No:17/C",
+        "postalCode": "34303",
+        "district": "Küçükçekmece",
+        "city": "İstanbul",
+        "country": "TR"
+      },
+      "phone": "+905423273427",
+      "hours": { "label": "Her gün", "opens": "06:00", "closes": "23:00" },
+      "maps": { "cid": "6345158569788963460", "placeId": "ChIJu9rxMhylyhQRhPrL4xmIDlg", "lat": 41.0371365, "lng": 28.7881905 }
+    }
+  ],
+  "instagram": { "url": "https://www.instagram.com/gazianteplicavusogullari/", "handle": "gazianteplicavusogullari", "followers": 29700, "asOf": "2026-12" },
   "legal": { "title": "TODO", "taxNo": "TODO", "mersis": "TODO" }
 }

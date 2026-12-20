@@ -19,15 +19,16 @@ export function isOpenTime(time: string, opens: string, closes: string) {
 export const isOpenAt = (now: Date, opens: string, closes: string) => isOpenTime(istanbul.format(now), opens, closes)
 
 /** Hazır HTML'de null (nötr metin), tarayıcıda açık/kapalı. */
-export function useIsOpen() {
+export function useIsOpen({ opens, closes } = business.hours) {
   const [open, setOpen] = useState<boolean | null>(null)
   useEffect(() => {
-    const update = () => setOpen(isOpenAt(new Date(), business.hours.opens, business.hours.closes))
+    const update = () => setOpen(isOpenAt(new Date(), opens, closes))
     update()
     const timer = setInterval(update, 30_000)
     return () => clearInterval(timer)
-  }, [])
+  }, [opens, closes])
   return open
 }
 
-export const hoursText = `${business.hours.label} ${business.hours.opens}–${business.hours.closes}`
+export const hoursOf = ({ label, opens, closes } = business.hours) => `${label} ${opens}–${closes}`
+export const hoursText = hoursOf()

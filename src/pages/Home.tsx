@@ -1,3 +1,4 @@
+import BranchCard from '../components/BranchCard'
 import Button from '../components/Button'
 import CategoryCard from '../components/CategoryCard'
 import Container from '../components/Container'
@@ -5,6 +6,7 @@ import Divider from '../components/Divider'
 import Faq from '../components/Faq'
 import Hero from '../components/Hero'
 import Icon, { type IconName } from '../components/Icon'
+import InstagramSection from '../components/InstagramSection'
 import MapFacade from '../components/MapFacade'
 import OpenSign from '../components/OpenSign'
 import ProductCard from '../components/ProductCard'
@@ -140,6 +142,8 @@ export default function Home() {
         <ReviewMarquee />
       </section>
 
+      <InstagramSection />
+
       <section aria-labelledby="nasil" className="py-bolum">
         <Container>
           <h2 id="nasil" className={headingClass}>Nasıl sipariş verilir?</h2>
@@ -170,6 +174,7 @@ export default function Home() {
             </div>
           </div>
           <MapFacade />
+          <BranchCard className="lg:col-span-2" />
         </Container>
       </section>
 

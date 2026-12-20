@@ -1,6 +1,6 @@
 [
-  { "q": "Pastane nerede?", "a": "{name}, {address} adresindedir." },
-  { "q": "Hangi saatlerde açıksınız?", "a": "{hours} arası açığız." },
+  { "q": "Pastane nerede?", "a": "{name}, {address} adresindedir. {branch} şubemiz {branchAddress} adresindedir." },
+  { "q": "Hangi saatlerde açıksınız?", "a": "{hours} arası açığız. {branch} şubemiz {branchHours} arası açıktır." },
   { "q": "Nasıl sipariş veririm?", "a": "Sitede ürünleri sepete ekleyin, hazır mesajla WhatsApp’a geçin. Siparişiniz WhatsApp’ta onaylanınca kesinleşir. Dilerseniz {phone} numarasını da arayabilirsiniz." },
   { "q": "Yaş pasta için ne kadar önce sipariş vermeliyim?", "a": "Hazırlık süresi pastaya göre değişir, kesin zamanı WhatsApp’ta teyit ederiz. Gününüz belliyse erken yazmanızı öneririz." },
   { "q": "Adrese teslimat var mı?", "a": "Evet, paket servisimiz var. Bölgenizi, ücreti ve teslim saatini WhatsApp’tan sorabilirsiniz. Dilerseniz siparişinizi pastaneden de alabilirsiniz." },

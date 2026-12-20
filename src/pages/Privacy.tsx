@@ -32,6 +32,10 @@ const sections: Section[] = [
     text: 'Harita, siz “Haritayı göster” düğmesine basana kadar yüklenmez. Bastığınızda Google’a bağlanılır ve Google’ın gizlilik koşulları geçerli olur.',
   },
   {
+    title: 'Instagram',
+    text: 'Sitede Instagram’a ait kod veya izleyici yoktur. Instagram bağlantısına bastığınızda yeni sekmede Instagram açılır ve kendi gizlilik koşulları geçerli olur.',
+  },
+  {
     title: 'Haklarınız',
     text: 'KVKK’nın 11. maddesine göre bize başvurarak:',
     list: [

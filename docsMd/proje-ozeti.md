@@ -26,7 +26,7 @@ Halkalı'daki pastanenin ürünlerini ve fiyatlarını göstermek, müşterinin 
 | 10. Kalite | Testler, telefon ve bilgisayar denetimi, hız ölçümü | Yayından önce hatayı yakalamak |
 | 11. Yayın | GitHub ve Vercel | Her yükleme siteyi kendiliğinden günceller |
 
-**Yayından sonra:** Instagram hesabı, logo ve dükkân cephesi incelendi. Renkler logonun kırmızı ve yeşiline, tezgâhın siyah granitine göre yenilendi. Ürün görselleri 4 kat büyütülüp netleştirildi. Gerçek logo ve paket servis seçeneği eklendi.
+**Yayından sonra:** Instagram hesabı, logo ve dükkân cephesi incelendi. Renkler logonun kırmızı ve yeşiline, tezgâhın siyah granitine göre yenilendi. Ürün görselleri 4 kat büyütülüp netleştirildi. Gerçek logo ve paket servis seçeneği eklendi. Halkalı Meydan şubesi ve Instagram bölümü siteye girdi.
 
 ## 3. Önemli kararlar
 
@@ -35,6 +35,7 @@ Halkalı'daki pastanenin ürünlerini ve fiyatlarını göstermek, müşterinin 
 - **Videolar sessiz ve en çok 5 saniye.** Bölüm ekrana gelince bir kez oynar. Ham videolarda müşteri sesi olduğu için ses silindi.
 - **Kırmızı eylem ve fiyat için, yeşil düğme yalnızca WhatsApp için.** Müşteri nereye basacağını karıştırmaz.
 - **Google puanı arama motorlarına işaretlenmedi.** İşletmenin kendi sitesinde bunu yapması Google kurallarında risklidir. Puan sayfada tarihiyle yazar.
+- **Instagram'ın hazır kutusu kullanılmadı.** Dış kod ve çerez getirir, siteyi yavaşlatır, üye olmayana kayıt penceresi açar. Yerine siteye uygun bir bölüm var: dükkânın gerçek kareleri, takipçi sayısı ve profile giden düğme.
 - **"Ürün görselleri temsilidir" notu var.** Görsellerin çoğu yapay zekâ üretimi, gerçek fotoğraflar gelince not kalkar.
 
 ## 4. SEO ve GEO durumu
@@ -77,6 +78,7 @@ Arama sonuçlarında hangi sırada çıkılacağı garanti edilemez. Yeni bir si
 | Saat, telefon, adres, unvan ve vergi no | `src/data/business.json` |
 | Sık sorulanlar | `src/data/faq.json` |
 | Yorumlar | `src/data/reviews.json` |
+| Şube adresi ve saati (`branches`), takipçi sayısı ve tarihi (`instagram`) | `src/data/business.json` |
 | Gerçek ürün fotoğrafı ekleme | `image-video/urun/` (ad ürün kimliği, kısa kenar en az 600 piksel), sonra `npm run media` |
 
 Her değişiklikten sonra `npm test` ve `npm run build` çalıştırılır, sonra GitHub'a yüklenir. `image-video/` klasörü depoda yoktur, **ayrıca yedekleyin**.

@@ -1,10 +1,21 @@
 import { business } from '../data'
 
-const { street, postalCode, district, city } = business.address
-export const addressLine = `${street}, ${postalCode} ${district}/${city}`
+interface Place {
+  /** Google profilindeki ad */
+  mapsName: string
+  address: typeof business.address
+  maps: { cid: string; placeId: string }
+}
 
-const { cid, placeId } = business.maps
-/** Google İşletme Profili. Adla arama yapılmaz: yakında benzer adlı başka işletmeler var. */
-export const mapsUrl = `https://www.google.com/maps?cid=${cid}`
-export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${business.name}, ${addressLine}`)}&destination_place_id=${placeId}`
+/** Bağlantılar Google İşletme Profili'ne gider. Adla arama yapılmaz: yakında benzer adlı başka işletmeler var. */
+export function placeOf({ mapsName, address: a, maps }: Place) {
+  const addressLine = `${a.street}, ${a.postalCode} ${a.district}/${a.city}`
+  return {
+    addressLine,
+    mapsUrl: `https://www.google.com/maps?cid=${maps.cid}`,
+    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${mapsName}, ${addressLine}`)}&destination_place_id=${maps.placeId}`,
+  }
+}
+
+export const { addressLine, mapsUrl, directionsUrl } = placeOf({ ...business, mapsName: business.name })
 export const mapsEmbedUrl = `${mapsUrl}&hl=tr&output=embed`

@@ -8,4 +8,5 @@ it('cevaplardaki alanlar business.json ile dolar', () => {
   expect(all).not.toMatch(/[{}]|TODO/)
   expect(all).toContain(business.phoneDisplay)
   expect(all).toContain(business.address.street)
+  expect(all).toContain(business.branches[0].address.street)
 })

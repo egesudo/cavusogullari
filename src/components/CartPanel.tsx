@@ -149,7 +149,7 @@ export default function CartPanel() {
                 </div>
               )}
               <p aria-live="polite" className="mt-3 mb-4">
-                {form.delivery === 'paket' ? 'Bölgeyi ve ücreti WhatsApp’ta konuşuruz. Adresinizi orada yazabilirsiniz.' : 'Siparişinizi pastaneden alırsınız.'} Aşağıdakiler isteğe bağlıdır.
+                {form.delivery === 'paket' ? 'Bölgeyi ve ücreti WhatsApp’ta konuşuruz. Adresinizi orada yazabilirsiniz.' : `Siparişinizi ${business.address.street} adresinden alırsınız. ${business.branches[0].name} şubesinden almak isterseniz nota yazın.`} Aşağıdakiler isteğe bağlıdır.
               </p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="min-w-0">

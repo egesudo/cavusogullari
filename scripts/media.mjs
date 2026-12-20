@@ -62,7 +62,7 @@ async function write(name, image) {
 
 await mkdir(out, { recursive: true })
 // Önceki çıktılar silinir ki ölçüsü değişen görselin eski dosyaları kalmasın.
-for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan|logo).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
+for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan|kare|logo).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
 const jobs = []
 /** Büyütülecek küçük kareler: [ad, görsel] */
 const small = []
@@ -112,7 +112,8 @@ jobs.push(['dis-cephe-kose', () => sharp(join(raw, 'çavuşoğlu3.webp')).rotate
 // 3) Videolardan alınan gerçek kareler (npm run video üretir)
 const stills = join(raw, 'kare')
 for (const file of existsSync(stills) ? await readdir(stills) : []) {
-  jobs.push([parse(file).name, () => sharp(join(stills, file))])
+  // kare-*: Instagram bölümünün küçük kareleri, büyütülür
+  ;(file.startsWith('kare-') ? small : jobs).push([parse(file).name, () => sharp(join(stills, file))])
 }
 
 // Baklava kartı: tezgâh karesinin dolu tepsileri (yarısı boş tepsi dışarıda kalır)

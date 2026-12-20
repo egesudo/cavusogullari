@@ -36,6 +36,46 @@
       576
     ]
   },
+  "kare-pastalar": {
+    "width": 1120,
+    "height": 1120,
+    "widths": [
+      320,
+      480,
+      800,
+      1120
+    ]
+  },
+  "kare-tepsiler": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [
+      320,
+      480,
+      800,
+      1200
+    ]
+  },
+  "kare-tezgah": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [
+      320,
+      480,
+      800,
+      1200
+    ]
+  },
+  "kare-vitrin": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [
+      320,
+      480,
+      800,
+      1200
+    ]
+  },
   "logo": {
     "width": 950,
     "height": 502,

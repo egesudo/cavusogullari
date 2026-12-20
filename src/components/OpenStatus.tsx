@@ -1,14 +1,14 @@
 import { business } from '../data'
-import { hoursText, useIsOpen } from '../lib/open-status'
+import { hoursOf, useIsOpen } from '../lib/open-status'
 
 /** Hazır HTML'de yalnızca saatler; tarayıcıda açık/kapalı bilgisi eklenir. */
-export default function OpenStatus({ className = '' }: { className?: string }) {
-  const open = useIsOpen()
-  if (open === null) return <span className={className}>{hoursText}</span>
+export default function OpenStatus({ hours = business.hours, className = '' }: { hours?: typeof business.hours; className?: string }) {
+  const open = useIsOpen(hours)
+  if (open === null) return <span className={className}>{hoursOf(hours)}</span>
   return (
     <span className={className}>
       <strong className="font-semibold">{open ? 'Şu an açığız' : 'Şu an kapalıyız'}</strong>
-      {open ? `, ${business.hours.opens}–${business.hours.closes}` : `, açılış ${business.hours.opens}`}
+      {open ? `, ${hours.opens}–${hours.closes}` : `, açılış ${hours.opens}`}
     </span>
   )
 }

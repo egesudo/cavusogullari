@@ -20,7 +20,7 @@ export default function About() {
         />
         <div className="max-w-prose space-y-5 text-lg">
           <h2 className="text-3xl font-semibold">Vitrin, tepsi ve dilim</h2>
-          <p>Çavuşoğulları’nın kuruluş yılı {business.founded}. Bu tarih logomuzda da yazar.</p>
+          <p>Çavuşoğulları’nın kuruluş yılı {business.founded}. Bu tarih logomuzda da yazar. Bugün {business.branches[0].name}’da da bir şubemiz var.</p>
           <p>Kapıdan girince sizi yaş pastalar ve tatlılarla dolu bir vitrin karşılar. Baklavalar tezgâhta tepsi tepsi durur.</p>
           <p>Müşteri yorumlarında en sık güler yüz, tazelik ve ikram geçiyor. Ayaküstü uğradığında bile çay ikram edildiğini yazanlar var.</p>
         </div>

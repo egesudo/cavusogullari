@@ -47,6 +47,19 @@ describe('yapılandırılmış veri', () => {
     for (const p of pages) expect(head(p.path)).not.toMatch(/AggregateRating|"Review"/)
   })
 
+  it('şube ayrı bir işletme kaydıdır, kendi adresi ve saati vardır', () => {
+    const [b] = business.branches
+    for (const path of ['/', '/iletisim']) {
+      expect(graph(path).find((n) => n['@id'] === `${base}/#${b.id}`)).toMatchObject({
+        '@type': 'Bakery',
+        parentOrganization: { '@id': `${base}/#bakery` },
+        address: { streetAddress: b.address.street },
+        openingHoursSpecification: [{ opens: '06:00', closes: '23:00' }],
+      })
+    }
+    expect(node('/', 'Bakery')).toMatchObject({ sameAs: expect.arrayContaining([business.instagram.url]) })
+  })
+
   it('SSS ana sayfada, gezinti izi iç sayfalarda', () => {
     expect((node('/', 'FAQPage') as { mainEntity: unknown[] }).mainEntity).toHaveLength(8)
     expect(node('/', 'BreadcrumbList')).toBeUndefined()

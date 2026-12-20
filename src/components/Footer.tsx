@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import { business, known, publishedCategories } from '../data'
-import { addressLine, directionsUrl } from '../lib/maps'
+import { business, publishedCategories } from '../data'
+import { addressLine, directionsUrl, placeOf } from '../lib/maps'
 import { setStopped, useMotion } from '../lib/motion'
-import { hoursText } from '../lib/open-status'
+import { hoursOf, hoursText } from '../lib/open-status'
 import { legalLines } from '../lib/seller'
 import Container from './Container'
 import GoldenTrio from './GoldenTrio'
@@ -14,7 +14,6 @@ const headingClass = 'mb-2 text-lg font-semibold text-altin-300'
 
 export default function Footer() {
   const { stopped, reduced } = useMotion()
-  const instagram = known(business.instagramUrl)
 
   return (
     <footer className="bg-granit-900 text-mermer-100">
@@ -47,14 +46,19 @@ export default function Footer() {
               Yol tarifi al
             </a>
           </p>
-          {instagram && (
-            <p>
-              <a href={instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                <Icon name="instagram" className="size-5" />
-                Instagram
-              </a>
-            </p>
-          )}
+          <p>
+            <a href={business.instagram.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <Icon name="instagram" className="size-5" />
+              Instagram’da takip edin
+            </a>
+          </p>
+          {business.branches.map((b) => (
+            <div key={b.id} className="mt-4">
+              <h3 className="font-semibold text-altin-300">{b.name} şubesi</h3>
+              <p>{placeOf(b).addressLine}</p>
+              <p>{hoursOf(b.hours)}</p>
+            </div>
+          ))}
         </address>
 
         <nav aria-labelledby="footer-lezzet">

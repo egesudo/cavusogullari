@@ -1,17 +1,29 @@
-import { business, groupsOf, known, pricesUpdatedAt, productsIn } from '../data'
+import { business, groupsOf, pricesUpdatedAt, productsIn } from '../data'
 import type { Product } from '../data/types'
 import { faq } from './faq'
-import { mapsUrl } from './maps'
+import { mapsUrl, placeOf } from './maps'
 import { optionsOf } from './pricing'
 
 type Node = Record<string, unknown>
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
+/** Adres, konum ve saat: merkez ve şubeler için aynı biçim */
+const placeNode = ({ address: a, maps, hours }: Pick<typeof business, 'address' | 'maps' | 'hours'>): Node => ({
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: a.street,
+    postalCode: a.postalCode,
+    addressLocality: a.district,
+    addressRegion: a.city,
+    addressCountry: a.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: maps.lat, longitude: maps.lng },
+  openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: hours.opens, closes: hours.closes }],
+})
+
 /** İşletme kimliği (seo-geo.md §3). AggregateRating ve Review bilerek yok. */
 export function bakery(base: string): Node {
-  const { address: a, hours } = business
-  const sameAs = [mapsUrl, known(business.instagramUrl)].filter(Boolean)
   return {
     '@type': business.schemaType,
     '@id': `${base}/#bakery`,
@@ -21,21 +33,26 @@ export function bakery(base: string): Node {
     telephone: business.phone,
     image: [`${base}/og/ana.jpg`],
     logo: `${base}/icon-512.png`,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: a.street,
-      postalCode: a.postalCode,
-      addressLocality: a.district,
-      addressRegion: a.city,
-      addressCountry: a.country,
-    },
-    geo: { '@type': 'GeoCoordinates', latitude: business.maps.lat, longitude: business.maps.lng },
+    ...placeNode(business),
     hasMap: mapsUrl,
-    openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS, opens: hours.opens, closes: hours.closes }],
     hasMenu: `${base}/lezzetlerimiz`,
-    sameAs,
+    sameAs: [mapsUrl, business.instagram.url],
   }
 }
+
+export const branches = (base: string): Node[] =>
+  business.branches.map((b) => ({
+    '@type': business.schemaType,
+    '@id': `${base}/#${b.id}`,
+    name: b.mapsName,
+    parentOrganization: { '@id': `${base}/#bakery` },
+    url: `${base}/iletisim`,
+    telephone: b.phone,
+    image: [`${base}/og/ana.jpg`],
+    ...placeNode(b),
+    hasMap: placeOf(b).mapsUrl,
+    sameAs: [placeOf(b).mapsUrl],
+  }))
 
 export const website = (base: string): Node => ({
   '@type': 'WebSite',

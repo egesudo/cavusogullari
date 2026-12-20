@@ -98,7 +98,8 @@ Ek şemalar: kategori sayfalarında `BreadcrumbList`, SSS'te `FAQPage` (zengin s
 2. **Google İşletme Profili:** kategori "Pastane", site adresi, güncel saatler, gerçek fotoğraflar, ürün/menü alanı, yorumlara cevap.
 3. GBP'deki site bağlantısına izleme etiketi: `?utm_source=google&utm_medium=gbp`.
 4. Search Console + Bing Webmaster Tools doğrulaması, site haritası gönderimi.
-5. Resmî ad **Çavuşoğulları Pastahanesi** (karar verildi). Site, şema, GBP, Yandex/Apple/Bing profillerinde aynı yazım kullanılır. Tabela ve vergi levhasındaki yazımın da aynı olduğu yayından önce kontrol edilir.
+5. **Halkalı Meydan şubesi** (1. İkitelli Caddesi No:17/C, her gün 06:00–23:00) ayrı `Bakery` kaydıdır, `parentOrganization` ile ana işletmeye bağlıdır. Google'da aynı adrese ait ikinci kayıt ("Gaziantepli Çavuşoğullari", 1 yorum) sahibi tarafından birleştirilmeli.
+6. Resmî ad **Çavuşoğulları Pastahanesi** (karar verildi). Site, şema, GBP, Yandex/Apple/Bing profillerinde aynı yazım kullanılır. Tabela ve vergi levhasındaki yazımın da aynı olduğu yayından önce kontrol edilir.
 
 ## 6. GEO
 
