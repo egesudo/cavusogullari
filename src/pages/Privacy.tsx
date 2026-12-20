@@ -12,8 +12,8 @@ const sections = [
     text: 'Harita, siz “Haritayı göster” düğmesine basana kadar yüklenmez. Bastığınızda Google’a bağlanılır.',
   },
   {
-    title: 'Cihazınızda saklanan tercih',
-    text: 'Animasyonları durdurursanız bu tercih yalnızca kendi tarayıcınızda saklanır.',
+    title: 'Cihazınızda saklananlar',
+    text: 'Sepetinizdeki ürünler, varsa pasta yazısı ve animasyon tercihiniz yalnızca kendi tarayıcınızda saklanır. Sepeti boşaltınca ürünler silinir. Ad, not ve teslim zamanı saklanmaz, sayfayı kapatınca kaybolur.',
   },
 ]
 

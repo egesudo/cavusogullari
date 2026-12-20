@@ -91,6 +91,10 @@ for (const file of existsSync(stills) ? await readdir(stills) : []) {
 const real = join(raw, 'urun')
 for (const file of existsSync(real) ? await readdir(real) : []) {
   const { name } = parse(file)
+  if (!name.startsWith('urun-')) {
+    console.warn(`Atlandı (ad urun-… ile başlamalı): ${file}`)
+    continue
+  }
   const job = [name, () => sharp(join(real, file)).rotate().resize(1200, 1500, { fit: 'cover', withoutEnlargement: true })]
   const i = jobs.findIndex(([n]) => n === name)
   if (i >= 0) jobs[i] = job

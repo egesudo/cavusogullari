@@ -1,7 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useCart, watchCart } from '../lib/cart'
 import { watchMotion } from '../lib/motion'
 import { pageFor } from '../pages'
+import CartBar from './CartBar'
+import CartPanel from './CartPanel'
 import Footer from './Footer'
 import Header from './Header'
 
@@ -10,7 +13,11 @@ export default function Layout({ children }: { children: ReactNode }) {
   const main = useRef<HTMLElement>(null)
   const shownPath = useRef(pathname)
 
+  const cartOpen = useCart((s) => s.open)
+  const message = useCart((s) => s.message)
+
   useEffect(watchMotion, [])
+  useEffect(watchCart, [])
 
   // Sayfa değişince: başlık güncellenir, en üste çıkılır, odak içeriğe geçer (ekran okuyucu yeni sayfayı duyurur).
   useEffect(() => {
@@ -36,6 +43,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <Footer />
+      <CartBar />
+      {cartOpen && <CartPanel />}
+      <output className="sr-only">{message}</output>
     </>
   )
 }

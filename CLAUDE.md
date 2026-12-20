@@ -19,5 +19,7 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Videolarda oynat/duraklat düğmesi YOK (kullanıcı kararı): görününce bir kez oynar, kendiliğinden durur. Klipler 5 sn'yi geçmez.
 - Videolar `scripts/video.mjs` ile üretilir (ffmpeg geçici klasöre indirilir, projeye eklenmez). Ham video public/ altına KONMAZ: ses ve dükkân videosunda oturan bir kişi var. Python kurulmadı.
 - vite-react-ssg KULLANILMAZ: react-router 6'ya bağlı, o sürümde düzeltmesi olmayan yüksek seviye açık var (GHSA-x8j4-g9rr-8j87).
+- Sepet: `src/lib/cart.ts` (zustand + `localStorage` "sepet"). Fiyat, ad, not ve teslim zamanı cihaza YAZILMAZ.
+- `image-video/urun/` içindeki fotoğrafın adı `urun-` ile başlamalı, yoksa `npm run media` atlar.
 - Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

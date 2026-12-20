@@ -418,13 +418,8 @@
       "allergens": [],
       "allergensVerified": false,
       "pricing": {
-        "type": "gram",
-        "refGrams": 500,
-        "refPrice": 340,
-        "grams": [
-          500,
-          1000
-        ]
+        "type": "adet",
+        "price": 340
       }
     },
     {
@@ -443,13 +438,8 @@
       "allergens": [],
       "allergensVerified": false,
       "pricing": {
-        "type": "gram",
-        "refGrams": 500,
-        "refPrice": 340,
-        "grams": [
-          500,
-          1000
-        ]
+        "type": "adet",
+        "price": 340
       }
     },
     {
@@ -468,13 +458,8 @@
       "allergens": [],
       "allergensVerified": false,
       "pricing": {
-        "type": "gram",
-        "refGrams": 500,
-        "refPrice": 340,
-        "grams": [
-          500,
-          1000
-        ]
+        "type": "adet",
+        "price": 340
       }
     },
     {
@@ -493,13 +478,8 @@
       "allergens": [],
       "allergensVerified": false,
       "pricing": {
-        "type": "gram",
-        "refGrams": 500,
-        "refPrice": 340,
-        "grams": [
-          500,
-          1000
-        ]
+        "type": "adet",
+        "price": 340
       }
     },
     {

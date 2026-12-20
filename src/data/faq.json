@@ -1,7 +1,7 @@
 [
   { "q": "Pastane nerede?", "a": "{name}, {address} adresindedir." },
   { "q": "Hangi saatlerde açıksınız?", "a": "{hours} arası açığız." },
-  { "q": "Nasıl sipariş veririm?", "a": "Sitede ürünü ve miktarını seçin, hazır mesajla WhatsApp’a geçin. Siparişiniz WhatsApp’ta onaylanınca kesinleşir. Dilerseniz {phone} numarasını da arayabilirsiniz." },
+  { "q": "Nasıl sipariş veririm?", "a": "Sitede ürünleri sepete ekleyin, hazır mesajla WhatsApp’a geçin. Siparişiniz WhatsApp’ta onaylanınca kesinleşir. Dilerseniz {phone} numarasını da arayabilirsiniz." },
   { "q": "Yaş pasta için ne kadar önce sipariş vermeliyim?", "a": "Hazırlık süresi pastaya göre değişir, kesin zamanı WhatsApp’ta teyit ederiz. Gününüz belliyse erken yazmanızı öneririz." },
   { "q": "Adrese teslimat var mı?", "a": "Şimdilik yok. Siparişler pastaneden gel-al olarak teslim edilir." },
   { "q": "Soğuk baklava var mı?", "a": "Evet. Soğuk lezzetler grubunda, 500 g ve 1 kg olarak satılır." },

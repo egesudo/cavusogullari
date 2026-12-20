@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import type { Product } from '../data/types'
 import { firstChoice, formatPrice, priceFor } from '../lib/pricing'
-import { buildAskLink, buildOrderLink } from '../lib/whatsapp'
+import { buildAskLink } from '../lib/whatsapp'
+import AddButton from './AddButton'
 import Button from './Button'
 import Card from './Card'
 import Picture from './Picture'
@@ -16,7 +17,7 @@ interface Props {
   compact?: boolean
 }
 
-/** Faz 7'de WhatsApp düğmesinin yerini "Sepete ekle" alır. */
+/** Satıştaki ürün sepete eklenir, tükenen WhatsApp'tan sorulur. */
 export default function ProductCard({ product: p, compact = false }: Props) {
   const [selection, setSelection] = useState(() => firstChoice(p.pricing))
   const [open, setOpen] = useState(false)
@@ -56,15 +57,13 @@ export default function ProductCard({ product: p, compact = false }: Props) {
               <span className="sr-only">: {p.name}</span>
             </button>
           )}
-          <Button
-            variant="whatsapp"
-            href={p.available ? buildOrderLink({ items: [{ product: p, selection }] }) : buildAskLink(p.name)}
-            icon={<WhatsAppIcon />}
-            className="w-full"
-          >
-            {p.available ? 'WhatsApp’tan sipariş ver' : 'WhatsApp’tan sor'}
-            <span className="sr-only">: {p.name}</span>
-          </Button>
+          {p.available ? (
+            <AddButton line={{ id: p.id, ...selection }} name={p.name} />
+          ) : (
+            <Button variant="whatsapp" href={buildAskLink(p.name)} icon={<WhatsAppIcon />} className="w-full">
+              WhatsApp’tan sor<span className="sr-only">: {p.name}</span>
+            </Button>
+          )}
         </div>
       </div>
       {open && <ProductDialog product={p} initial={selection} onClose={() => setOpen(false)} />}

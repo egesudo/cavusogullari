@@ -9,11 +9,14 @@ const istanbul = new Intl.DateTimeFormat('en-GB', {
 })
 const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5))
 
-/** Saat dilimi ziyaretçiden bağımsızdır. 00:00 kapanış gün sonu (24:00) sayılır. */
-export function isOpenAt(now: Date, opens: string, closes: string) {
-  const t = minutes(istanbul.format(now))
+/** 00:00 kapanış gün sonu (24:00) sayılır. */
+export function isOpenTime(time: string, opens: string, closes: string) {
+  const t = minutes(time)
   return t >= minutes(opens) && t < (minutes(closes) || 24 * 60)
 }
+
+/** Saat dilimi ziyaretçiden bağımsızdır. */
+export const isOpenAt = (now: Date, opens: string, closes: string) => isOpenTime(istanbul.format(now), opens, closes)
 
 /** Hazır HTML'de null (nötr metin), tarayıcıda açık/kapalı. */
 export function useIsOpen() {

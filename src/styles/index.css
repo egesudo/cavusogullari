@@ -60,6 +60,19 @@ html:has(dialog[open]) {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 
+  /* A8 sepete uçan dilim */
+  .ucan-dilim {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    width: 28px;
+    height: 36px;
+    background: var(--altin-500);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    pointer-events: none;
+  }
+
   /* A1 şerbet */
   .serbet {
     transform-origin: top;
@@ -98,6 +111,13 @@ html:has(dialog[open]) {
   .serit-kutu:hover .serit,
   .serit-durdu {
     animation-play-state: paused;
+  }
+  /* Sepet */
+  .zipla {
+    animation: zipla 400ms var(--ease-out);
+  }
+  .cekmece {
+    animation: cekmece var(--dur-base) var(--ease-out);
   }
   /* A12 */
   .tabela {
@@ -140,6 +160,17 @@ html:has(dialog[open]) {
 @keyframes serit {
   to {
     transform: translateX(-50%);
+  }
+}
+@keyframes zipla {
+  40% {
+    transform: scale(1.35);
+  }
+}
+@keyframes cekmece {
+  from {
+    transform: translateY(2rem);
+    opacity: 0;
   }
 }
 @keyframes tabela {

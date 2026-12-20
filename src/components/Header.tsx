@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { business } from '../data'
+import { useCart } from '../lib/cart'
 import { buildAskLink } from '../lib/whatsapp'
 import Button from './Button'
+import CartButton from './CartButton'
 import Container from './Container'
 import Icon from './Icon'
 import Logo from './Logo'
@@ -32,6 +34,7 @@ function NavLinks() {
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const hasItems = useCart((s) => s.lines.length > 0)
   const toggle = useRef<HTMLButtonElement>(null)
   const { pathname } = useLocation()
 
@@ -83,10 +86,12 @@ export default function Header() {
               href={buildAskLink()}
               icon={<WhatsAppIcon />}
               aria-label="WhatsApp ile Sipariş"
-              className="max-sm:w-12 max-sm:px-0"
+              className={`max-md:w-12 max-md:px-0 ${hasItems ? 'max-md:hidden' : ''}`}
             >
-              <span className="hidden sm:inline">WhatsApp ile Sipariş</span>
+              <span className="hidden md:inline">WhatsApp ile Sipariş</span>
             </Button>
+            {/* Dar ekranda WhatsApp ile yer değiştirir: sepet doluyken sepet, boşken WhatsApp */}
+            <CartButton className={hasItems ? 'inline-flex' : 'hidden md:inline-flex'} />
             <button
               ref={toggle}
               type="button"

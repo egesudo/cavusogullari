@@ -96,9 +96,9 @@ Alt metin önerisi: "Yaş pasta, ekler, soğuk baklava ve sütlü tatlılar. Hal
 ## 7. Katalog ve gramaj seçici
 
 - Ürün kartı: fotoğraf, ad, tek satır tanım, alerjen ikonları, fiyat, **seçici**, "Sepete ekle".
-- **Gramaj (kuru pasta, sütlü tatlılar, soğuk lezzetler, ekler, ibiza):** 500 g / 1 kg çip grubu. Seçince fiyat anında güncellenir. Varsayılan 500 g.
+- **Gramaj (kuru pasta, soğuk lezzetler, ekler, ibiza):** 500 g / 1 kg çip grubu. Seçince fiyat anında güncellenir. Varsayılan 500 g.
 - **Boy (yaş pasta, yalnızca boy/kişilik fiyatı, kilo seçici yok):** kişilik çipleri (4–6, 7–8 ve 10–12 kişilik) + isteğe bağlı "üzerine yazı" (60 karakter).
-- **Adet:** − / + adımlayıcı.
+- **Adet (sütlü tatlılar ve tüm ürünlerin miktarı):** − / + adımlayıcı.
 - Fiyat altında küçük gri not: "KDV dahil".
 - `leadTimeHours` varsa kartta: "Ön sipariş: en az 24 saat önce".
 - Ürün tükendiyse buton "WhatsApp'tan sor" olur.

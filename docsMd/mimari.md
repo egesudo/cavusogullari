@@ -184,7 +184,7 @@ Not: `r4` bir çalışanın adını içerir. Sitede yayımlamadan önce çalış
 |---|---|---|---|
 | Yaş Pasta | `yas-pasta` | `boy` | 4–6 kişilik 1.450 ₺ · 7–8 kişilik 1.800 ₺ · 10–12 kişilik 2.000 ₺ |
 | Kuru Pasta | `kuru-pasta` | `gram` | 500 g 750 ₺ · 1 kg 1.500 ₺ |
-| Sütlü Tatlılar | `sutlu-tatlilar` | `gram` | 500 g 340 ₺ · 1 kg 680 ₺ |
+| Sütlü Tatlılar | `sutlu-tatlilar` | `adet` | 1 adet 340 ₺ (2026-12-20: adetle satılır) |
 | Soğuk Lezzetler (soğuk baklava dahil) | `tatlilar-ekler` | `gram` | 500 g 1.050 ₺ · 1 kg 2.100 ₺ |
 | Ekler | `tatlilar-ekler` | `gram` | 500 g 800 ₺ · 1 kg 1.600 ₺ |
 | İbiza Tatlı | `tatlilar-ekler` | `gram` | 500 g 900 ₺ · 1 kg 1.800 ₺ |

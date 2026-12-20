@@ -7,7 +7,6 @@ const pricing = (id: string) => products.find((p) => p.id === id)!.pricing
 describe('priceFor', () => {
   it.each([
     ['tuzlu-kuru-pasta', 750, 1500],
-    ['karamelli-trilece', 340, 680],
     ['soguk-baklava', 1050, 2100],
     ['karisik-ekler', 800, 1600],
     ['ibiza-tatli', 900, 1800],
@@ -26,7 +25,7 @@ describe('priceFor', () => {
 
   it('adetle çarpar, gramaj seçilmezse 500 g kabul eder', () => {
     expect(priceFor(pricing('karisik-ekler'), { qty: 3 })).toBe(2400)
-    expect(priceFor({ type: 'adet', price: 60 }, { qty: 4 })).toBe(240)
+    expect(priceFor(pricing('karamelli-trilece'), { qty: 2 })).toBe(680)
   })
 
   it('en yakın 1 ₺ değerine yuvarlar', () => {

@@ -29,7 +29,7 @@ const values: { icon: IconName; title: string; quote: string; author: string }[]
 ]
 
 const steps = [
-  { title: 'Seçin', text: 'Ürünü, gramajı veya pasta boyunu seçin. Fiyat hemen güncellenir.' },
+  { title: 'Sepete ekleyin', text: 'Ürünü, gramajı veya pasta boyunu seçin. Fiyat hemen güncellenir.' },
   { title: 'WhatsApp’a geçin', text: 'Sipariş mesajınız hazır gelir. Göndermeden önce değiştirebilirsiniz.' },
   { title: 'Pastaneden alın', text: 'Tutarı ve saati WhatsApp’ta teyit ederiz, siparişinizi gelip alırsınız.' },
 ]
@@ -71,7 +71,7 @@ export default function Home() {
       <section aria-labelledby="one-cikanlar" className="bg-krema-100 py-bolum">
         <Container>
           <h2 id="one-cikanlar" className={headingClass}>Öne çıkanlar</h2>
-          <p className="mt-2 max-w-prose">Müşteri yorumlarında adı geçen yaş pasta, soğuk baklava ve eklerden birer çeşit. Miktarı seçin, siparişi WhatsApp’a taşıyın.</p>
+          <p className="mt-2 max-w-prose">Müşteri yorumlarında adı geçen yaş pasta, soğuk baklava ve eklerden birer çeşit. Miktarı seçin, sepete ekleyin.</p>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((p) => (
               <li key={p.id}><ProductCard product={p} /></li>

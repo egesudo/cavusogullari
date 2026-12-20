@@ -8,7 +8,7 @@ export default function Menu() {
   return (
     <>
       <PageHeader title="Lezzetlerimiz">
-        <p>Yaş pasta boya, diğer ürünler gramaja göre fiyatlanır. Siparişinizi WhatsApp’tan verip pastaneden teslim alabilirsiniz.</p>
+        <p>Yaş pasta boya, sütlü tatlılar adede, diğer ürünler gramaja göre fiyatlanır. Siparişinizi WhatsApp’tan verip pastaneden teslim alabilirsiniz.</p>
       </PageHeader>
       <Container className="py-bolum">
         <h2 className="sr-only">Kategoriler</h2>

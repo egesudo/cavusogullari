@@ -2,12 +2,12 @@ import { useEffect, useId, useRef, useState } from 'react'
 import type { Product } from '../data/types'
 import { allergenNote } from '../lib/allergens'
 import { formatPrice, priceFor, type Selection } from '../lib/pricing'
-import { buildOrderLink, LIMITS } from '../lib/whatsapp'
-import Button from './Button'
+import { LIMITS } from '../lib/whatsapp'
+import AddButton from './AddButton'
 import Icon from './Icon'
 import Picture from './Picture'
 import ProductOptions from './ProductOptions'
-import WhatsAppIcon from './WhatsAppIcon'
+import QtyStepper from './QtyStepper'
 
 interface Props {
   product: Product
@@ -15,18 +15,12 @@ interface Props {
   onClose: () => void
 }
 
-const MAX_QTY = 20
-const stepClass =
-  'inline-flex size-12 cursor-pointer items-center justify-center rounded-full border-2 border-kakao-700 text-kakao-700 hover:bg-krema-100 disabled:cursor-default disabled:opacity-40'
-
 /** Ürün detayı: boy/gramaj, adet ve pastada üzerine yazı. Tarayıcının kendi dialog'u odağı içeride tutar, Esc kapatır. */
 export default function ProductDialog({ product: p, initial, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const id = useId()
   const [selection, setSelection] = useState(initial)
   const [inscription, setInscription] = useState('')
-  const { qty } = selection
-  const setQty = (n: number) => setSelection({ ...selection, qty: n })
 
   useEffect(() => {
     if (!dialog.current!.open) dialog.current!.showModal()
@@ -63,11 +57,7 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
           <ProductOptions product={p} selection={selection} onChange={setSelection} />
           <fieldset>
             <legend className="mb-2 text-sm font-semibold">Adet</legend>
-            <div className="flex items-center gap-2">
-              <button type="button" aria-label="Azalt" disabled={qty <= 1} onClick={() => setQty(qty - 1)} className={stepClass}><Icon name="eksi" /></button>
-              <output className="w-12 text-center text-xl font-semibold">{qty}</output>
-              <button type="button" aria-label="Artır" disabled={qty >= MAX_QTY} onClick={() => setQty(qty + 1)} className={stepClass}><Icon name="arti" /></button>
-            </div>
+            <QtyStepper qty={selection.qty} onChange={(qty) => setSelection({ ...selection, qty })} />
           </fieldset>
           {p.category === 'yas-pasta' && (
             <div>
@@ -91,9 +81,9 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
           <span className="font-serif text-3xl font-semibold text-kakao-700">{formatPrice(priceFor(p.pricing, selection))}</span>{' '}
           <span className="text-sm">KDV dahil</span>
         </p>
-        <Button variant="whatsapp" href={buildOrderLink({ items: [{ product: p, selection, inscription }] })} icon={<WhatsAppIcon />} className="mt-3 w-full">
-          WhatsApp’tan sipariş ver
-        </Button>
+        <div className="mt-3">
+          <AddButton line={{ id: p.id, ...selection, inscription }} name={p.name} onAdded={() => dialog.current!.close()} />
+        </div>
         <p className="mt-4 text-sm">{allergenNote}</p>
       </div>
     </dialog>
