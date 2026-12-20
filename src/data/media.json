@@ -23,6 +23,13 @@
       576
     ]
   },
+  "urun-cilekli-cikolata": {
+    "width": 129,
+    "height": 129,
+    "widths": [
+      129
+    ]
+  },
   "urun-ekler-01": {
     "width": 318,
     "height": 398,
@@ -79,6 +86,13 @@
       318
     ]
   },
+  "urun-karisik-kuru-pasta": {
+    "width": 129,
+    "height": 129,
+    "widths": [
+      129
+    ]
+  },
   "urun-kuru-pasta-01": {
     "width": 298,
     "height": 372,
@@ -105,6 +119,13 @@
     "height": 372,
     "widths": [
       298
+    ]
+  },
+  "urun-soguk-kadayif": {
+    "width": 129,
+    "height": 129,
+    "widths": [
+      129
     ]
   },
   "urun-soguk-lezzetler-01": {
@@ -140,6 +161,13 @@
     "height": 372,
     "widths": [
       298
+    ]
+  },
+  "urun-tuzlu-kuru-pasta": {
+    "width": 129,
+    "height": 129,
+    "widths": [
+      129
     ]
   },
   "urun-yas-pasta-01": {

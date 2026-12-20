@@ -6,10 +6,10 @@ const pricing = (id: string) => products.find((p) => p.id === id)!.pricing
 
 describe('priceFor', () => {
   it.each([
-    ['kuru-pasta', 750, 1500],
-    ['sutlu-tatlilar', 340, 680],
-    ['soguk-lezzetler', 1050, 2100],
-    ['ekler', 800, 1600],
+    ['tuzlu-kuru-pasta', 750, 1500],
+    ['karamelli-trilece', 340, 680],
+    ['soguk-baklava', 1050, 2100],
+    ['karisik-ekler', 800, 1600],
     ['ibiza-tatli', 900, 1800],
   ])('%s: 500 g = %i ₺, 1 kg = %i ₺', (id, half, kilo) => {
     expect(priceFor(pricing(id), { grams: 500, qty: 1 })).toBe(half)
@@ -21,11 +21,11 @@ describe('priceFor', () => {
     ['7–8 kişilik', 1800],
     ['10–12 kişilik', 2000],
   ])('yaş pasta %s = %i ₺', (size, price) => {
-    expect(priceFor(pricing('yas-pasta'), { size, qty: 1 })).toBe(price)
+    expect(priceFor(pricing('beyaz-inci-pasta'), { size, qty: 1 })).toBe(price)
   })
 
   it('adetle çarpar, gramaj seçilmezse 500 g kabul eder', () => {
-    expect(priceFor(pricing('ekler'), { qty: 3 })).toBe(2400)
+    expect(priceFor(pricing('karisik-ekler'), { qty: 3 })).toBe(2400)
     expect(priceFor({ type: 'adet', price: 60 }, { qty: 4 })).toBe(240)
   })
 
@@ -34,11 +34,11 @@ describe('priceFor', () => {
   })
 
   it('geçersiz boy, gramaj ve adette hata fırlatır', () => {
-    expect(() => priceFor(pricing('yas-pasta'), { size: '20 kişilik', qty: 1 })).toThrow('Geçersiz boy')
-    expect(() => priceFor(pricing('yas-pasta'), { qty: 1 })).toThrow('Geçersiz boy')
-    expect(() => priceFor(pricing('ekler'), { grams: 1, qty: 1 })).toThrow('Geçersiz gramaj')
+    expect(() => priceFor(pricing('beyaz-inci-pasta'), { size: '20 kişilik', qty: 1 })).toThrow('Geçersiz boy')
+    expect(() => priceFor(pricing('beyaz-inci-pasta'), { qty: 1 })).toThrow('Geçersiz boy')
+    expect(() => priceFor(pricing('karisik-ekler'), { grams: 1, qty: 1 })).toThrow('Geçersiz gramaj')
     for (const qty of [0, -1, 1.5, NaN]) {
-      expect(() => priceFor(pricing('ekler'), { qty })).toThrow('Geçersiz adet')
+      expect(() => priceFor(pricing('karisik-ekler'), { qty })).toThrow('Geçersiz adet')
     }
   })
 })

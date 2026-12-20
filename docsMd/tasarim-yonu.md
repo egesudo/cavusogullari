@@ -117,7 +117,7 @@ Tipografi eki: "pasta… baklava… fırın…" şeridi Fraunces 300, küçük h
 | A8 | **Dilim sepete uçar** | "Sepete ekle" | Küçük elmas dilim, karttan sepet ikonuna FLIP ile süzülür, ikon zıplar | Orta |
 | A9 | **Çay buharı** | Yorum başlığı | 3 sn döngülü SVG buhar çizgileri | Düşük |
 | A10 | **Yorum şeridi** | Yorumlar | `translateX` sonsuz kayma (`ui-ux.md` §6 kuralları) | Düşük |
-| A11 | **Video kartı** | V1/V2 | Görünürken oynar (`IntersectionObserver`), dışında durur. Sessiz, döngülü | Orta |
+| A11 | **Video kartı** | V1/V2 | Yarısı ekrana gelince kendiliğinden bir kez oynar, son karede durur; bölüme dönülünce yeniden oynar. Sessiz, döngüsüz, **düğmesiz** (karar: 2026-12-20). Klipler 5 sn'den kısa | Orta |
 | A12 | **Asılı AÇIĞIZ/KAPALI tabelası** | Konum bölümü | Durum rozeti, hover'da hafif sallanma (`rotate` ±3°) | Düşük |
 | A13 | **Sayfa geçişi** | Kategori sayfalarına geçiş | `document.startViewTransition` (destek varsa), yoksa kısa fade | Düşük |
 | A14 | **Nasıl sipariş verilir** | 3 adım | Dilim ikonları sırayla dolar (`stroke-dashoffset`) | Düşük |
@@ -150,7 +150,7 @@ Tipografi eki: "pasta… baklava… fırın…" şeridi Fraunces 300, küçük h
 |---|---|
 | `prefers-reduced-motion: reduce` | A1, A2, A3, A5, A6, A8, A9, A13 kapalı. Yorum şeridi yatay kaydırılabilir diziye döner, videolar poster karede durur |
 | `Save-Data` açık veya yavaş bağlantı | Videolar yüklenmez, poster gösterilir |
-| 5 sn'den uzun otomatik hareket (A4, A10, A11) | Görünür **Duraklat** düğmesi veya hareketi duraklatan ortak "Animasyonları durdur" anahtarı (footer'da) |
+| 5 sn'den uzun otomatik hareket (A4, A10) | Görünür **Duraklat** düğmesi veya hareketi duraklatan ortak "Animasyonları durdur" anahtarı (footer'da) |
 | Odak | Animasyon odak halkasını gizlemez. Tüm etkileşimler klavyeyle de çalışır |
 
 ### 5.5 Sonraya bırakılan fikirler (V2)

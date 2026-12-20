@@ -1,5 +1,6 @@
 import { business } from '../data'
 import faqJson from '../data/faq.json'
+import { allergenNote } from './allergens'
 import { addressLine } from './maps'
 import { hoursText } from './open-status'
 
@@ -9,6 +10,7 @@ const values: Record<string, string> = {
   address: addressLine,
   hours: hoursText,
   phone: business.phoneDisplay,
+  allergens: allergenNote,
 }
 
 export const faq = faqJson.map(({ q, a }) => ({

@@ -11,7 +11,7 @@ it('ürünler modele uyar', () => {
   for (const p of products) {
     expect(['yas-pasta', 'kuru-pasta', 'sutlu-tatlilar', 'tatlilar-ekler', 'baklava'], p.id).toContain(p.category)
     expect(p.slug).toMatch(/^[a-z0-9-]+$/)
-    expect(p.name && p.short && p.image.alt, p.id).toBeTruthy()
+    expect(p.name && p.group && p.image.alt, p.id).toBeTruthy()
     for (const a of p.allergens) expect(['sut', 'gluten', 'yumurta', 'findik', 'fistik', 'susam']).toContain(a)
     switch (p.pricing.type) {
       case 'gram':
@@ -53,6 +53,10 @@ it('telefon alanları aynı numarayı gösterir', () => {
 it('kategoriler tam ve görselleri işlenmiş', () => {
   expect(categories.map((c) => c.slug)).toEqual(['yas-pasta', 'kuru-pasta', 'sutlu-tatlilar', 'tatlilar-ekler', 'baklava'])
   for (const c of categories) expect(Object.keys(media), c.slug).toContain(c.image)
+})
+
+it('ürün görsellerinin hepsi işlenmiş', () => {
+  for (const p of products) expect(Object.keys(media), p.id).toContain(p.image.src)
 })
 
 it('fiyatı olmayan kategori yayınlanmaz', () => {

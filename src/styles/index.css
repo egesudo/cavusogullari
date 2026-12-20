@@ -35,6 +35,11 @@
   border-radius: 50% 50% var(--radius-kart) var(--radius-kart) / 37.5% 37.5% var(--radius-kart) var(--radius-kart);
 }
 
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 @layer components {
   /* Baklava dilimi deseni: rengi bulunduğu öğenin metin renginden alır. */
   .dilim-desen {

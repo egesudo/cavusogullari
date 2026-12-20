@@ -32,7 +32,7 @@ export default function CategoryCard({ category: c, wide = false }: Props) {
         <p className="mt-1">{c.teaser}</p>
         <span className={`inline-flex items-center gap-2 pt-4 font-semibold text-kakao-700 group-hover:underline ${wide ? 'max-lg:mt-auto' : 'mt-auto'}`}>
           {published ? (
-            <>Fiyatları gör <Icon name="sagOk" className="size-5" /></>
+            <>Çeşitleri gör <Icon name="sagOk" className="size-5" /></>
           ) : (
             <><WhatsAppIcon className="size-5" /> Çeşit ve fiyat sorun</>
           )}

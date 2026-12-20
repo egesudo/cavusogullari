@@ -16,6 +16,7 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 
 ## Notlar
 - Görseller `npm run media` ile üretilir (src/data/media.json'u da yazar), `Picture` bileşeniyle basılır. Gerçek fotoğraf: image-video/urun/<aynı ad>.jpg.
+- Videolarda oynat/duraklat düğmesi YOK (kullanıcı kararı): görününce bir kez oynar, kendiliğinden durur. Klipler 5 sn'yi geçmez.
 - Videolar `scripts/video.mjs` ile üretilir (ffmpeg geçici klasöre indirilir, projeye eklenmez). Ham video public/ altına KONMAZ: ses ve dükkân videosunda oturan bir kişi var. Python kurulmadı.
 - vite-react-ssg KULLANILMAZ: react-router 6'ya bağlı, o sürümde düzeltmesi olmayan yüksek seviye açık var (GHSA-x8j4-g9rr-8j87).
 - Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.

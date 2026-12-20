@@ -6,5 +6,5 @@
   { "q": "Adrese teslimat var mı?", "a": "Şimdilik yok. Siparişler pastaneden gel-al olarak teslim edilir." },
   { "q": "Soğuk baklava var mı?", "a": "Evet. Soğuk lezzetler grubunda, 500 g ve 1 kg olarak satılır." },
   { "q": "Fiyatlar KDV dahil mi?", "a": "Evet, sitedeki tüm fiyatlar KDV dahildir. Sitedeki toplam tahminidir, son tutar WhatsApp’ta teyit edilir." },
-  { "q": "Alerjen bilgisi alabilir miyim?", "a": "Ürünlerimiz süt, gluten, yumurta, fındık, fıstık ve susam içerebilir veya bu maddelerle aynı ortamda üretilebilir. Alerjiniz varsa sipariş verirken mutlaka yazın." }
+  { "q": "Alerjen bilgisi alabilir miyim?", "a": "{allergens}" }
 ]

@@ -12,6 +12,9 @@ export const categories = categoriesJson as CategoryInfo[]
 export const pricesUpdatedAt = productsJson.updatedAt
 
 export const productsIn = (slug: string) => products.filter((p) => p.category === slug)
+/** Ürünleri alt gruba göre, dosyadaki sırayla toplar. */
+export const groupsOf = (list: Product[]) =>
+  [...new Set(list.map((p) => p.group))].map((group) => [group, list.filter((p) => p.group === group)] as const)
 /** Fiyatlı ürünü olmayan kategorinin (şimdilik Baklava) sayfası yayınlanmaz. */
 export const publishedCategories = categories.filter((c) => productsIn(c.slug).length > 0)
 

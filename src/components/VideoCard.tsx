@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from '../lib/in-view'
-import { useMotion, useMotionOk } from '../lib/motion'
-import Icon from './Icon'
+import { useMotionOk } from '../lib/motion'
 import Picture from './Picture'
 
 interface Props {
@@ -15,29 +14,25 @@ interface Props {
 const savesData = () => (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true
 
 /**
- * A11 ortam videosu: sessiz, döngülü, yalnızca ekrandayken oynar ve o ana kadar indirilmez.
- * Hareket azaltma veya veri tasarrufu açıksa kapak görseli kalır, ziyaretçi isterse düğmeyle oynatır.
+ * A11 ortam videosu: yarısı ekrana gelince kendiliğinden bir kez oynar, son karede durur. Bölüme
+ * her dönüşte yeniden oynar. Düğmesi yoktur: klipler 5 saniyeden kısadır (WCAG 2.2.2, scripts/video.test.mjs denetler).
+ * Hareket azaltma veya veri tasarrufu açıksa, ya da tarayıcı oynatmazsa kapak görseli kalır.
  */
 export default function VideoCard({ name, alt, sizes, className = '' }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const video = useRef<HTMLVideoElement>(null)
-  const inView = useInView(box)
+  const inView = useInView(box, { threshold: 0.5 })
   const motionOk = useMotionOk()
-  const stopped = useMotion((s) => s.stopped)
-  /** Ziyaretçinin düğmeyle seçimi. Footer anahtarı değişince geçersiz olur, kendiliğinden karara dönülür. */
-  const [choice, setChoice] = useState<{ play: boolean; stopped: boolean } | null>(null)
-  const [visible, setVisible] = useState(false)
-  const wanted = choice?.stopped === stopped ? choice.play : motionOk && !savesData()
-  const playing = wanted && inView
+  const [started, setStarted] = useState(false)
 
   useEffect(() => {
     const v = video.current!
-    if (!playing) return v.pause()
+    if (!inView || !motionOk || savesData()) return v.pause()
     v.muted = true
-    v.play().catch((e: DOMException) => {
-      if (e.name === 'NotAllowedError') setChoice({ play: false, stopped })
+    v.play().catch(() => {
+      // Tarayıcı otomatik oynatmayı engelledi: kapak görseli görünmeye devam eder.
     })
-  }, [playing, stopped])
+  }, [inView, motionOk])
 
   return (
     <div ref={box} className={`relative overflow-hidden ${className}`}>
@@ -47,22 +42,13 @@ export default function VideoCard({ name, alt, sizes, className = '' }: Props) {
         src={`/video/${name}.mp4`}
         preload="none"
         muted
-        loop
         playsInline
         disablePictureInPicture
         aria-hidden
         tabIndex={-1}
-        onPlaying={() => setVisible(true)}
-        className={`absolute inset-0 size-full object-cover transition-opacity duration-(--dur-slow) ${visible ? '' : 'opacity-0'}`}
+        onPlaying={() => setStarted(true)}
+        className={`absolute inset-0 size-full object-cover transition-opacity duration-(--dur-slow) ${started ? '' : 'opacity-0'}`}
       />
-      <button
-        type="button"
-        onClick={() => setChoice({ play: !wanted, stopped })}
-        aria-label={wanted ? 'Videoyu duraklat' : 'Videoyu oynat'}
-        className="absolute right-4 bottom-4 inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-kakao-900 text-white hover:bg-kakao-700"
-      >
-        <Icon name={wanted ? 'duraklat' : 'oynat'} />
-      </button>
     </div>
   )
 }

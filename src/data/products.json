@@ -2,15 +2,16 @@
   "updatedAt": "2026-12-20",
   "products": [
     {
-      "id": "yas-pasta",
-      "slug": "yas-pasta",
+      "id": "antep-fistikli-cikolatali-pasta",
+      "slug": "antep-fistikli-cikolatali-pasta",
       "category": "yas-pasta",
-      "name": "Yaş Pasta",
-      "short": "4–6, 7–8 ve 10–12 kişilik boylarda.",
+      "group": "Yaş Pasta",
+      "name": "Antep Fıstıklı Çikolatalı Pasta",
+      "short": "İçi akışkan çikolatalı, özel antep fıstıklı pasta.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-02",
-        "alt": "TODO: Yaş Pasta (geçici görsel)"
+        "src": "urun-yas-pasta-01",
+        "alt": "TODO: Antep Fıstıklı Çikolatalı Pasta (geçici görsel)"
       },
       "featured": true,
       "available": true,
@@ -38,15 +39,280 @@
       }
     },
     {
-      "id": "kuru-pasta",
-      "slug": "kuru-pasta",
-      "category": "kuru-pasta",
-      "name": "Kuru Pasta",
-      "short": "500 g ve 1 kg seçenekleriyle.",
+      "id": "cilek-muz-cikolata",
+      "slug": "cilek-muz-cikolata",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Çilek Muz Çikolata",
+      "short": "Akışkan çikolata dolgulu, çilek ve muzlu özel pasta.",
       "description": "",
       "image": {
-        "src": "urun-kuru-pasta-03",
-        "alt": "TODO: Kuru Pasta (geçici görsel)"
+        "src": "urun-yas-pasta-05",
+        "alt": "TODO: Çilek Muz Çikolata (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "4–6 kişilik",
+            "serves": "4–6 kişi",
+            "price": 1450
+          },
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          },
+          {
+            "label": "10–12 kişilik",
+            "serves": "10–12 kişi",
+            "price": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "beyaz-inci-pasta",
+      "slug": "beyaz-inci-pasta",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Beyaz İnci Pasta",
+      "short": "Beyaz kreması, muz ve akışkan çikolata katıyla özel pasta.",
+      "description": "",
+      "image": {
+        "src": "urun-yas-pasta-07",
+        "alt": "TODO: Beyaz İnci Pasta (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "4–6 kişilik",
+            "serves": "4–6 kişi",
+            "price": 1450
+          },
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          },
+          {
+            "label": "10–12 kişilik",
+            "serves": "10–12 kişi",
+            "price": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "frambuaz-muz-vanilyali-pasta",
+      "slug": "frambuaz-muz-vanilyali-pasta",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Frambuaz Muz Vanilyalı Pasta",
+      "short": "Taze muz, frambuaz ve özel krema ile hazırlanır.",
+      "description": "",
+      "image": {
+        "src": "urun-yas-pasta-08",
+        "alt": "TODO: Frambuaz Muz Vanilyalı Pasta (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "4–6 kişilik",
+            "serves": "4–6 kişi",
+            "price": 1450
+          },
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          }
+        ]
+      }
+    },
+    {
+      "id": "orman-meyveli-cikolatali-pasta",
+      "slug": "orman-meyveli-cikolatali-pasta",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Orman Meyveli Çikolatalı Pasta",
+      "short": "Akışkan çikolata, orman meyveleri ve çilekle hazırlanır.",
+      "description": "",
+      "image": {
+        "src": "urun-yas-pasta-06",
+        "alt": "TODO: Orman Meyveli Çikolatalı Pasta (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "4–6 kişilik",
+            "serves": "4–6 kişi",
+            "price": 1450
+          },
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          }
+        ]
+      }
+    },
+    {
+      "id": "cilekli-cikolata",
+      "slug": "cilekli-cikolata",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Çilekli Çikolata",
+      "short": "İçi akışkan çikolatalı, çilek lezzetiyle hazırlanır.",
+      "description": "",
+      "image": {
+        "src": "urun-cilekli-cikolata",
+        "alt": "TODO: Çilekli Çikolata (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "4–6 kişilik",
+            "serves": "4–6 kişi",
+            "price": 1450
+          }
+        ]
+      }
+    },
+    {
+      "id": "antep-fistikli-frambuaz-muz-cikolatali-pasta",
+      "slug": "antep-fistikli-frambuaz-muz-cikolatali-pasta",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Antep Fıstıklı Frambuaz Muz Çikolatalı Pasta",
+      "short": "İçi akışkan çikolatalı, muz ve frambuazlı özel pasta.",
+      "description": "",
+      "image": {
+        "src": "urun-yas-pasta-02",
+        "alt": "TODO: Antep Fıstıklı Frambuaz Muz Çikolatalı Pasta (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          }
+        ]
+      }
+    },
+    {
+      "id": "findik-cikolatali-pasta",
+      "slug": "findik-cikolatali-pasta",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Fındık Çikolatalı Pasta",
+      "short": "Akışkan çikolata dolgusu ve yoğun fındık lezzetiyle hazırlanır.",
+      "description": "",
+      "image": {
+        "src": "urun-yas-pasta-03",
+        "alt": "TODO: Fındık Çikolatalı Pasta (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          }
+        ]
+      }
+    },
+    {
+      "id": "profiterollu-cikolatali-pasta",
+      "slug": "profiterollu-cikolatali-pasta",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Profiterollü Çikolatalı Pasta",
+      "short": "Akışkan çikolata ve profiterol lezzetiyle hazırlanan özel pasta.",
+      "description": "",
+      "image": {
+        "src": "urun-yas-pasta-04",
+        "alt": "TODO: Profiterollü Çikolatalı Pasta (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          }
+        ]
+      }
+    },
+    {
+      "id": "kus-yuvasi",
+      "slug": "kus-yuvasi",
+      "category": "yas-pasta",
+      "group": "Yaş Pasta",
+      "name": "Kuş Yuvası",
+      "short": "Akışkan fındık çikolatası ile hazırlanan özel kuş yuvası pasta.",
+      "description": "",
+      "image": {
+        "src": "urun-yas-pasta-09",
+        "alt": "TODO: Kuş Yuvası (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "10–12 kişilik",
+            "serves": "10–12 kişi",
+            "price": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "karisik-kuru-pasta-tatli-tuzlu",
+      "slug": "karisik-kuru-pasta-tatli-tuzlu",
+      "category": "kuru-pasta",
+      "group": "Kuru Pasta",
+      "name": "Karışık Kuru Pasta (Tatlı & Tuzlu)",
+      "short": "Karışık tatlı tuzlu çeşitler.",
+      "description": "",
+      "image": {
+        "src": "urun-karisik-kuru-pasta",
+        "alt": "TODO: Karışık Kuru Pasta (Tatlı & Tuzlu) (geçici görsel)"
       },
       "available": true,
       "allergens": [],
@@ -62,15 +328,91 @@
       }
     },
     {
-      "id": "sutlu-tatlilar",
-      "slug": "sutlu-tatlilar",
-      "category": "sutlu-tatlilar",
-      "name": "Sütlü Tatlılar",
-      "short": "500 g ve 1 kg seçenekleriyle.",
+      "id": "tuzlu-kuru-pasta",
+      "slug": "tuzlu-kuru-pasta",
+      "category": "kuru-pasta",
+      "group": "Kuru Pasta",
+      "name": "Tuzlu Kuru Pasta",
+      "short": "Günlük taze karışık tuzlu lezzetler.",
       "description": "",
       "image": {
-        "src": "urun-sutlu-tatlilar-04",
-        "alt": "TODO: Sütlü Tatlılar (geçici görsel)"
+        "src": "urun-tuzlu-kuru-pasta",
+        "alt": "TODO: Tuzlu Kuru Pasta (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 750,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "tatli-kuru-pasta",
+      "slug": "tatli-kuru-pasta",
+      "category": "kuru-pasta",
+      "group": "Kuru Pasta",
+      "name": "Tatlı Kuru Pasta",
+      "short": "Tatlı çeşit çeşit karışık lezzetler.",
+      "description": "",
+      "image": {
+        "src": "urun-kuru-pasta-01",
+        "alt": "TODO: Tatlı Kuru Pasta (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 750,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "un-kurabiyesi",
+      "slug": "un-kurabiyesi",
+      "category": "kuru-pasta",
+      "group": "Kuru Pasta",
+      "name": "Un Kurabiyesi",
+      "short": "Karışık un kurabiyesi çeşitleri.",
+      "description": "",
+      "image": {
+        "src": "urun-kuru-pasta-04",
+        "alt": "TODO: Un Kurabiyesi (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 750,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "karamelli-trilece",
+      "slug": "karamelli-trilece",
+      "category": "sutlu-tatlilar",
+      "group": "Sütlü Tatlılar",
+      "name": "Karamelli Trileçe",
+      "short": "Karamelli, sütlü enfes lezzet.",
+      "description": "",
+      "image": {
+        "src": "urun-sutlu-tatlilar-01",
+        "alt": "TODO: Karamelli Trileçe (geçici görsel)"
       },
       "available": true,
       "allergens": [],
@@ -86,15 +428,91 @@
       }
     },
     {
-      "id": "soguk-lezzetler",
-      "slug": "soguk-lezzetler",
+      "id": "frambuazli-trilece",
+      "slug": "frambuazli-trilece",
+      "category": "sutlu-tatlilar",
+      "group": "Sütlü Tatlılar",
+      "name": "Frambuazlı Trileçe",
+      "short": "Frambuazlı, sütlü enfes lezzet.",
+      "description": "",
+      "image": {
+        "src": "urun-sutlu-tatlilar-02",
+        "alt": "TODO: Frambuazlı Trileçe (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 340,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "kazandibi",
+      "slug": "kazandibi",
+      "category": "sutlu-tatlilar",
+      "group": "Sütlü Tatlılar",
+      "name": "Kazandibi",
+      "short": "",
+      "description": "",
+      "image": {
+        "src": "urun-sutlu-tatlilar-03",
+        "alt": "TODO: Kazandibi (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 340,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "guvec-sutlac",
+      "slug": "guvec-sutlac",
+      "category": "sutlu-tatlilar",
+      "group": "Sütlü Tatlılar",
+      "name": "Güveç Sütlaç",
+      "short": "",
+      "description": "",
+      "image": {
+        "src": "urun-sutlu-tatlilar-04",
+        "alt": "TODO: Güveç Sütlaç (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 340,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "soguk-baklava",
+      "slug": "soguk-baklava",
       "category": "tatlilar-ekler",
-      "name": "Soğuk Lezzetler",
-      "short": "Soğuk baklava dahil, 500 g ve 1 kg seçenekleriyle.",
+      "group": "Soğuk Lezzetler",
+      "name": "Soğuk Baklava",
+      "short": "Bol sütlü ve antep fıstığıyla hafif, serinleten eşsiz lezzet.",
       "description": "",
       "image": {
         "src": "urun-soguk-lezzetler-01",
-        "alt": "TODO: Soğuk Lezzetler (geçici görsel)"
+        "alt": "TODO: Soğuk Baklava (geçici görsel)"
       },
       "featured": true,
       "available": true,
@@ -111,17 +529,168 @@
       }
     },
     {
-      "id": "ekler",
-      "slug": "ekler",
+      "id": "soguk-kadayif",
+      "slug": "soguk-kadayif",
       "category": "tatlilar-ekler",
-      "name": "Ekler",
-      "short": "500 g ve 1 kg seçenekleriyle.",
+      "group": "Soğuk Lezzetler",
+      "name": "Soğuk Kadayıf",
+      "short": "Bol fıstıklı, sütlü, hafif ve soğuk lezzetiyle tatlı keyfi.",
+      "description": "",
+      "image": {
+        "src": "urun-soguk-kadayif",
+        "alt": "TODO: Soğuk Kadayıf (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 1050,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "karisik-ekler",
+      "slug": "karisik-ekler",
+      "category": "tatlilar-ekler",
+      "group": "Ekler",
+      "name": "Karışık Ekler",
+      "short": "Çikolatalı, çilekli, frambuazlı, vanilyalı, lotuslu ve orman meyveli ekler.",
       "description": "",
       "image": {
         "src": "urun-ekler-01",
-        "alt": "TODO: Ekler (geçici görsel)"
+        "alt": "TODO: Karışık Ekler (geçici görsel)"
       },
       "featured": true,
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 800,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "cikolatali-ekler",
+      "slug": "cikolatali-ekler",
+      "category": "tatlilar-ekler",
+      "group": "Ekler",
+      "name": "Çikolatalı Ekler",
+      "short": "Gerçek çikolata, özel dolgu krema ve günlük üretim.",
+      "description": "",
+      "image": {
+        "src": "urun-ekler-02",
+        "alt": "TODO: Çikolatalı Ekler (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 800,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "orman-meyveli-ekler",
+      "slug": "orman-meyveli-ekler",
+      "category": "tatlilar-ekler",
+      "group": "Ekler",
+      "name": "Orman Meyveli Ekler",
+      "short": "Orman meyveli sos ve özel krema ile hazırlanır.",
+      "description": "",
+      "image": {
+        "src": "urun-ekler-03",
+        "alt": "TODO: Orman Meyveli Ekler (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 800,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "frambuazli-ekler",
+      "slug": "frambuazli-ekler",
+      "category": "tatlilar-ekler",
+      "group": "Ekler",
+      "name": "Frambuazlı Ekler",
+      "short": "Frambuaz sosu ve özel krema ile hazırlanır.",
+      "description": "",
+      "image": {
+        "src": "urun-ekler-04",
+        "alt": "TODO: Frambuazlı Ekler (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 800,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "lotuslu-ekler",
+      "slug": "lotuslu-ekler",
+      "category": "tatlilar-ekler",
+      "group": "Ekler",
+      "name": "Lotuslu Ekler",
+      "short": "Lotus kreması ve özel sos ile hazırlanır.",
+      "description": "",
+      "image": {
+        "src": "urun-ekler-05",
+        "alt": "TODO: Lotuslu Ekler (geçici görsel)"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 800,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "vanilyali-ekler",
+      "slug": "vanilyali-ekler",
+      "category": "tatlilar-ekler",
+      "group": "Ekler",
+      "name": "Vanilyalı Ekler",
+      "short": "Yoğun vanilya kremalı.",
+      "description": "",
+      "image": {
+        "src": "urun-ekler-06",
+        "alt": "TODO: Vanilyalı Ekler (geçici görsel)"
+      },
       "available": true,
       "allergens": [],
       "allergensVerified": false,
@@ -139,11 +708,12 @@
       "id": "ibiza-tatli",
       "slug": "ibiza-tatli",
       "category": "tatlilar-ekler",
+      "group": "İbiza Tatlı",
       "name": "İbiza Tatlı",
-      "short": "500 g ve 1 kg seçenekleriyle.",
+      "short": "",
       "description": "",
       "image": {
-        "src": "urun-ibiza-tatli-01",
+        "src": "urun-ekler-07",
         "alt": "TODO: İbiza Tatlı (geçici görsel)"
       },
       "available": true,

@@ -3,8 +3,8 @@ import { products } from '../data'
 import { buildOrderLink, buildOrderMessage, buildWaLink, cleanInput, type OrderItem } from './whatsapp'
 
 const product = (id: string) => products.find((p) => p.id === id)!
-const soguk: OrderItem = { product: product('soguk-lezzetler'), selection: { grams: 500, qty: 1 } }
-const pasta: OrderItem = { product: product('yas-pasta'), selection: { size: '7–8 kişilik', qty: 1 } }
+const soguk: OrderItem = { product: product('soguk-baklava'), selection: { grams: 500, qty: 1 } }
+const pasta: OrderItem = { product: product('beyaz-inci-pasta'), selection: { size: '7–8 kişilik', qty: 1 } }
 
 describe('buildOrderMessage', () => {
   it('mimari.md §6 şablonunu üretir', () => {
@@ -20,8 +20,8 @@ describe('buildOrderMessage', () => {
         'Merhaba Çavuşoğulları Pastahanesi, siteden sipariş vermek istiyorum.',
         '',
         'Ürünler:',
-        '1) Soğuk Lezzetler, 500 g x 1, 1.050 ₺',
-        '2) Yaş Pasta, 7–8 kişilik x 1, 1.800 ₺',
+        '1) Soğuk Baklava, 500 g x 1, 1.050 ₺',
+        '2) Beyaz İnci Pasta, 7–8 kişilik x 1, 1.800 ₺',
         '   Üzerine yazı: İyi ki doğdun Işıl',
         '',
         'Tahmini toplam: 2.850 ₺ (KDV dahil)',

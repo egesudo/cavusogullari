@@ -25,6 +25,30 @@ export function priceFor(p: Pricing, sel: Selection): number {
   }
 }
 
+/** Kartta ilk açılıştaki seçim: en küçük boy ya da 500 g, bir adet. */
+export function firstChoice(p: Pricing): Selection {
+  switch (p.type) {
+    case 'gram':
+      return { grams: p.refGrams, qty: 1 }
+    case 'boy':
+      return { size: p.sizes[0].label, qty: 1 }
+    case 'adet':
+      return { qty: 1 }
+  }
+}
+
+/** Fiyat listesi satırları */
+export function optionsOf(p: Pricing): { label: string; price: number }[] {
+  switch (p.type) {
+    case 'gram':
+      return p.grams.map((grams) => ({ label: formatGrams(grams), price: priceFor(p, { grams, qty: 1 }) }))
+    case 'boy':
+      return p.sizes.map(({ label, price }) => ({ label, price }))
+    case 'adet':
+      return [{ label: '1 adet', price: p.price }]
+  }
+}
+
 const trNumber = new Intl.NumberFormat('tr-TR')
 
 /** 1050 → "1.050 ₺" */

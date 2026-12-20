@@ -1,4 +1,4 @@
-// Ham videoları siteye hazırlar: sesi siler, kişi görünen aralıkları keser, küçültür, kapak karesi çıkarır.
+// Ham videoları siteye hazırlar: 5 saniyenin altına indirir (düğmesiz oynayıp kendiliğinden durur, WCAG 2.2.2), sesi siler, kişi görünen aralıkları keser, küçültür, kapak karesi çıkarır.
 // ffmpeg projeye kurulu değildir. Kullanım: FFMPEG=<ffmpeg yolu> npm run video && npm run media
 import { execFile } from 'node:child_process'
 import { mkdir, stat } from 'node:fs/promises'
@@ -17,7 +17,7 @@ const videos = [
   {
     name: 'baklava-tepsileri',
     src: 'WhatsApp Video 2026-12-20 at 14.42.33 (1).mp4',
-    filter: '[0:v]crop=576:720:0:240,fps=24[v]',
+    filter: '[0:v]trim=1.3:5.6,setpts=PTS-STARTPTS,crop=576:720:0:240,fps=24[v]',
     still: { at: 1.5, crop: 'crop=576:720:0:240' },
   },
   {
@@ -25,8 +25,8 @@ const videos = [
     name: 'dukkan-ici',
     src: 'WhatsApp Video 2026-12-20 at 14.42.33.mp4',
     filter:
-      '[0:v]trim=1.05:4.3,setpts=PTS-STARTPTS,fps=24[a];[0:v]trim=6.3:9.5,setpts=PTS-STARTPTS,fps=24[b];' +
-      '[a][b]xfade=transition=fade:duration=0.4:offset=2.8,crop=576:768:0:120[v]',
+      '[0:v]trim=1.05:3.65,setpts=PTS-STARTPTS,fps=24[a];[0:v]trim=6.3:8.9,setpts=PTS-STARTPTS,fps=24[b];' +
+      '[a][b]xfade=transition=fade:duration=0.4:offset=2.2,crop=576:768:0:120[v]',
     still: { at: 8.2, crop: 'crop=576:768:0:120' },
   },
 ]

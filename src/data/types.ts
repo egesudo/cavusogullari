@@ -10,7 +10,10 @@ export interface Product {
   id: string
   slug: string
   category: Category
+  /** Kategori içindeki alt başlık ve fiyat listesindeki satır, örn. "Ekler" */
+  group: string
   name: string
+  /** İşletmenin kısa tanımı. Henüz yoksa boş bırakılır. */
   short: string
   description: string
   /** src: media.json içindeki ad. Listede yoksa Picture yer tutucu gösterir. */

@@ -1,3 +1,4 @@
+import { allergenNote } from '../lib/allergens'
 import PageHeader from '../components/PageHeader'
 import TextSections from '../components/TextSections'
 
@@ -17,7 +18,7 @@ const sections = [
   },
   {
     title: 'Alerjenler',
-    text: 'Ürünlerimiz süt, gluten, yumurta, fındık, fıstık ve susam içerebilir veya bu maddelerle aynı ortamda üretilebilir. Alerjiniz varsa sipariş verirken mutlaka belirtin.',
+    text: allergenNote,
   },
 ]
 

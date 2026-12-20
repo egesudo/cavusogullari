@@ -65,6 +65,19 @@ for (const { y, x, names } of rows) {
   })
 }
 
+// Panoda karesi olmayan çeşitler: işletmenin sipariş listesinin ekran görüntüsünden (küçük, geçici)
+const LISTING = [
+  ['urun-cilekli-cikolata', '162823', 596, 445],
+  ['urun-karisik-kuru-pasta', '162920', 26, 76],
+  ['urun-tuzlu-kuru-pasta', '162920', 583, 76],
+  ['urun-soguk-kadayif', '162924', 44, 82],
+]
+for (const [name, shot, x, y] of LISTING) {
+  // 4 px içeriden: yuvarlatılmış köşeler dışarıda kalsın
+  const area = { left: x + 4, top: y + 4, width: 129, height: 129 }
+  jobs.push([name, () => sharp(join(raw, `Ekran görüntüsü 2026-12-20 ${shot}.png`)).extract(area)])
+}
+
 // 2) Gerçek köşe cephe fotoğrafı (D2)
 jobs.push(['dis-cephe-kose', () => sharp(join(raw, 'çavuşoğlu3.webp')).rotate()])
 

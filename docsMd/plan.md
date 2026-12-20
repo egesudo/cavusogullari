@@ -46,7 +46,7 @@
 | # | Seviye | Soru / eksik | Kimden |
 |---|---|---|---|
 | 1 | ✅ | **Çözüldü:** resmî ad "Çavuşoğulları Pastahanesi" (tabela ve vergi levhası yazımı yayından önce aynı mı diye bakılır) | Kullanıcı |
-| 2 | 🟡 | **Çeşit adları, kısa tanımlar ve alerjen bilgisi.** Fiyatlar 6 grup için alındı (`mimari.md` §5.5). Çeşitler görsellerle gelince `products.json`'a eklenir | İşletme |
+| 2 | 🟡 | **Çeşit adları ve kısa tanımlar alındı (27 çeşit).** Eksik: alerjen bilgisi, 7–8 kişilik pastalardan 2 ve Ekler-İbiza'dan 2 çeşit (ekran görüntüsünde görünmüyor), Kazandibi, Güveç Sütlaç ve İbiza tanımları | İşletme |
 | 3 | ✅ | **Çözüldü:** yaş pasta 4–6 kişilik 1.450 ₺, 7–8 kişilik 1.800 ₺, 10–12 kişilik 2.000 ₺ | Kullanıcı |
 | 4 | 🟢 | **Geçici çözüm:** sipariş 0542 327 34 27'ye gider. Yayından önce numara WhatsApp Business'a geçirilir (karşılama ve meşgul saat mesajı) | İşletme |
 | 5 | 🟢 | **Şimdilik yalnızca gel-al.** Kurye eklenirse: bölge, ücret, minimum tutar, `delivery.courier` bayrağı açılır | İşletme |

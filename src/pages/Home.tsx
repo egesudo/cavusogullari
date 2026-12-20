@@ -19,7 +19,7 @@ import { hoursText } from '../lib/open-status'
 import { buildAskLink } from '../lib/whatsapp'
 
 const headingClass = 'text-3xl font-semibold sm:text-4xl'
-const featured = ['soguk-lezzetler', 'ekler', 'yas-pasta'].map((id) => products.find((p) => p.id === id)!)
+const featured = products.filter((p) => p.featured)
 
 // Alıntılar reviews.json'daki yorumlardan kelimesi kelimesine alınır.
 const values: { icon: IconName; title: string; quote: string; author: string }[] = [
@@ -71,7 +71,7 @@ export default function Home() {
       <section aria-labelledby="one-cikanlar" className="bg-krema-100 py-bolum">
         <Container>
           <h2 id="one-cikanlar" className={headingClass}>Öne çıkanlar</h2>
-          <p className="mt-2 max-w-prose">Müşteri yorumlarında adı geçen üç lezzet. Miktarı seçin, siparişi WhatsApp’a taşıyın.</p>
+          <p className="mt-2 max-w-prose">Müşteri yorumlarında adı geçen yaş pasta, soğuk baklava ve eklerden birer çeşit. Miktarı seçin, siparişi WhatsApp’a taşıyın.</p>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((p) => (
               <li key={p.id}><ProductCard product={p} /></li>
