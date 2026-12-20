@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { addToCart, type Line } from '../lib/cart'
-import { flyToCart } from '../lib/fly'
+import { flyToCart, pop, useOnChange } from '../lib/effects'
 import { LIMITS } from '../lib/whatsapp'
 import Button from './Button'
 import Icon from './Icon'
@@ -21,11 +21,14 @@ export default function AddButton({ line, name, onAdded }: Props) {
     return () => clearTimeout(timer)
   }, [result])
 
+  const icon = useRef<HTMLSpanElement>(null)
+  useOnChange(result, () => pop(icon.current))
+
   return (
     <div className="w-full">
       <Button
         className="w-full"
-        icon={<Icon name={result === 'eklendi' ? 'onay' : 'sepet'} />}
+        icon={<span ref={icon} className="inline-flex"><Icon name={result === 'eklendi' ? 'onay' : 'sepet'} /></span>}
         onClick={(e) => {
           const rect = e.currentTarget.getBoundingClientRect()
           if (!addToCart(line)) return setResult('dolu')

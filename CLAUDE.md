@@ -31,5 +31,7 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Şubeler `business.json` → `branches`. Online sipariş ve teslim saati denetimi ana pastanenin saatine göredir.
 - Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.
 - Zemin krem, kartlar beyaz (kullanıcı kararı 2026-12-20). Denetim ve önerilen işler: docsMd/denetim.md.
-- Yeni hareket eklerken: `prefers-reduced-motion` ve footer anahtarı (`data-hareket='kapali'`) ikisi de denenir, içerik yarı saydam kalmamalı. Animasyon kütüphanesi eklenmez.
+- Yeni hareket eklerken: `prefers-reduced-motion` ve footer anahtarı (`data-hareket='kapali'`) ikisi de denenir, içerik yarı saydam kalmamalı. Efektler yalnızca `src/lib/effects.ts` içinde, Motion'ın küçük çekirdeğiyle (`motion/mini`) yazılır; `motion/react` eklenmez (telefona ~45 KB).
+- İkonlar Lucide'dan, yalnızca `components/Icon.tsx` üzerinden (Türkçe adla). Pakette olmayan ekler, baklava, çay bardağı ve Instagram orada elle çizilidir.
+- Site PWA: `scripts/sw.js` derlemede `dist/sw.js` olur. Sayfalar önce ağdan gelir, kayıtlı kopya yalnızca internetsizken. Manifest `npm run share` ile yazılır, elle düzenleme.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

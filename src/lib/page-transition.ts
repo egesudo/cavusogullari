@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useMotion } from './motion'
+import { canMove } from './motion'
 
 /**
  * A13 sayfa geçişi: site içi bağlantıda eski sayfa yumuşakça yenisine döner (tarayıcının View Transitions özelliği).
@@ -21,10 +21,9 @@ export function usePageTransition() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const link = e.target instanceof Element ? e.target.closest('a') : null
-      const { stopped, reduced } = useMotion.getState()
       if (!link || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || link.target) return
       if (link.origin !== location.origin || link.hash || link.pathname === location.pathname) return
-      if (stopped || reduced || !document.startViewTransition || document.querySelector('dialog[open]')) return
+      if (!canMove() || !document.startViewTransition || document.querySelector('dialog[open]')) return
       // Link bileşeni, engellenmiş tıklamada kendisi yönlendirmez
       e.preventDefault()
       const to = link.pathname + link.search

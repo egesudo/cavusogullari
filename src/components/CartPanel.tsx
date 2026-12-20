@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { business } from '../data'
 import { clearCart, closeCart, keyOf, removeLine, setForm, setQty, toItem, undoRemove, useCart } from '../lib/cart'
+import { collapse } from '../lib/effects'
 import { afterExit } from '../lib/motion'
 import { pickupError, today } from '../lib/pickup'
 import { formatGrams, formatPrice, priceFor } from '../lib/pricing'
@@ -9,6 +10,7 @@ import Button from './Button'
 import ChipGroup from './ChipGroup'
 import Icon from './Icon'
 import Picture from './Picture'
+import Price from './Price'
 import QtyStepper from './QtyStepper'
 import WhatsAppIcon from './WhatsAppIcon'
 
@@ -21,6 +23,7 @@ export default function CartPanel() {
   const { lines, form, undo } = useCart()
   const dialog = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
+  const leaving = useRef(new Set<string>())
   const id = useId()
   const [checked, setChecked] = useState(false)
   const [sent, setSent] = useState(false)
@@ -122,10 +125,15 @@ export default function CartPanel() {
                       <QtyStepper qty={line.qty} label={`${p.name}, ${option}`} onChange={(qty) => { setQty(key, qty); setCopy(null) }} />
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={async (e) => {
+                          if (leaving.current.has(key)) return
+                          leaving.current.add(key)
+                          const row = e.currentTarget.closest('li')
+                          title.current!.focus()
+                          await collapse(row)
+                          leaving.current.delete(key)
                           removeLine(key)
                           setCopy(null)
-                          title.current!.focus()
                         }}
                         className={textButton}
                       >
@@ -190,7 +198,7 @@ export default function CartPanel() {
         <div className="border-t border-mermer-300 bg-mermer-100 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <p className="flex items-baseline justify-between gap-4">
             <span className="font-semibold">Tahmini toplam <span className="text-sm font-normal">(KDV dahil)</span></span>
-            <output className="font-serif text-2xl font-semibold whitespace-nowrap text-kirmizi-600">{formatPrice(orderTotal(items))}</output>
+            <output className="whitespace-nowrap"><Price value={orderTotal(items)} className="text-2xl text-kirmizi-600" /></output>
           </p>
           <Button
             variant="whatsapp"

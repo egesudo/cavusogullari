@@ -135,7 +135,7 @@ export default function Home() {
             <ul className="mt-8 space-y-7">
               {values.map((v) => (
                 <li key={v.title} className="belir flex gap-4">
-                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-mermer-100 text-yesil-700"><Icon name={v.icon} className="size-7" /></span>
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-mermer-100 text-yesil-700"><Icon name={v.icon} className="size-7" draw /></span>
                   <div>
                     <h3 className="text-xl font-semibold">{v.title}</h3>
                     <p>“{v.quote}” <span className="whitespace-nowrap">{v.author}</span></p>

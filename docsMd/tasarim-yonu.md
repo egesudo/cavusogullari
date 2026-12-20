@@ -113,7 +113,8 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 | `--ease-out` | Hızlı başlayıp yumuşak biten eğri, "yerine oturma" hissi |
 
 - Yalnızca `transform`, `opacity` ve `clip-path` canlandırılır. Boyut/konum (`width`, `top`) canlandırılmaz. Tek istisna sık sorulanların açılışı (`height`): küçük bir alan, seyrek kullanılır.
-- Önce CSS ve `IntersectionObserver`. Kütüphane ancak CSS yetmezse eklenir (GSAP, Motion). Ek JS bütçesi **≤ 20 KB gzip**.
+- Basit durum geçişi CSS ile, yaylı ve sıralı hareket **Motion** çekirdeğiyle (`motion/mini`, `src/lib/effects.ts`). React paketi (`motion/react`) eklenmez. Ek JS bütçesi **≤ 20 KB gzip**, kullanılan ~12 KB (ikonlar dahil).
+- Hareketin karakteri hamur gibi: hafif esner, çabuk oturur (`soft()`: 0,4–0,8 sn, düşük yaylanma).
 - CSS scroll-driven animation kullanılacaksa `@supports` içinde, desteklemeyen tarayıcıda içerik hareketsiz ama tam görünür.
 - LCP öğesi (hero fotoğrafı) hiçbir animasyonu beklemez, ilk karede görünür.
 - `prefers-reduced-motion: reduce` ve `Save-Data` açıksa bütün süslü hareketler kapanır (§5.4).
@@ -128,15 +129,15 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 | A4 | **Dönen tabela rozeti** | Hero köşesi, yükleme, kaydırma halkası | SVG dilimli daire, 40 sn yavaş dönüş. Halka: `stroke-dashoffset` ile sayfa ilerlemesi | Düşük |
 | A5 | **Hero yavaş yakınlaşma** | Hero fotoğrafı | `transform: scale(1 → 1.06)` 14 sn, bir kez. Tabela LED'inde yumuşak parıltı (`opacity`) | Düşük |
 | A6 | **Kart tepkisi** | Kategori kartı, ürün görseli | Üzerine gelince kart 4 px yükselir ve gölgesi artar, görsel hafif büyür, ok kayar. Planlanan 3° eğim yapılmadı: alışverişte işlevi yok | Düşük |
-| A7 | **Fiyat sayacı** | Gramaj/boy çipi | Seçim değişince yeni fiyat alttan belirir (`Price`, 250 ms). İlk açılışta hareket yok | Düşük |
-| A8 | **Dilim sepete uçar** | "Sepete ekle" | Küçük elmas dilim, karttan sepet ikonuna FLIP ile süzülür, ikon zıplar | Orta |
+| A7 | **Fiyat sayacı** | Gramaj/boy çipi | Seçim değişince yeni fiyat, artarsa alttan, azalırsa üstten gelir (`Price`). Seçili boyun koyu zemini yeni seçeneğe kayar. İlk açılışta hareket yok | Düşük |
+| A8 | **Dilim sepete uçar** | "Sepete ekle" | Baklava dilimi düğmeden yay çizerek sepete gider, sepet zıplar | Orta |
 | A9 | **Çay buharı** | Yorum başlığı | 3 sn döngülü SVG buhar çizgileri | Düşük |
 | A10 | **Yorum şeridi** | Yorumlar | `translateX` sonsuz kayma (`ui-ux.md` §6 kuralları) | Düşük |
 | A11 | **Video kartı** | V1/V2 | Yarısı ekrana gelince kendiliğinden bir kez oynar, son karede durur; bölüme dönülünce yeniden oynar. Sessiz, döngüsüz, **düğmesiz** (karar: 2026-12-20). Klipler 5 sn'den kısa | Orta |
-| A12 | **Asılı AÇIĞIZ/KAPALI tabelası** | Konum bölümü | Durum rozeti, hover'da hafif sallanma (`rotate` ±3°) | Düşük |
+| A12 | **Asılı AÇIĞIZ/KAPALI tabelası** | Konum bölümü | Ekrana girince çiviye yeni asılmış gibi bir kez sallanır, hover'da hafif sallanır | Düşük |
 | A13 | **Sayfa geçişi** | Site içi bütün bağlantılar | `document.startViewTransition` (`lib/page-transition.ts`), üst çubuk yerinde kalır. Destek yoksa olağan geçiş | Düşük |
 | A14 | **Nasıl sipariş verilir** | 3 adım | Adımlar kaydırınca sırayla belirir (A15 ile aynı) | Düşük |
-| A15 | **Bölüm girişi** | Bölüm başlıkları, adımlar, "İçeri buyurun" maddeleri | `.belir`: `animation-timeline: view()`, JS yok. Ürünlerde ve ilk ekranda kullanılmaz | Düşük |
+| A15 | **Bölüm girişi** | Bölüm başlıkları, adımlar, "İçeri buyurun" maddeleri | `.belir`: ekrana girince yaylı yükseliş, yan yana olanlar sırayla. Dilim rakamı kabarır, ikonlar çizgi çizgi belirir. Ürünlerde ve ilk ekranda kullanılmaz | Düşük |
 | A16 | **Pencere, sepet, menü, sorular** | Ürün penceresi, sepet, mobil menü, SSS | `@starting-style` ile açılış, `afterExit` ile kapanış | Düşük |
 
 ### 5.3 Örnek: dilim açılışı (A2)

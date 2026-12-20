@@ -80,7 +80,7 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
       {/* Küçük ekranda da fiyat ve düğme hep görünür, üstteki alan kayar */}
       <div className="sticky bottom-0 flex items-center gap-4 border-t border-mermer-300 bg-kutu-50 px-5 py-3 sm:px-6">
         <p aria-live="polite" className="shrink-0 leading-tight">
-          <Price value={priceFor(p.pricing, selection)} live={selection !== initial} />{' '}
+          <Price value={priceFor(p.pricing, selection)} />{' '}
           <span className="block text-sm">KDV dahil</span>
         </p>
         <div className="grow">

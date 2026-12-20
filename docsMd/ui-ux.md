@@ -86,8 +86,9 @@ Alt metin önerisi: "Yaş pasta, ekler, soğuk baklava ve sütlü tatlılar. Hal
 
 ## 9. İkon sistemi (SVG)
 
-- Tek stil: 24 px grid, her boyda 1,75 px çizgi (`.ikon`, `non-scaling-stroke`), yuvarlak uçlar, `currentColor`. React bileşeni olarak, ikon fontu yok.
-- Liste: pasta dilimi, ekler, baklava, sütlü tatlı kasesi, kurabiye, çay bardağı, saat, konum, telefon, sepet, yıldız, kopyala, yol tarifi, alerjenler (süt, gluten, yumurta, fındık, fıstık, susam).
+- Set: **Lucide** (`lucide-react`, ISC lisansı), `components/Icon.tsx` içinde Türkçe adlarla. 24 px grid, her boyda 1,75 px çizgi, yuvarlak uçlar, `currentColor`. Yalnızca kullanılan ikonlar siteye girer.
+- Lucide'da olmayanlar aynı ızgarada elle çizildi: ekler, baklava, ince belli çay bardağı, Instagram.
+- Alerjen ikonları kullanılmadığı için kaldırıldı. İşletme alerjenleri onaylarsa Lucide'dan (`Milk`, `Wheat`, `Egg`, `Nut`) alınır.
 - Siteden çıkaran yazılı bağlantılarda `disari`, site içinde `sagOk`. Yol tarifi iki nokta arası rota simgesidir (kâğıt uçak "gönder" diye okunuyordu).
 - WhatsApp ve Google logoları kendi marka kurallarına uygun, resmî biçimde kullanılır.
 

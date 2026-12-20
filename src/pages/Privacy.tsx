@@ -17,7 +17,7 @@ const sections: Section[] = [
   },
   {
     title: 'Cihazınızda saklananlar',
-    text: 'Sepetinizdeki ürünler, varsa pasta yazısı ve animasyon tercihiniz yalnızca kendi tarayıcınızda saklanır. Sepeti boşaltınca ürünler silinir. Ad, not ve teslim zamanı saklanmaz, sayfayı kapatınca kaybolur.',
+    text: 'Sepetinizdeki ürünler, varsa pasta yazısı ve animasyon tercihiniz yalnızca kendi tarayıcınızda saklanır. Sepeti boşaltınca ürünler silinir. Ad, not ve teslim zamanı saklanmaz, sayfayı kapatınca kaybolur. Sitenin sayfaları ve görselleri de internetsiz açılabilmesi için cihazınızda tutulur, kişisel bilgi içermez. Tarayıcınızın site verilerini silerek hepsini kaldırabilirsiniz.',
   },
   {
     title: 'WhatsApp’tan yazarsanız',

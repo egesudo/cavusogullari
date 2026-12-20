@@ -22,8 +22,7 @@ const photoClass = 'w-full object-cover transition-transform duration-(--dur-slo
 
 /** Satıştaki ürün sepete eklenir, tükenen WhatsApp'tan sorulur. */
 export default function ProductCard({ product: p, compact = false }: Props) {
-  const [initial] = useState(() => firstChoice(p.pricing))
-  const [selection, setSelection] = useState(initial)
+  const [selection, setSelection] = useState(() => firstChoice(p.pricing))
   const [open, setOpen] = useState(false)
 
   const picture = compact ? (
@@ -54,7 +53,7 @@ export default function ProductCard({ product: p, compact = false }: Props) {
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
           {p.available ? (
             <p aria-live="polite">
-              <Price value={priceFor(p.pricing, selection)} live={selection !== initial} />{' '}
+              <Price value={priceFor(p.pricing, selection)} />{' '}
               <span className="text-sm whitespace-nowrap">KDV dahil</span>
             </p>
           ) : (

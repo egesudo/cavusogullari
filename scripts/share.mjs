@@ -62,12 +62,14 @@ await rm(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
 
 // Simgeler: telefon ana ekranında logonun tamamı; tarayıcı sekmesinde logodaki Ç, kırmızı halka içinde
 const full = await readFile(join(pub, 'images', 'logo-800.webp'))
-const solid = async (size) =>
+const solid = async (size, share = 0.92) =>
   sharp({ create: { width: size, height: size, channels: 3, background: '#fff' } })
-    .composite([{ input: await sharp(full).resize(Math.round(size * 0.92)).png().toBuffer() }])
+    .composite([{ input: await sharp(full).resize(Math.round(size * share)).png().toBuffer() }])
     .png()
 await Promise.all([
   ...[192, 512].map(async (s) => (await solid(s)).toFile(join(pub, `icon-${s}.png`))),
+  // Android simgeyi daireye kırpar: logo güvenli alanda kalsın diye küçülür
+  (await solid(512, 0.72)).toFile(join(pub, 'icon-maskable-512.png')),
   (await solid(180)).toFile(join(pub, 'apple-touch-icon.png')),
 ])
 const k = media.logo.width >= 800 ? 800 / 950 : 1
@@ -88,5 +90,5 @@ head.writeUInt32LE(22, 18)
 await writeFile(join(pub, 'favicon.ico'), Buffer.concat([head, png]))
 await writeFile(
   join(pub, 'site.webmanifest'),
-  `${JSON.stringify({ name: business.name, short_name: 'Çavuşoğulları', lang: 'tr', start_url: '/', display: 'browser', background_color: color('kutu-50'), theme_color: color('kutu-50'), icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }, null, 2)}\n`,
+  `${JSON.stringify({ name: business.name, short_name: 'Çavuşoğulları', lang: 'tr', id: '/', start_url: '/', scope: '/', display: 'standalone', categories: ['food', 'shopping'], background_color: color('kutu-50'), theme_color: color('kutu-50'), icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })).concat({ src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }), shortcuts: [['Lezzetlerimiz', '/lezzetlerimiz'], ['İletişim ve konum', '/iletisim']].map(([name, url]) => ({ name, url, icons: [{ src: '/icon-192.png', sizes: '192x192' }] })) }, null, 2)}\n`,
 )

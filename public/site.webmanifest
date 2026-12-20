@@ -2,8 +2,14 @@
   "name": "Çavuşoğulları Pastahanesi",
   "short_name": "Çavuşoğulları",
   "lang": "tr",
+  "id": "/",
   "start_url": "/",
-  "display": "browser",
+  "scope": "/",
+  "display": "standalone",
+  "categories": [
+    "food",
+    "shopping"
+  ],
   "background_color": "#FBF6EC",
   "theme_color": "#FBF6EC",
   "icons": [
@@ -16,6 +22,34 @@
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Lezzetlerimiz",
+      "url": "/lezzetlerimiz",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "İletişim ve konum",
+      "url": "/iletisim",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

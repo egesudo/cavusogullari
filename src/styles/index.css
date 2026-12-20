@@ -12,6 +12,7 @@
     color: var(--granit-900);
     font-family: var(--font-govde);
     line-height: 1.6;
+    -webkit-tap-highlight-color: rgb(201 162 74 / 0.25); /* dokununca altın parıltı */
   }
 
   h1,
@@ -131,11 +132,6 @@ html:has(dialog[open]) {
 }
 
 @layer components {
-  /* İkon çizgisi her boyda aynı kalınlıkta görünür */
-  .ikon * {
-    vector-effect: non-scaling-stroke;
-  }
-
   /* Menü bağlantısının alt çizgisi: üzerine gelince soldan uzanır, açık sayfada durur */
   .alt-cizgi {
     background: linear-gradient(var(--kirmizi-600) 0 0) no-repeat 0 100% / 0 3px;
@@ -223,30 +219,10 @@ html:has(dialog[open]) {
   .serit-durdu {
     animation-play-state: paused;
   }
-  /* Sepet */
-  .zipla {
-    animation: zipla 400ms var(--ease-out);
-  }
-  /* A7 */
-  .fiyat-yeni {
-    animation: fiyat-yeni var(--dur-base) var(--ease-out);
-  }
 
-  /* A15 bölüm girişi ve üst çubuk gölgesi: kaydırmaya bağlı, JS yok. Destek yoksa içerik hep görünür. */
-  @supports (animation-timeline: view()) {
+  /* Üst çubuk gölgesi kaydırmaya bağlıdır. Bölüm girişi (.belir) lib/effects.ts içindedir. */
+  @supports (animation-timeline: scroll()) {
     @media screen {
-      .belir {
-        animation: belir linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 9rem;
-      }
-      /* Yan yana öğeler sırayla gelir */
-      .belir:nth-child(2) {
-        animation-range: entry 2rem entry 11rem;
-      }
-      .belir:nth-child(3) {
-        animation-range: entry 4rem entry 13rem;
-      }
       .ust-cubuk {
         animation: ust-golge linear both;
         animation-timeline: scroll();
@@ -297,23 +273,6 @@ html:has(dialog[open]) {
     transform: translateX(-50%);
   }
 }
-@keyframes zipla {
-  40% {
-    transform: scale(1.35);
-  }
-}
-@keyframes fiyat-yeni {
-  from {
-    opacity: 0.2;
-    transform: translateY(0.4rem);
-  }
-}
-@keyframes belir {
-  from {
-    opacity: 0;
-    transform: translateY(1.5rem);
-  }
-}
 @keyframes ust-golge {
   from {
     box-shadow: 0 8px 20px -14px rgb(74 48 16 / 0);
@@ -347,7 +306,7 @@ html:has(dialog[open]) {
   animation-play-state: paused !important;
 }
 /* Bunlar yarıda donmasın, içerik tam görünsün */
-:root[data-hareket='kapali'] :is(.belir, .ust-cubuk, .fiyat-yeni) {
+:root[data-hareket='kapali'] .ust-cubuk {
   animation: none !important;
 }
 /* Pencere, menü ve sorular geçişsiz açılır */
@@ -360,5 +319,11 @@ html:has(dialog[open]) {
 @supports selector(::details-content) {
   :root[data-hareket='kapali'] details::details-content {
     transition: none !important;
+  }
+}
+
+@media print {
+  .belir {
+    opacity: 1 !important;
   }
 }

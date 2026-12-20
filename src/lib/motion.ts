@@ -9,6 +9,11 @@ interface MotionState {
   reduced: boolean
 }
 export const useMotion = create<MotionState>(() => ({ stopped: false, reduced: true }))
+/** Olay anında sorulur, bileşende useMotionOk kullanılır */
+export const canMove = () => {
+  const { stopped, reduced } = useMotion.getState()
+  return !stopped && !reduced
+}
 export const useMotionOk = () => useMotion((s) => !s.stopped && !s.reduced)
 
 const apply = (stopped: boolean) => {

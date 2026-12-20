@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useCart, watchCart } from '../lib/cart'
+import { useReveals } from '../lib/effects'
 import { watchMotion } from '../lib/motion'
 import { usePageTransition } from '../lib/page-transition'
 import { pageFor } from '../pages'
@@ -8,6 +9,7 @@ import CartBar from './CartBar'
 import CartPanel from './CartPanel'
 import Footer from './Footer'
 import Header from './Header'
+import OfflineNote from './OfflineNote'
 
 export default function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation()
@@ -35,6 +37,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   // Yukarıdakinden sonra gelir: geçiş, yeni sayfa en üstteyken başlar
   usePageTransition()
+  useReveals()
 
   return (
     <>
@@ -44,6 +47,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       >
         İçeriğe geç
       </a>
+      <OfflineNote />
       <Header />
       <main id="icerik" ref={main} tabIndex={-1} className="focus-visible:shadow-none focus-visible:outline-none">
         {children}

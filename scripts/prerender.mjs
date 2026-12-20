@@ -2,7 +2,8 @@
 // /hakkimizda → dist/hakkimizda.html (Cloudflare Pages ve Netlify uzantısız sunar), /404 → dist/404.html
 // Alan adı: business.json → siteUrl. Denemek için: SITE_URL=https://ornek.com npm run build
 // Alan adı yokken geçici adres (business.json → tempUrl) yalnızca paylaşım önizlemesinde kullanılır, sayfalar noindex kalır.
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
@@ -31,6 +32,15 @@ for (const { path, head, body } of pages) {
   console.log(`prerender ${path}`)
 }
 for (const [name, text] of Object.entries(files)) await writeFile(join(dist, name), text)
+// Servis çalışanı: sayfalar, betik, stil ve fontlar internetsiz açılış için listelenir. İçerik değişince sürüm de değişir.
+const list = async (dir, ext) => (await readdir(join(dist, dir))).filter((f) => ext.test(f)).map((f) => `/${dir}/${f}`)
+const offline = [...(await list('assets', /\.(js|css)$/)), ...(await list('fonts', /\.woff2$/))]
+const offlinePages = pages.map((p) => p.path).filter((p) => p !== '/404')
+const version = createHash('sha256').update(JSON.stringify([offline, pages])).digest('hex').slice(0, 12)
+const worker = await readFile(join(root, 'scripts', 'sw.js'), 'utf8')
+const values = { __SURUM__: version, __SAYFALAR__: offlinePages, __DOSYALAR__: offline }
+await writeFile(join(dist, 'sw.js'), worker.replace(/^\/\* global.*\n/m, '').replace(/__(SURUM|SAYFALAR|DOSYALAR)__/g, (m) => JSON.stringify(values[m])))
+
 if (!domain) console.warn('UYARI: Alan adı yok (business.json → siteUrl). Sayfalar noindex, sitemap ve canonical yazılmadı.')
 
 await rm(server, { recursive: true })

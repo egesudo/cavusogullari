@@ -1,9 +1,13 @@
+import { useRef } from 'react'
 import { countOf, openCart, useCart } from '../lib/cart'
+import { pop, useOnChange } from '../lib/effects'
 import Icon from './Icon'
 
 /** Üst çubuktaki sepet düğmesi */
 export default function CartButton({ className = '' }: { className?: string }) {
   const count = useCart((s) => countOf(s.lines))
+  const badge = useRef<HTMLSpanElement>(null)
+  useOnChange(count, () => pop(badge.current))
   return (
     <button
       type="button"
@@ -15,7 +19,7 @@ export default function CartButton({ className = '' }: { className?: string }) {
     >
       <Icon name="sepet" />
       {count > 0 && (
-        <span key={count} className="zipla absolute -top-2 -right-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-kirmizi-600 px-1 text-sm font-semibold text-white">
+        <span ref={badge} className="absolute -top-2 -right-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-kirmizi-600 px-1 text-sm font-semibold text-white">
           {count}
         </span>
       )}

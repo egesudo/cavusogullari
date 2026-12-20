@@ -37,9 +37,9 @@ Sitenin temeli sağlam: kimliği belli, hızlı, erişilebilir, sipariş akış�
 
 **Krem zemin: evet, ama yalnızca zeminde.** İlk tasarım kahve ve krem ağırlıklıydı ve markaya uymadığı için bırakıldı. Bu yüzden logo kırmızısı, yeşil ve granit siyahı aynen kaldı. Ürün kartları beyaz kalır: fotoğrafların zemini açık gri, krem kart üstünde kirli görünürler.
 
-**İkonlar: yeni paket değil, mevcut setin onarımı.** Hazır bir ikon kütüphanesi bağımlılık getirir ve çay bardağı, baklava gibi yerel simgeleri içermez.
+**İkonlar:** ilk öneri mevcut setin onarımıydı. Kullanıcı kararıyla Lucide'a geçildi (§8).
 
-**Animasyon: daha çok değil, daha anlamlı.** Her hareket bir sebep-sonuç göstermeli. Kütüphane eklenmez, tarayıcının kendi özellikleri kullanılır. Desteklemeyen tarayıcıda içerik hareketsiz ama eksiksiz görünür.
+**Animasyon: daha çok değil, daha anlamlı.** Her hareket bir sebep-sonuç göstermeli. Kullanıcı kararıyla Motion eklendi (§8). JS çalışmazsa içerik hareketsiz ama eksiksiz görünür.
 
 ## 5. Önerilen İşler
 
@@ -63,7 +63,7 @@ Değer, emek ve risk 1–5 arası puanlandı.
 
 ## 6. Bilerek yapılmayanlar
 
-- **Animasyon kütüphanesi (GSAP, Motion):** 20–50 KB ek yük getirir, buradaki işlerin hepsi CSS ile yapılıyor.
+- **Motion'ın React paketi:** telefona ~45 KB yükler. Aynı efektler küçük çekirdekle yapıldı.
 - **Katalogda kartların tek tek belirmesi:** alışveriş yapanı bekletir.
 - **Paralaks, özel imleç, kaydırmayı ele geçirme:** süs, ayrıca hareket hassasiyeti olanı rahatsız eder.
 - **Krem kartlar, kahverengi düğmeler:** marka renklerini zayıflatır.
@@ -80,9 +80,28 @@ Değer, emek ve risk 1–5 arası puanlandı.
 | İkon çizgi kalınlığı | 1,17–3,21 px | her boyda 1,75 px |
 | Ana içeriğin görünmesi, yavaş 4G, telefon (5 ölçümün ortancası) | 2,54 sn | 2,29 sn (fark ölçüm oynaması içinde) |
 | Düzen kayması | 0 | 0 |
-| Yeni bağımlılık | – | 0 |
+| Yeni bağımlılık | – | 0 (sonra §8) |
 
 Uygulama sırasında çıkan ve düzeltilen iki sorun:
 
 - Büyük ürün görseli, telefonda "Sepete ekle" düğmesini ekranın altına itti. Fiyat ve düğme pencerenin altına sabitlendi.
 - Sepetin kapanış hareketi telefonda klavye odağını kaybettiriyordu. Odak artık içeriğe geçiyor.
+
+## 8. İkon paketi, animasyon kütüphanesi ve PWA (20 Aralık 2026)
+
+| Ne | Nasıl | Pastaneyle bağı |
+|---|---|---|
+| Lucide | 22 hazır ikon, 4 yerel çizim | Pasta dilimi, kurabiye, tatlı; ekler, baklava ve ince belli bardak elle çizildi |
+| Motion çekirdeği | `src/lib/effects.ts` | Baklava dilimi sepete uçar, tabela kaydırdıkça döner, asılı tabela sallanır, hareketler hamur gibi yumuşaktır |
+| PWA | `scripts/sw.js`, manifest `standalone` | Ana ekrandan uygulama gibi açılır, internetsiz de gezilir |
+
+| Ölçüm | Önce (`926a81f`) | Sonra |
+|---|---|---|
+| JS (gzip) | 110 KB | 122 KB |
+| Ana içerik, ilk ziyaret (yavaş 4G, 2 kat yavaş işlemci, 5 ölçümün ortancası) | 1,18 sn | 1,35 sn |
+| Düğmelerin hazır olması | 3,08 sn | 3,03 sn |
+| Düzen kayması | 0 | 0 |
+
+§7'deki 2,5 sn civarı değerler, ekran boyutunu yanlış hesaplayan eski ölçüm yöntemine aittir; yalnızca kendi aralarında karşılaştırılabilir.
+
+Yolda çıkan ve düzeltilenler: Motion gizli öğede hata fırlatıp sepeti bozabiliyordu (gizli öğe artık atlanır); çevrimdışı kopya ilk yüklemeyle yarışmasın diye sayfa açıldıktan 6 saniye sonra indirilir.
