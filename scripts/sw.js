@@ -51,7 +51,7 @@ self.addEventListener('fetch', (e) => {
   const { origin, pathname } = new URL(request.url)
   if (request.method !== 'GET' || origin !== location.origin) return
   if (request.mode === 'navigate') e.respondWith(page(e))
-  else if (/^\/(assets|fonts)\//.test(pathname)) e.respondWith(caches.match(request).then((saved) => saved ?? fetch(request)))
+  else if (/^\/(assets\/|fonts\/|acilis\.js)/.test(pathname)) e.respondWith(caches.match(request).then((saved) => saved ?? fetch(request)))
   else if (pathname.startsWith('/images/')) e.respondWith(image(request, e))
   // Video ve diğerleri olağan yoldan gider
 })

@@ -327,3 +327,172 @@ html:has(dialog[open]) {
     opacity: 1 !important;
   }
 }
+
+/* Açılış ekranı (components/Splash.tsx, public/acilis.js). Toplam 2 sn: logo 0, çizimler 0,15–1,2, açılma 1,4–2. */
+.acilis {
+  display: none;
+}
+[data-acilis] .acilis {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  color: var(--altin-300);
+}
+.acilis-zemin,
+.acilis-kenar {
+  position: absolute;
+  inset: 0;
+  animation: acilis-ac 600ms cubic-bezier(0.65, 0, 0.25, 1) 1.4s both;
+}
+.acilis-zemin {
+  background: radial-gradient(circle at 50% 42%, var(--granit-sicak), var(--granit-900) 65%);
+}
+/* Açılan baklava diliminin altın kenarı: aynı hareket, biraz geriden */
+.acilis-kenar {
+  background: var(--altin-500);
+  animation-delay: 1.435s;
+}
+.acilis-ic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  animation: acilis-cekil 350ms ease-in 1.35s both;
+}
+.acilis-halka {
+  position: relative;
+  width: min(92vw, 60svh, 36rem);
+  aspect-ratio: 1;
+}
+.acilis-madalyon {
+  position: absolute;
+  inset: 29.5%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--kirmizi-600), 0 0 0 6px #fff, 0 0 0 8px var(--yesil-500), 0 20px 60px rgb(0 0 0 / 0.5);
+  animation: acilis-otur 700ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.acilis-logo {
+  width: 84%;
+  aspect-ratio: 950 / 502;
+  background: url('/images/logo-480.webp') center / contain no-repeat;
+}
+.acilis-cizgi {
+  stroke-dasharray: 1;
+  animation: acilis-ciz 700ms ease-in-out both;
+}
+.acilis-renk {
+  stroke: none;
+  opacity: 0.85;
+  animation: acilis-belir 350ms ease-out both;
+}
+.acilis-boncuk {
+  transform-origin: 50% 50%;
+  animation: acilis-don 1.6s var(--ease-out) both;
+}
+.acilis-ad {
+  font-family: var(--font-baslik);
+  text-align: center;
+  animation: acilis-yuksel 600ms var(--ease-out) 0.35s both;
+}
+[data-acilis='acik'] .hero-metin {
+  animation: acilis-kay 800ms var(--ease-out) 1.5s both;
+}
+[data-acilis='gec'] :is(.acilis-zemin, .acilis-kenar) {
+  animation: acilis-gec 350ms ease-in-out both;
+}
+[data-acilis='gec'] .acilis-kenar {
+  animation-delay: 40ms;
+}
+
+@keyframes acilis-ac {
+  from {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  }
+  to {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% -60%, 160% 50%, 50% 160%, -60% 50%, 50% -60%);
+  }
+}
+@keyframes acilis-gec {
+  from {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%);
+  }
+  to {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% -60%, 160% 50%, 50% 160%, -60% 50%, 50% -60%);
+  }
+}
+@keyframes acilis-cekil {
+  to {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+@keyframes acilis-otur {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+@keyframes acilis-ciz {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+}
+@keyframes acilis-belir {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes acilis-don {
+  from {
+    opacity: 0;
+    transform: rotate(-70deg) scale(0.85);
+  }
+}
+@keyframes acilis-yuksel {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+@keyframes acilis-kay {
+  from {
+    transform: translateY(2.5rem);
+  }
+}
+
+/* Çizimler tepeden başlayıp saat yönünde sırayla gelir */
+g:nth-of-type(2) > .acilis-oge > * {
+  animation-delay: 150ms;
+}
+g:nth-of-type(3) > .acilis-oge > * {
+  animation-delay: 210ms;
+}
+g:nth-of-type(4) > .acilis-oge > * {
+  animation-delay: 270ms;
+}
+g:nth-of-type(5) > .acilis-oge > * {
+  animation-delay: 330ms;
+}
+g:nth-of-type(6) > .acilis-oge > * {
+  animation-delay: 390ms;
+}
+g:nth-of-type(7) > .acilis-oge > * {
+  animation-delay: 450ms;
+}
+g:nth-of-type(8) > .acilis-oge > * {
+  animation-delay: 510ms;
+}
+g:nth-of-type(9) > .acilis-oge > * {
+  animation-delay: 570ms;
+}

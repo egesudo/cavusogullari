@@ -20,7 +20,7 @@ export default function Hero() {
     <section ref={section} className="relative overflow-hidden bg-granit-900 text-mermer-100">
       <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15 max-md:hidden" />
       <Container className="relative max-md:flex max-md:min-h-[clamp(34rem,calc(100svh-8rem),46rem)] max-md:flex-col max-md:justify-end max-md:pb-8 md:grid md:grid-cols-[6fr_5fr] md:items-center md:gap-12 md:py-16">
-        <div className="relative z-10">
+        <div className="hero-metin relative z-10">
           <h1 className="text-h1 font-semibold text-altin-300">Halkalı’nın tatlı durağı.</h1>
           <GoldenTrio className="mt-4 text-xl sm:text-2xl" />
           <p className="mt-4 max-w-prose text-lg">

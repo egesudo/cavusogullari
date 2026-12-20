@@ -9,6 +9,7 @@ import CartBar from './CartBar'
 import CartPanel from './CartPanel'
 import Footer from './Footer'
 import Header from './Header'
+import Splash from './Splash'
 import OfflineNote from './OfflineNote'
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -41,6 +42,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   return (
     <>
+      {pathname === '/' && <Splash />}
       <a
         href="#icerik"
         className="sr-only z-50 rounded-full bg-granit-900 px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"

@@ -34,9 +34,9 @@ for (const { path, head, body } of pages) {
 for (const [name, text] of Object.entries(files)) await writeFile(join(dist, name), text)
 // Servis çalışanı: sayfalar, betik, stil ve fontlar internetsiz açılış için listelenir. İçerik değişince sürüm de değişir.
 const list = async (dir, ext) => (await readdir(join(dist, dir))).filter((f) => ext.test(f)).map((f) => `/${dir}/${f}`)
-const offline = [...(await list('assets', /\.(js|css)$/)), ...(await list('fonts', /\.woff2$/))]
+const offline = [...(await list('assets', /\.(js|css)$/)), ...(await list('fonts', /\.woff2$/)), '/acilis.js']
 const offlinePages = pages.map((p) => p.path).filter((p) => p !== '/404')
-const version = createHash('sha256').update(JSON.stringify([offline, pages])).digest('hex').slice(0, 12)
+const version = createHash('sha256').update(JSON.stringify([offline, pages, await readFile(join(dist, 'acilis.js'), 'utf8')])).digest('hex').slice(0, 12)
 const worker = await readFile(join(root, 'scripts', 'sw.js'), 'utf8')
 const values = { __SURUM__: version, __SAYFALAR__: offlinePages, __DOSYALAR__: offline }
 await writeFile(join(dist, 'sw.js'), worker.replace(/^\/\* global.*\n/m, '').replace(/__(SURUM|SAYFALAR|DOSYALAR)__/g, (m) => JSON.stringify(values[m])))

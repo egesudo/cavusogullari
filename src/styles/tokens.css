@@ -2,6 +2,7 @@
 :root {
   /* Marka: logo, ışıklı tabela ve tezgâhtan alındı (tasarim-yonu.md §4) */
   --granit-900: #1B1A19;  /* siyah granit tezgâh ve tabela: metin, koyu bölüm, footer */
+  --granit-sicak: #2E2822; /* açılış ekranında logonun arkasındaki sıcak ışık */
   --granit-700: #45403B;  /* alan ve seçenek kenarlığı, koyu zeminde ince çizgi */
   --kirmizi-600: #CB1F29; /* logo kırmızısı: birincil buton, fiyat, bağlantı, hata */
   --kirmizi-900: #7A0F1A; /* kırmızı butonun üzerine gelince */
