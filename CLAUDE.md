@@ -1,0 +1,20 @@
+# Çavuşoğulları Pastahanesi sitesi
+Statik site: Vite + React + TS + Tailwind v4, prerender (scripts/prerender.mjs). Backend yok.
+Belgeler: docsMd/ (mimari, tasarim-yonu, ui-ux, seo-geo, security, plan, insa). Değişiklikten önce ilgili bölümü oku.
+Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public/ altında konur.
+
+## Kurallar
+- Tüm metin Türkçe. Fiyatlar KDV dahil, ₺ formatı tr-TR.
+- Veri yalnızca src/data/*.json içinde. Bileşene sabit fiyat/adres/telefon yazma.
+- API anahtarı, dış betik, CDN, Google Fonts YASAK. Fontlar self-host.
+- dangerouslySetInnerHTML ve eval YASAK.
+- WhatsApp bağlantısı yalnızca lib/whatsapp.ts üzerinden üretilir.
+- AggregateRating/Review şeması EKLEME.
+- Renkler ve boşluklar styles/tokens.css'ten. Kontrast AA altına düşmesin.
+- Her görselde width/height ve Türkçe alt metin.
+- Küçük, odaklı değişiklik yap. Tüm dosyayı yeniden yazma.
+
+## Notlar
+- vite-react-ssg KULLANILMAZ: react-router 6'ya bağlı, o sürümde düzeltmesi olmayan yüksek seviye açık var (GHSA-x8j4-g9rr-8j87).
+- Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.
+- Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

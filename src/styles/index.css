@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './tokens.css';
+
+@layer base {
+  body {
+    background: var(--vanilya-50);
+    color: var(--kakao-900);
+    font-family: var(--font-govde);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--kakao-700);
+    font-family: var(--font-baslik);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--karamel-500);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px #fff;
+  }
+}
