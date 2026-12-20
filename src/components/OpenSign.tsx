@@ -5,10 +5,10 @@ import { useIsOpen } from '../lib/open-status'
 export default function OpenSign() {
   const open = useIsOpen()
   const { opens, closes } = business.hours
-  const tone = open === null ? 'bg-kakao-900' : open ? 'bg-fistik-700' : 'bg-nar-600'
+  const tone = open === null ? 'bg-granit-900' : open ? 'bg-yesil-700' : 'bg-kirmizi-600'
   return (
     <div className="tabela inline-flex flex-col items-center">
-      <svg viewBox="0 0 120 36" aria-hidden className="h-9 w-30 text-kakao-700" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg viewBox="0 0 120 36" aria-hidden className="h-9 w-30 text-granit-900" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M60 5 14 36M60 5l46 31" />
         <circle cx="60" cy="5" r="4" fill="currentColor" />
       </svg>

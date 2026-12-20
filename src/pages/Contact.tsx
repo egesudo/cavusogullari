@@ -10,7 +10,7 @@ import { addressLine, directionsUrl } from '../lib/maps'
 import { hoursText } from '../lib/open-status'
 import { buildAskLink } from '../lib/whatsapp'
 
-const termClass = 'flex items-center gap-2 font-semibold text-kakao-700'
+const termClass = 'flex items-center gap-2 font-semibold text-kirmizi-600'
 
 export default function Contact() {
   return (

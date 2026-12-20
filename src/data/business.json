@@ -3,7 +3,7 @@
   "siteUrl": "TODO",
   "updatedAt": "2026-12-20",
   "schemaType": "Bakery",
-  "brand": { "subtitle": "Gaziantepli", "sign": "Gaziantepli Çavuşoğulları" },
+  "brand": { "subtitle": "Gaziantepli", "sign": "Gaziantepli Çavuşoğulları", "slogan": "Damağınıza yakışan lezzet" },
   "address": {
     "street": "Halkalı Merkez, Karadut Sokağı No:14",
     "postalCode": "34303",
@@ -14,10 +14,10 @@
   "phone": "+905423273427",
   "phoneDisplay": "0542 327 34 27",
   "whatsapp": "905423273427",
-  "delivery": { "pickup": true, "courier": false },
+  "delivery": { "pickup": true, "courier": true },
   "hours": { "label": "Her gün", "opens": "09:00", "closes": "00:00" },
   "googleRating": { "value": 4.4, "asOf": "2026-12" },
   "mapsUrl": "TODO",
-  "instagramUrl": "TODO",
+  "instagramUrl": "https://www.instagram.com/gazianteplicavusogullari/",
   "legal": { "title": "TODO", "taxNo": "TODO", "mersis": "TODO" }
 }

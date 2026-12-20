@@ -31,7 +31,7 @@ const values: { icon: IconName; title: string; quote: string; author: string }[]
 const steps = [
   { title: 'Sepete ekleyin', text: 'Ürünü, gramajı veya pasta boyunu seçin. Fiyat hemen güncellenir.' },
   { title: 'WhatsApp’a geçin', text: 'Sipariş mesajınız hazır gelir. Göndermeden önce değiştirebilirsiniz.' },
-  { title: 'Pastaneden alın', text: 'Tutarı ve saati WhatsApp’ta teyit ederiz, siparişinizi gelip alırsınız.' },
+  { title: 'Teslim alın', text: 'Tutarı ve saati WhatsApp’ta teyit ederiz. Pastaneden alın ya da paket servis için sorun.' },
 ]
 
 export default function Home() {
@@ -40,19 +40,19 @@ export default function Home() {
     <>
       <Hero />
 
-      <div className="bg-krema-100">
+      <div className="bg-mermer-100">
         <Container>
-          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-4 font-semibold text-kakao-700">
+          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-4 font-semibold">
             <li className="flex items-center gap-2">
               <Icon name="yildiz" className="size-5 text-karamel-500" />
               Google’da {rating.value.toLocaleString('tr-TR')}
-              <span className="text-sm font-normal text-kakao-900">({formatMonth(rating.asOf)})</span>
+              <span className="text-sm font-normal">({formatMonth(rating.asOf)})</span>
             </li>
             <li className="flex items-center gap-2"><Icon name="saat" className="size-5" /> {hoursText}</li>
             <li className="flex items-center gap-2"><Icon name="konum" className="size-5" /> Halkalı, {business.address.district}</li>
           </ul>
         </Container>
-        <div className="bg-vanilya-50"><SyrupDrip /></div>
+        <div className="bg-kutu-50"><SyrupDrip /></div>
       </div>
 
       <section aria-labelledby="tepsiler" className="pt-8 pb-bolum">
@@ -68,7 +68,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section aria-labelledby="one-cikanlar" className="bg-krema-100 py-bolum">
+      <section aria-labelledby="one-cikanlar" className="bg-mermer-100 py-bolum">
         <Container>
           <h2 id="one-cikanlar" className={headingClass}>Öne çıkanlar</h2>
           <p className="mt-2 max-w-prose">Müşteri yorumlarında adı geçen yaş pasta, soğuk baklava ve eklerden birer çeşit. Miktarı seçin, sepete ekleyin.</p>
@@ -81,7 +81,7 @@ export default function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="tezgah" className="relative overflow-hidden bg-kakao-900 py-bolum text-krema-100">
+      <section aria-labelledby="tezgah" className="relative overflow-hidden bg-granit-900 py-bolum text-mermer-100">
         <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
         <Container className="relative grid items-center gap-10 md:grid-cols-2">
           <VideoCard
@@ -95,7 +95,7 @@ export default function Home() {
             <p className="mt-4 max-w-prose text-lg">
               Baklavalar tezgâhta tepsi tepsi durur. Günün çeşitlerini ve fiyatlarını WhatsApp’tan sorabilirsiniz.
             </p>
-            <Button variant="altin" href={buildAskLink('baklava çeşitleri ve fiyatları')} icon={<WhatsAppIcon />} className="mt-8">
+            <Button variant="whatsapp" href={buildAskLink('baklava çeşitleri ve fiyatları')} icon={<WhatsAppIcon />} className="mt-8">
               Baklava çeşitlerini sorun
             </Button>
           </div>
@@ -116,7 +116,7 @@ export default function Home() {
             <ul className="mt-8 space-y-7">
               {values.map((v) => (
                 <li key={v.title} className="flex gap-4">
-                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-krema-100 text-kakao-700"><Icon name={v.icon} className="size-7" /></span>
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-mermer-100 text-yesil-700"><Icon name={v.icon} className="size-7" /></span>
                   <div>
                     <h3 className="text-xl font-semibold">{v.title}</h3>
                     <p>“{v.quote}” <span className="whitespace-nowrap">{v.author}</span></p>
@@ -128,9 +128,9 @@ export default function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="yorumlar" className="bg-krema-100 py-bolum">
+      <section aria-labelledby="yorumlar" className="bg-mermer-100 py-bolum">
         <Container className="mb-8 flex items-end gap-4">
-          <svg viewBox="0 0 40 60" aria-hidden className="h-16 w-11 shrink-0 text-kakao-700" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg viewBox="0 0 40 60" aria-hidden className="h-16 w-11 shrink-0 text-karamel-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path className="buhar" d="M15 16c-3-3 3-5 0-9" />
             <path className="buhar [animation-delay:1s]" d="M24 16c-3-3 3-5 0-9" />
             <path d="M11 21h18c.6 5-3 8-3 13 0 4.500 4 7 4 12 0 4-2.500 6-6 6h-8c-3.500 0-6-2-6-6 0-5 4-7.500 4-12 0-5-3.600-8-3-13ZM12 28h16M4 56h32" />
@@ -146,7 +146,7 @@ export default function Home() {
           <ol className="mt-8 grid gap-8 md:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="flex gap-4">
-                <span aria-hidden className="dilim-rakam flex h-16 w-14 shrink-0 items-center justify-center bg-kakao-700 font-serif text-xl font-semibold text-white">{i + 1}</span>
+                <span aria-hidden className="dilim-rakam flex h-16 w-14 shrink-0 items-center justify-center bg-kirmizi-600 font-serif text-xl font-semibold text-white">{i + 1}</span>
                 <div>
                   <h3 className="text-xl font-semibold">{s.title}</h3>
                   <p className="mt-1">{s.text}</p>

@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import { products } from '../data'
 import { priceFor } from './pricing'
-import { cleanInput, LIMITS, type OrderItem } from './whatsapp'
+import { cleanInput, LIMITS, type Delivery, type OrderItem } from './whatsapp'
 
 const KEY = 'sepet'
 export const MAX_QTY = 20
@@ -21,6 +21,7 @@ export interface PickupForm {
   time: string
   name: string
   note: string
+  delivery: Delivery
 }
 
 interface CartState {
@@ -36,7 +37,7 @@ interface CartState {
 export const useCart = create<CartState>(() => ({
   lines: [],
   open: false,
-  form: { date: '', time: '', name: '', note: '' },
+  form: { date: '', time: '', name: '', note: '', delivery: 'gel-al' },
   undo: null,
   message: '',
 }))

@@ -23,7 +23,7 @@ function NavLinks() {
       <NavLink
         to={to}
         className={({ isActive }) =>
-          `flex min-h-12 items-center rounded-full px-4 font-semibold hover:bg-krema-100 ${isActive ? 'underline decoration-altin-500 decoration-3 underline-offset-8' : ''}`
+          `flex min-h-12 items-center rounded-full px-4 font-semibold hover:bg-mermer-100 ${isActive ? 'underline decoration-kirmizi-600 decoration-3 underline-offset-8' : ''}`
         }
       >
         {label}
@@ -58,7 +58,7 @@ export default function Header() {
 
   return (
     <>
-      <div className="bg-kakao-900 text-sm text-krema-100">
+      <div className="bg-granit-900 text-sm text-mermer-100">
         <Container className="flex min-h-11 items-center justify-between gap-4">
           <OpenStatus />
           <a href={`tel:${business.phone}`} className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap hover:underline">
@@ -68,7 +68,7 @@ export default function Header() {
         </Container>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-altin-500 bg-vanilya-50 text-kakao-700">
+      <header className="sticky top-0 z-40 bg-kutu-50">
         <Container className="flex min-h-18 items-center justify-between gap-3 py-2">
           <Link to="/" aria-label={`${business.name}, ana sayfa`} className="min-w-0 rounded-full">
             <Logo />
@@ -99,20 +99,21 @@ export default function Header() {
               aria-controls="mobil-menu"
               aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
               onClick={() => setMenuOpen(!menuOpen)}
-              className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border-2 border-kakao-700 lg:hidden"
+              className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border-2 border-granit-700 lg:hidden"
             >
               <Icon name={menuOpen ? 'kapat' : 'menu'} />
             </button>
           </div>
         </Container>
 
-        <nav id="mobil-menu" aria-label="Mobil menü" hidden={!menuOpen} className="border-t border-krema-100 pb-4 lg:hidden">
+        <nav id="mobil-menu" aria-label="Mobil menü" hidden={!menuOpen} className="border-t border-mermer-100 pb-4 lg:hidden">
           <Container>
             <ul className="flex flex-col gap-1 pt-3 text-lg">
               <NavLinks />
             </ul>
           </Container>
         </nav>
+        <div aria-hidden className="bant" />
       </header>
     </>
   )

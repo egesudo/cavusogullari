@@ -8,12 +8,12 @@ export default function CartBar() {
   const lines = useCart((s) => s.lines)
   if (lines.length === 0) return null
   return (
-    <div className="sticky bottom-0 z-40 border-t border-altin-500 bg-vanilya-50 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+    <div className="sticky bottom-0 z-40 border-t border-mermer-300 bg-kutu-50 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       <button
         type="button"
         aria-haspopup="dialog"
         onClick={openCart}
-        className="flex min-h-13 w-full cursor-pointer touch-manipulation items-center gap-3 rounded-full bg-kakao-700 px-5 font-semibold text-white"
+        className="flex min-h-13 w-full cursor-pointer touch-manipulation items-center gap-3 rounded-full bg-kirmizi-600 px-5 font-semibold text-white"
       >
         <Icon name="sepet" />
         Sepet ({countOf(lines)})

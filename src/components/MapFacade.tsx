@@ -9,7 +9,7 @@ import Picture from './Picture'
 export default function MapFacade() {
   const [shown, setShown] = useState(false)
   return (
-    <div className="relative min-h-96 overflow-hidden rounded-card border border-altin-500 bg-krema-100">
+    <div className="relative min-h-96 overflow-hidden rounded-card border border-mermer-300 bg-mermer-100">
       {shown ? (
         <iframe
           src={mapsEmbedUrl}
@@ -24,8 +24,8 @@ export default function MapFacade() {
             sizes="(min-width: 1024px) 36rem, 100vw"
             className="absolute inset-0 size-full object-cover object-[50%_35%]"
           />
-          <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-kakao-900 from-60% to-transparent p-6 pt-20 text-krema-100">
-            <Button variant="altin" icon={<Icon name="konum" />} onClick={() => setShown(true)}>
+          <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-granit-900 from-60% to-transparent p-6 pt-20 text-mermer-100">
+            <Button icon={<Icon name="konum" />} onClick={() => setShown(true)}>
               Haritayı göster
             </Button>
             <p className="mt-3 text-sm">Harita açılınca Google Haritalar’a bağlanılır.</p>

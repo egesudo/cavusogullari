@@ -21,25 +21,27 @@ const contrast = (a: string, b: string) => {
 
 it.each([
   // [metin, zemin, en düşük oran]
-  ['kakao-900', 'vanilya-50', 4.5],
-  ['kakao-900', 'krema-100', 4.5],
-  ['kakao-700', 'vanilya-50', 4.5],
-  ['kakao-700', 'krema-100', 4.5],
-  ['beyaz', 'kakao-700', 4.5],
-  ['beyaz', 'kakao-900', 4.5],
+  ['granit-900', 'kutu-50', 4.5],
+  ['granit-900', 'mermer-100', 4.5],
+  ['granit-900', 'beyaz', 4.5],
+  ['kirmizi-600', 'kutu-50', 4.5],
+  ['kirmizi-600', 'mermer-100', 4.5],
+  ['kirmizi-600', 'beyaz', 4.5],
+  ['beyaz', 'kirmizi-900', 4.5],
+  ['beyaz', 'granit-900', 4.5],
   ['beyaz', 'wa-700', 4.5],
-  ['beyaz', 'nar-600', 4.5],
-  ['krema-100', 'kakao-900', 4.5],
-  ['fistik-700', 'vanilya-50', 4.5],
-  ['fistik-700', 'krema-100', 4.5],
-  ['nar-600', 'vanilya-50', 4.5],
-  ['altin-300', 'kakao-900', 4.5],
-  ['altin-300', 'kakao-700', 4.5],
-  ['altin-500', 'kakao-900', 4.5],
-  // Odak halkası ve büyük öğeler
-  ['karamel-500', 'vanilya-50', 3],
+  ['beyaz', 'yesil-700', 4.5],
+  ['yesil-700', 'kutu-50', 4.5],
+  ['yesil-700', 'mermer-100', 4.5],
+  ['mermer-100', 'granit-900', 4.5],
+  ['altin-300', 'granit-900', 4.5],
+  ['altin-500', 'granit-900', 4.5],
+  // Odak halkası, kenarlık ve büyük öğeler
+  ['karamel-500', 'kutu-50', 3],
+  ['karamel-500', 'mermer-100', 3],
   ['karamel-500', 'beyaz', 3],
-  ['karamel-500', 'kakao-900', 3],
+  ['karamel-500', 'granit-900', 3],
+  ['granit-700', 'beyaz', 3],
 ])('%s / %s kontrastı en az %s', (text, background, min) => {
   expect(contrast(text, background)).toBeGreaterThanOrEqual(min)
 })

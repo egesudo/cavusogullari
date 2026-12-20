@@ -35,7 +35,7 @@ export default function Category({ category: c }: { category: CategoryInfo }) {
           <p>Fiyatlar KDV dahildir. Son güncelleme: {formatMonth(pricesUpdatedAt)}</p>
           <p>{allergenNote}</p>
           {photoNote && <p>{photoNote}</p>}
-          <p><Link to="/siparis-bilgilendirme" className="inline-flex min-h-11 items-center font-semibold text-kakao-700 underline underline-offset-4">Sipariş ve teslim bilgileri</Link></p>
+          <p><Link to="/siparis-bilgilendirme" className="inline-flex min-h-11 items-center font-semibold text-kirmizi-600 underline underline-offset-4">Sipariş ve teslim bilgileri</Link></p>
           <Button variant="ikincil" href={buildAskLink(c.name.toLocaleLowerCase('tr'))} icon={<WhatsAppIcon />}>
             Aradığınızı bulamadınız mı? Sorun
           </Button>

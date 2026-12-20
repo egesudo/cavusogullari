@@ -11,8 +11,14 @@ export interface OrderItem {
   inscription?: string
 }
 
+/** Teslim seçenekleri: mesajda yazan karşılığı. Paket servis bölgesi ve ücreti siteden hesaplanmaz. */
+export const DELIVERY = { 'gel-al': 'Gel-al', paket: 'Paket servis (bölge ve ücreti yazar mısınız?)' } as const
+export type Delivery = keyof typeof DELIVERY
+
 export interface Order {
   items: OrderItem[]
+  /** Boşsa gel-al */
+  delivery?: Delivery
   /** "2026-12-24" */
   date?: string
   /** "15:00" */
@@ -52,7 +58,7 @@ function optionLabel({ product, selection }: OrderItem) {
 export const orderTotal = (items: OrderItem[]) =>
   items.reduce((sum, i) => sum + priceFor(i.product.pricing, i.selection), 0)
 
-export function buildOrderMessage({ items, date, time, name, note }: Order): string {
+export function buildOrderMessage({ items, delivery = 'gel-al', date, time, name, note }: Order): string {
   if (items.length === 0) throw new Error('Sepet boş')
   if (items.length > LIMITS.items) throw new Error(`Sepette en fazla ${LIMITS.items} kalem olabilir`)
 
@@ -64,7 +70,7 @@ export function buildOrderMessage({ items, date, time, name, note }: Order): str
     if (inscription) lines.push(`   Üzerine yazı: ${inscription}`)
   })
 
-  lines.push('', `Tahmini toplam: ${formatPrice(orderTotal(items))} (KDV dahil)`, 'Teslim şekli: Gel-al')
+  lines.push('', `Tahmini toplam: ${formatPrice(orderTotal(items))} (KDV dahil)`, `Teslim şekli: ${DELIVERY[delivery]}`)
 
   // Tarayıcı girdileri: date "YYYY-MM-DD", time "HH:MM"
   const day = /^\d{4}-\d{2}-\d{2}$/.test(date ?? '') ? date!.split('-').reverse().join('.') : ''

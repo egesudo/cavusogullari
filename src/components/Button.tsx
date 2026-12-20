@@ -2,14 +2,12 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
 const variants = {
-  /** Açık zeminde ana eylem */
-  birincil: 'bg-kakao-700 text-white hover:bg-kakao-900',
+  /** Ana eylem: açık ve koyu zeminde */
+  birincil: 'bg-kirmizi-600 text-white hover:bg-kirmizi-900',
   /** Açık zeminde ikinci eylem */
-  ikincil: 'border-2 border-kakao-700 text-kakao-700 hover:bg-krema-100',
+  ikincil: 'border-2 border-kirmizi-600 text-kirmizi-600 hover:bg-mermer-100',
   /** Yalnızca WhatsApp'a giden eylem */
   whatsapp: 'bg-wa-700 text-white hover:brightness-85',
-  /** Koyu zeminde ana eylem */
-  altin: 'bg-altin-500 text-kakao-900 hover:bg-altin-300',
 } as const
 
 interface Base {

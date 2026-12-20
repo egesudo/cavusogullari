@@ -43,39 +43,50 @@ Gaziantepli bir baklava ve pasta ustasının dükkânında vitrin, tepsi ve dili
 
 Ton: sıcak, bol, esnaf cömertliği. Karanlık lüks veya soğuk minimalizm değil.
 
-## 4. Palet (`ui-ux.md` §3'ün genişletilmişi, kontrastlar hesaplandı)
+## 4. Palet (logo, tabela ve Instagram)
 
-Mevcut kakao, krema ve vanilya korunur. Tabeladan ve baklavadan üç vurgu eklenir:
+Aralık 2026'da işletmenin Instagram hesabı (@gazianteplicavusogullari), logosu ve dükkân cephesi incelenerek yenilendi. Önceki kakao ve krema paleti bırakıldı.
+
+| Nereden | Ne görünüyor | Sitede |
+|---|---|---|
+| Logo, hikâye kapakları | Beyaz zemin, kırmızı yazı, yeşil defne, kırmızı-yeşil çift halka | Logo rozeti, `.bant` çizgisi, birincil buton, fiyat |
+| Işıklı tabela | Siyah üstünde yeşil ve kırmızı, altın harfler | Koyu bölümler, altın başlıklar |
+| Gönderiler | Siyah granit tezgâh, beyaz kutu, fıstık yeşili, altın mozaik | Zemin, kartlar, dilim deseni |
 
 ```css
-:root {
-  --fistik-700: #4F6B1C; /* Antep fıstığı yeşili, metin ve ikon */
-  --nar-600:    #B3261E; /* tabeladaki kırmızı, etiket ve rozet */
-  --altin-500:  #C9A24A; /* yaldız, koyu zeminde */
-  --altin-300:  #E6C97A; /* açık yaldız, koyu zeminde başlık */
-}
+  /* Marka: logo, ışıklı tabela ve tezgâhtan alındı (tasarim-yonu.md §4) */
+  --granit-900: #1B1A19;  /* siyah granit tezgâh ve tabela: metin, koyu bölüm, footer */
+  --granit-700: #45403B;  /* alan ve seçenek kenarlığı, koyu zeminde ince çizgi */
+  --kirmizi-600: #BE1E2D; /* logo kırmızısı: birincil buton, fiyat, bağlantı, hata */
+  --kirmizi-900: #7A0F1A; /* kırmızı butonun üzerine gelince */
+  --yesil-700: #17633A;   /* logodaki defne: halka, "Gaziantepli", süs ikonu */
+  --kutu-50: #FFFDFA;     /* beyaz baklava kutusu: sayfa zemini */
+  --mermer-100: #F4F1EB;  /* açık mermer: bölüm zemini */
+  --mermer-300: #DDD6CA;  /* kart kenarı ve ayraç */
+  --wa-700: #0B6B3A;      /* yalnızca WhatsApp butonu */
+
+  /* Vurgu */
+  --fistik-700: #4F6B1C;  /* tabeladaki fıstık */
+  --fistik-500: #8DB32A;  /* fıstık tozu: yalnızca süs */
+  --karamel-500: #BF6210; /* kızarmış baklava: yıldız, ikon, odak halkası; metinde kullanılmaz */
+  --altin-500: #C9A24A;   /* altın mozaik; açık zeminde yalnızca süs */
+  --altin-300: #E6C97A;   /* koyu zeminde başlık */
 ```
 
-| Token | Açıklama |
+Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçenek granit siyahı. Yeşil buton yalnızca WhatsApp'ındır.
+
+| Metin / zemin | Oran |
 |---|---|
-| `--fistik-700` | Yeşil vurgu. Açık zeminde metin olarak da güvenli |
-| `--nar-600` | Kırmızı vurgu. "Öne çıkan", indirim yok, yalnızca etiket ve rozet |
-| `--altin-500` / `--altin-300` | Altın harf ve çizgi. **Yalnızca koyu zeminde** metin olur, açık zeminde süs |
-
-| Çift | Oran | Sonuç |
-|---|---|---|
-| fıstık-700 / vanilya-50 | 5,76 | Geçer |
-| fıstık-700 / krema-100 | 4,95 | Geçer |
-| nar-600 / vanilya-50 | 6,19 | Geçer |
-| beyaz / nar-600 | 6,54 | Geçer |
-| altın-300 / kakao-900 | 10,23 | Geçer |
-| altın-500 / kakao-900 | 6,89 | Geçer |
-| kakao-900 / altın-500 (buton metni) | 6,89 | Geçer |
-| altın-300 / kakao-700 | 6,12 | Geçer |
-
-Kural: Altın açık zeminde metin rengi olarak kullanılmaz. Yeşil ve kırmızı LED tabela tonları pastel doygunlukta kalır, yan yana büyük alan kaplamaz (bayram afişi hissi vermemek için).
-
-Tipografi eki: "pasta… baklava… fırın…" şeridi Fraunces 300, küçük harf, geniş harf aralığı, altın-300 ile yazılır.
+| granit-900 / kutu-50 | 17,12 |
+| granit-900 / mermer-100 | 15,42 |
+| kirmizi-600 / kutu-50 | 6,06 |
+| kirmizi-600 / mermer-100 | 5,46 |
+| beyaz / kirmizi-600 | 6,15 |
+| beyaz / wa-700 | 6,61 |
+| yesil-700 / kutu-50 | 7,18 |
+| altin-300 / granit-900 | 10,76 |
+| mermer-100 / granit-900 | 15,42 |
+| karamel-500 / kutu-50 | 4,16 (yalnızca ikon) |
 
 ## 5. Hareket sistemi
 

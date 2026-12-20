@@ -33,6 +33,10 @@ describe('buildOrderMessage', () => {
     )
   })
 
+  it('paket servis seçilince mesajda yazar', () => {
+    expect(buildOrderMessage({ items: [soguk], delivery: 'paket' })).toContain('Teslim şekli: Paket servis')
+  })
+
   it('boş bırakılan alanları yazmaz', () => {
     expect(buildOrderMessage({ items: [soguk], name: '  ', note: '' })).toMatch(/Teslim şekli: Gel-al$/)
   })

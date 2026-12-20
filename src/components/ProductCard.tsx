@@ -40,7 +40,7 @@ export default function ProductCard({ product: p, compact = false }: Props) {
         <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-3 pt-4">
           {p.available ? (
             <p aria-live="polite">
-              <span className="font-serif text-3xl font-semibold text-kakao-700">{formatPrice(priceFor(p.pricing, selection))}</span>{' '}
+              <span className="font-serif text-3xl font-semibold text-kirmizi-600">{formatPrice(priceFor(p.pricing, selection))}</span>{' '}
               <span className="text-sm whitespace-nowrap">KDV dahil</span>
             </p>
           ) : (
@@ -51,7 +51,7 @@ export default function ProductCard({ product: p, compact = false }: Props) {
               type="button"
               onClick={() => setOpen(true)}
               aria-haspopup="dialog"
-              className="min-h-11 cursor-pointer font-semibold text-kakao-700 underline underline-offset-4 hover:no-underline"
+              className="min-h-11 cursor-pointer font-semibold text-kirmizi-600 underline underline-offset-4 hover:no-underline"
             >
               {p.category === 'yas-pasta' ? 'Yazı ve adet ekle' : 'Adet seç'}
               <span className="sr-only">: {p.name}</span>

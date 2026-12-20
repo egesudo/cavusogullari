@@ -17,16 +17,18 @@ export default function Footer() {
   const instagram = known(business.instagramUrl)
 
   return (
-    <footer className="bg-kakao-900 text-krema-100">
-      <div className="border-b border-kakao-700">
+    <footer className="bg-granit-900 text-mermer-100">
+      <div aria-hidden className="bant" />
+      <div className="border-b border-granit-700">
         <Container className="py-8">
           <GoldenTrio className="justify-center text-xl sm:text-4xl" />
         </Container>
       </div>
       <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-4">
         <div className="max-sm:col-span-2">
-          <Logo className="text-altin-300" />
-          <p className="mt-4">{hoursText}</p>
+          <Logo dark />
+          <p className="mt-4 font-serif text-lg text-altin-300">{business.brand.slogan}</p>
+          <p className="mt-1">{hoursText}</p>
         </div>
 
         <address className="not-italic max-sm:col-span-2">
@@ -46,7 +48,10 @@ export default function Footer() {
           </p>
           {instagram && (
             <p>
-              <a href={instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>Instagram</a>
+              <a href={instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <Icon name="instagram" className="size-5" />
+                Instagram
+              </a>
             </p>
           )}
         </address>
@@ -73,7 +78,7 @@ export default function Footer() {
         </nav>
       </Container>
 
-      <div className="border-t border-kakao-700">
+      <div className="border-t border-granit-700">
         <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 text-sm">
           <p>{[business.name, ...legalLines].join(' · ')}</p>
           {!reduced && (

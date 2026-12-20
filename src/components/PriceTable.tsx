@@ -18,7 +18,7 @@ export default function PriceTable({ products }: { products: Product[] }) {
         Fiyatlar KDV dahildir. Son güncelleme: {formatMonth(pricesUpdatedAt)}
       </caption>
       <thead>
-        <tr className="border-b-2 border-kakao-700">
+        <tr className="border-b-2 border-kirmizi-600">
           <th scope="col" className="py-3 pr-4">Ürün</th>
           <th scope="col" className="py-3 pr-4">Seçenek</th>
           <th scope="col" className="py-3 text-right">Fiyat</th>
@@ -29,12 +29,12 @@ export default function PriceTable({ products }: { products: Product[] }) {
         return (
           <tbody key={group}>
             {rows.map((r, i) => (
-              <tr key={r.label} className="border-b border-altin-500">
+              <tr key={r.label} className="border-b border-mermer-300">
                 {i === 0 && (
                   <th scope="rowgroup" rowSpan={rows.length} className="py-3 pr-4 align-top font-semibold">{group}</th>
                 )}
                 <td className="py-3 pr-4">{r.label}</td>
-                <td className="py-3 text-right font-serif text-lg font-semibold whitespace-nowrap text-kakao-700">{r.price}</td>
+                <td className="py-3 text-right font-serif text-lg font-semibold whitespace-nowrap text-kirmizi-600">{r.price}</td>
               </tr>
             ))}
           </tbody>

@@ -37,7 +37,7 @@ export default function AddButton({ line, name, onAdded }: Props) {
         {result === 'eklendi' ? 'Sepete eklendi' : 'Sepete ekle'}
         <span className="sr-only">: {name}</span>
       </Button>
-      {result === 'dolu' && <p className="mt-2 text-sm font-semibold text-nar-600">Sepet dolu: en fazla {LIMITS.items} kalem eklenebilir.</p>}
+      {result === 'dolu' && <p className="mt-2 text-sm font-semibold text-kirmizi-600">Sepet dolu: en fazla {LIMITS.items} kalem eklenebilir.</p>}
     </div>
   )
 }

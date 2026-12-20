@@ -8,8 +8,8 @@
   }
 
   body {
-    background: var(--vanilya-50);
-    color: var(--kakao-900);
+    background: var(--kutu-50);
+    color: var(--granit-900);
     font-family: var(--font-govde);
     line-height: 1.6;
   }
@@ -17,7 +17,7 @@
   h1,
   h2,
   h3 {
-    color: var(--kakao-700);
+    color: var(--granit-900);
     font-family: var(--font-baslik);
     text-wrap: balance;
   }
@@ -41,6 +41,12 @@ html:has(dialog[open]) {
 }
 
 @layer components {
+  /* Logodaki kırmızı-beyaz-yeşil halkanın düz hali: üst çubuğun altı ve footer */
+  .bant {
+    height: 6px;
+    background: linear-gradient(var(--kirmizi-600) 0 2px, #fff 2px 4px, var(--yesil-700) 4px);
+  }
+
   /* Baklava dilimi deseni: rengi bulunduğu öğenin metin renginden alır. */
   .dilim-desen {
     background: currentColor;

@@ -2,7 +2,7 @@ import { MAX_QTY } from '../lib/cart'
 import Icon from './Icon'
 
 const stepClass =
-  'inline-flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border-2 border-kakao-700 text-kakao-700 hover:bg-krema-100 disabled:cursor-default disabled:opacity-40'
+  'inline-flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full border-2 border-granit-700 hover:bg-mermer-100 disabled:cursor-default disabled:opacity-40'
 
 interface Props {
   qty: number

@@ -27,7 +27,7 @@ const sections: Section[] = [
   },
   {
     title: 'Teslim',
-    text: `Şimdilik yalnızca gel-al hizmeti veriyoruz, adrese teslimat yoktur. Siparişinizi onaylanan gün ve saatte pastaneden teslim alırsınız. ${hoursText} arası açığız.`,
+    text: `Siparişinizi onaylanan gün ve saatte pastaneden teslim alabilirsiniz. Paket servis de var: bölgeyi, ücreti ve teslim süresini sipariş onaylanmadan önce WhatsApp’ta bildiririz. ${hoursText} arası açığız.`,
   },
   {
     title: 'İptal ve değişiklik',
@@ -51,7 +51,7 @@ export default function OrderInfo() {
   return (
     <>
       <PageHeader title="Sipariş bilgilendirme">
-        <p>Siparişler WhatsApp’tan alınır ve pastaneden teslim edilir.</p>
+        <p>Siparişler WhatsApp’tan alınır. Pastaneden teslim alabilir veya paket servis için sorabilirsiniz.</p>
       </PageHeader>
       <TextSections sections={sections} updated={formatMonth(business.updatedAt)} />
     </>

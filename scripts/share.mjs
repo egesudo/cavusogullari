@@ -42,13 +42,14 @@ await Promise.all(
     const html = `<!doctype html><meta charset="utf-8"><style>
       @font-face{font-family:S;src:url(${serifExt});font-weight:100 900}@font-face{font-family:S;src:url(${serif});font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
       @font-face{font-family:B;src:url(${sansExt});font-weight:100 900}@font-face{font-family:B;src:url(${sans});font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
-      *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:${color('kakao-900')};color:${color('krema-100')};font:30px/1.4 B}
+      *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:${color('granit-900')};color:${color('mermer-100')};font:30px/1.4 B}
       i{position:absolute;inset:0;background:${color('altin-500')};opacity:.15;mask:url(${pattern}) center/64px 80px}
       main{position:relative;display:flex;align-items:center;justify-content:space-between;height:630px;padding:0 80px}
       h1{font:600 ${title.length > 18 ? 76 : 92}px/1.08 S;color:${color('altin-300')};max-width:600px}p{margin-top:28px}
       header{display:flex;align-items:center;gap:20px;font:600 34px S;margin-bottom:44px}header img{width:72px}
       .k{width:384px;height:512px;object-fit:cover;border-radius:50% 50% 20px 20px/37.5% 37.5% 20px 20px;border:3px solid ${color('altin-500')}}
-    </style><i></i><main><div><header><img src="${logo}">${text(business.name)}</header><h1>${text(title)}</h1><p>Halkalı, ${text(business.address.district)}</p></div><img class="k" src="${photo}"></main>`
+    b{position:absolute;inset:auto 0 0;height:18px;background:linear-gradient(${color('kirmizi-600')} 0 6px,#fff 6px 12px,${color('yesil-700')} 12px)}
+    </style><i></i><b></b><main><div><header><img src="${logo}">${text(business.name)}</header><h1>${text(title)}</h1><p>Halkalı, ${text(business.address.district)}</p></div><img class="k" src="${photo}"></main>`
     const page = join(tmp, `${name}.html`)
     const shot = join(tmp, `${name}.png`)
     await writeFile(page, html)
@@ -62,7 +63,7 @@ await rm(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
 // Simgeler: telefon ana ekranı için köşesi dolu zemin, tarayıcı için saydam
 const svg = await readFile(join(pub, 'favicon.svg'))
 const icon = (size) => sharp(svg, { density: 600 }).resize(size).png()
-const solid = (size) => sharp({ create: { width: size, height: size, channels: 3, background: color('kakao-900') } })
+const solid = (size) => sharp({ create: { width: size, height: size, channels: 3, background: color('granit-900') } })
 await Promise.all([
   ...[192, 512].map((s) => icon(s).toFile(join(pub, `icon-${s}.png`))),
   solid(180).composite([{ input: await icon(156).toBuffer() }]).png().toFile(join(pub, 'apple-touch-icon.png')),
@@ -80,5 +81,5 @@ head.writeUInt32LE(22, 18)
 await writeFile(join(pub, 'favicon.ico'), Buffer.concat([head, png]))
 await writeFile(
   join(pub, 'site.webmanifest'),
-  `${JSON.stringify({ name: business.name, short_name: 'Çavuşoğulları', lang: 'tr', start_url: '/', display: 'browser', background_color: color('vanilya-50'), theme_color: color('vanilya-50'), icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }, null, 2)}\n`,
+  `${JSON.stringify({ name: business.name, short_name: 'Çavuşoğulları', lang: 'tr', start_url: '/', display: 'browser', background_color: color('kutu-50'), theme_color: color('kutu-50'), icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }, null, 2)}\n`,
 )

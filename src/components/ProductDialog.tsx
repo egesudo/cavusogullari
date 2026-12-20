@@ -31,7 +31,7 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
       ref={dialog}
       onClose={onClose}
       aria-labelledby={`${id}-ad`}
-      className="m-auto w-[calc(100%-1.5rem)] max-w-lg rounded-card border border-altin-500 bg-vanilya-50 text-kakao-900 backdrop:bg-kakao-900/70"
+      className="m-auto w-[calc(100%-1.5rem)] max-w-lg rounded-card border border-mermer-300 bg-kutu-50 text-granit-900 backdrop:bg-granit-900/70"
       {...{ closedby: 'any' }}
     >
       <div className="p-5 sm:p-6">
@@ -41,7 +41,7 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
             type="button"
             onClick={() => dialog.current!.close()}
             aria-label="Kapat"
-            className="-mt-1 -mr-1 inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full text-kakao-700 hover:bg-krema-100"
+            className="-mt-1 -mr-1 inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full text-kirmizi-600 hover:bg-mermer-100"
           >
             <Icon name="kapat" />
           </button>
@@ -70,7 +70,7 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
                 maxLength={LIMITS.inscription}
                 autoComplete="off"
                 aria-describedby={`${id}-sinir`}
-                className="min-h-12 w-full rounded-xl border-2 border-kakao-700 bg-white px-4"
+                className="min-h-12 w-full rounded-xl border-2 border-granit-700 bg-white px-4"
               />
               <p id={`${id}-sinir`} className="mt-1 text-sm">En fazla {LIMITS.inscription} karakter.</p>
             </div>
@@ -78,7 +78,7 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
         </div>
 
         <p aria-live="polite" className="mt-6">
-          <span className="font-serif text-3xl font-semibold text-kakao-700">{formatPrice(priceFor(p.pricing, selection))}</span>{' '}
+          <span className="font-serif text-3xl font-semibold text-kirmizi-600">{formatPrice(priceFor(p.pricing, selection))}</span>{' '}
           <span className="text-sm">KDV dahil</span>
         </p>
         <div className="mt-3">

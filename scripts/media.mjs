@@ -1,16 +1,22 @@
 // Ham görselleri (image-video/) siteye hazırlar: keser, AVIF/WebP üretir, EXIF/GPS siler.
 // Kullanım: npm run media
+// Küçük kareler Real-ESRGAN ile 4 kat büyütülür ve image-video/net/ içinde saklanır. Program projede yoktur;
+// yeni kare eklenince bir kez: REALESRGAN=<realesrgan-ncnn-vulkan.exe yolu> npm run media
 // Gerçek fotoğraf gelince: ürün kimliğiyle image-video/urun/ içine koy (örn. soguk-baklava.jpg), komutu yeniden çalıştır.
+import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import { dirname, join, parse } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
 import sharp from 'sharp'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const raw = join(root, 'image-video')
 const out = join(root, 'public', 'images')
-const WIDTHS = [480, 800, 1200]
+const net = join(raw, 'net')
+const WIDTHS = [320, 480, 800, 1200]
 
 // Ürün panosu (P1, yapay zekâ üretimi, geçici): satırların y aralığı ve karelerin x aralıkları
 const BOARD = 'Gemini_Generated_Image_ukigubukigubukig.jpg'
@@ -58,13 +64,15 @@ await mkdir(out, { recursive: true })
 // Önceki çıktılar silinir ki ölçüsü değişen görselin eski dosyaları kalmasın.
 for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
 const jobs = []
+/** Büyütülecek küçük kareler: [ad, görsel] */
+const small = []
 
 // 1) Panodan kareler: yuvarlatılmış köşeler için 4 px içeriden
 for (const { y, x, ids } of rows) {
   ids.forEach((id, i) => {
     if (!id) return
     const area = { left: x[i][0] + 4, top: y[0] + 4, width: x[i][1] - x[i][0] - 8, height: y[1] - y[0] - 8 }
-    jobs.push([`urun-${id}`, () => sharp(join(raw, BOARD)).extract(area)])
+    small.push([`urun-${id}`, () => sharp(join(raw, BOARD)).extract(area)])
   })
 }
 
@@ -77,7 +85,7 @@ const LISTING = [
 for (const [name, shot, x, y] of LISTING) {
   // 4 px içeriden: yuvarlatılmış köşeler dışarıda kalsın
   const area = { left: x + 4, top: y + 4, width: 129, height: 129 }
-  jobs.push([name, () => sharp(join(raw, `Ekran görüntüsü 2026-12-20 ${shot}.png`)).extract(area)])
+  small.push([name, () => sharp(join(raw, `Ekran görüntüsü 2026-12-20 ${shot}.png`)).extract(area)])
 }
 
 // 2) Gerçek köşe cephe fotoğrafı (D2)
@@ -87,6 +95,23 @@ jobs.push(['dis-cephe-kose', () => sharp(join(raw, 'çavuşoğlu3.webp')).rotate
 const stills = join(raw, 'kare')
 for (const file of existsSync(stills) ? await readdir(stills) : []) {
   jobs.push([parse(file).name, () => sharp(join(stills, file))])
+}
+
+// Baklava kartı: tezgâh karesinin dolu tepsileri (yarısı boş tepsi dışarıda kalır)
+small.push(['baklava-kategori', () => sharp(join(stills, 'baklava-tepsileri.png')).extract({ left: 110, top: 60, width: 304, height: 380 })])
+
+// Net kopyası olmayan küçük kareleri büyüt; program yoksa küçük hali kullanılır
+await mkdir(net, { recursive: true })
+const missing = small.filter(([name]) => !existsSync(join(net, `${name}.png`)))
+if (missing.length && process.env.REALESRGAN) {
+  const tmp = await mkdtemp(join(tmpdir(), 'net-'))
+  await Promise.all(missing.map(([name, image]) => image().removeAlpha().png().toFile(join(tmp, `${name}.png`))))
+  await promisify(execFile)(process.env.REALESRGAN, ['-i', tmp, '-o', net, '-n', 'realesrgan-x4plus', '-s', '4', '-f', 'png'], { maxBuffer: 1e8 })
+  await rm(tmp, { recursive: true, force: true })
+} else if (missing.length) console.warn(`Net kopyası olmayan ${missing.length} kare küçük kaldı (REALESRGAN yolu verilmedi): ${missing.map(([name]) => name).join(', ')}`)
+for (const [name, image] of small) {
+  const sharpCopy = join(net, `${name}.png`)
+  jobs.push([name, existsSync(sharpCopy) ? () => sharp(sharpCopy) : image])
 }
 
 // 4) Gerçek ürün fotoğrafları: ürünün geçici karesinin yerine geçer. 600 px'ten küçük dosya panodaki kareden iyi değildir, atlanır.

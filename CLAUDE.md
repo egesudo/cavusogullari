@@ -16,6 +16,8 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 
 ## Notlar
 - Görseller `npm run media` ile üretilir (src/data/media.json'u da yazar), `Picture` bileşeniyle basılır.
+- Küçük ürün kareleri Real-ESRGAN ile büyütülüp `image-video/net/` içinde saklanır (repoda yok, silme). Yeni kare eklenince: `REALESRGAN=<exe yolu> npm run media`.
+- Palet logo, tabela ve Instagram'dan gelir (tasarim-yonu.md §4). Kırmızı yalnızca eylem, fiyat, bağlantı; yeşil buton yalnızca WhatsApp.
 - Videolarda oynat/duraklat düğmesi YOK (kullanıcı kararı): görününce bir kez oynar, kendiliğinden durur. Klipler 5 sn'yi geçmez.
 - Videolar `scripts/video.mjs` ile üretilir (ffmpeg geçici klasöre indirilir, projeye eklenmez). Ham video public/ altına KONMAZ: ses ve dükkân videosunda oturan bir kişi var. Python kurulmadı.
 - vite-react-ssg KULLANILMAZ: react-router 6'ya bağlı, o sürümde düzeltmesi olmayan yüksek seviye açık var (GHSA-x8j4-g9rr-8j87).

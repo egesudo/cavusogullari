@@ -13,7 +13,7 @@ interface Props {
 /** İç sayfaların başlık bandı: dilim deseni, gezinti izi ve H1. */
 export default function PageHeader({ title, children, trail = [] }: Props) {
   return (
-    <div className="relative overflow-hidden bg-kakao-900 text-krema-100">
+    <div className="relative overflow-hidden bg-granit-900 text-mermer-100">
       <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
       <Container className="relative py-10 sm:py-14">
         <nav aria-label="Gezinti izi">

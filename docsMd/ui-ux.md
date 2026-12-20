@@ -22,37 +22,9 @@ PDF'teki 6 yorumda öne çıkanlar, tasarımın ve metinlerin dayanağıdır:
 | **Makul fiyat** | "fiyatlar makul" | Fiyatların açık gösterimi |
 | **İmza ürünler** | soğuk baklava, pasta, ekler | Öne çıkanlar şeridi |
 
-## 3. Renk tokenları (kontrastlar hesaplandı)
+## 3. Renk tokenları
 
-```css
-:root {
-  --kakao-900: #2E1A0E;   /* metin, footer */
-  --kakao-700: #6B3410;   /* birincil marka rengi */
-  --karamel-500: #B8661E; /* vurgu */
-  --krema-100: #F5E6CC;   /* kart yüzeyi */
-  --vanilya-50: #FFF8EC;  /* sayfa zemini */
-  --wa-700: #0B6B3A;      /* WhatsApp butonu */
-}
-```
-
-| Token | Açıklama |
-|---|---|
-| `--kakao-900` | En koyu ton, gövde metni ve footer zemini |
-| `--kakao-700` | Başlıklar, birincil buton, bağlantılar |
-| `--karamel-500` | Yalnızca büyük metin, ikon ve süs öğeleri için |
-| `--krema-100` / `--vanilya-50` | Yüzey ve zemin, sıcak "krema" hissi |
-| `--wa-700` | WhatsApp'ın parlak yeşili beyaz yazıyla okunmadığı için koyu yeşil kullanılır |
-
-| Çift | Oran | Sonuç (AA: 4,5 metin, 3 büyük metin/UI) |
-|---|---|---|
-| kakao-900 / vanilya-50 | 15,66 | Geçer |
-| kakao-700 / vanilya-50 | 9,37 | Geçer |
-| beyaz / kakao-700 (buton) | 9,89 | Geçer |
-| kakao-700 / krema-100 | 8,04 | Geçer |
-| beyaz / wa-700 | 6,61 | Geçer |
-| krema-100 / kakao-900 (footer) | 13,44 | Geçer |
-| karamel-500 / vanilya-50 | 4,01 | **Yalnızca büyük metin/ikon** |
-| beyaz / #25D366 (parlak WhatsApp yeşili) | 1,98 | **Kullanılmaz** |
+Güncel palet, gerekçesi ve kontrastlar: `tasarim-yonu.md` §4. Tek kaynak `src/styles/tokens.css`.
 
 ## 4. Tipografi
 
@@ -107,7 +79,7 @@ Alt metin önerisi: "Yaş pasta, ekler, soğuk baklava ve sütlü tatlılar. Hal
 ## 8. Sepet ve WhatsApp akışı
 
 - Sepet: mobilde alttan açılan panel, masaüstünde sağdan çekmece.
-- İçerik: kalemler, **tahmini toplam**, teslim şekli (V1: sabit "Pastaneden gel-al" bilgisi, kurye açılınca seçim ve adres alanı gelir), tarih-saat, ad soyad, not.
+- İçerik: kalemler, **tahmini toplam**, teslim şekli (gel-al veya paket servis; adres siteye yazılmaz, WhatsApp'ta konuşulur), tarih-saat, ad soyad, not.
 - Ana buton: **"WhatsApp'ta Siparişi Tamamla"** (`--wa-700`). İkincil: "Mesajı kopyala".
 - Mobilde sayfa altında yapışkan çubuk: `Sepet (n) · Tutar · WhatsApp`.
 - Metin dili: "Siparişiniz WhatsApp'ta netleşir. Nihai tutar ve hazırlık süresi orada teyit edilir."

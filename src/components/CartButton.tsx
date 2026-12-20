@@ -11,11 +11,11 @@ export default function CartButton({ className = '' }: { className?: string }) {
       aria-haspopup="dialog"
       aria-label={count ? `Sepeti aç, ${count} ürün` : 'Sepeti aç, boş'}
       onClick={openCart}
-      className={`relative size-12 cursor-pointer items-center justify-center rounded-full border-2 border-kakao-700 hover:bg-krema-100 ${className}`}
+      className={`relative size-12 cursor-pointer items-center justify-center rounded-full border-2 border-granit-700 hover:bg-mermer-100 ${className}`}
     >
       <Icon name="sepet" />
       {count > 0 && (
-        <span key={count} className="zipla absolute -top-2 -right-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-nar-600 px-1 text-sm font-semibold text-white">
+        <span key={count} className="zipla absolute -top-2 -right-2 flex h-6 min-w-6 items-center justify-center rounded-full bg-kirmizi-600 px-1 text-sm font-semibold text-white">
           {count}
         </span>
       )}

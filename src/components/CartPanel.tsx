@@ -1,17 +1,19 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
+import { business } from '../data'
 import { clearCart, closeCart, keyOf, removeLine, setForm, setQty, toItem, undoRemove, useCart } from '../lib/cart'
 import { pickupError, today } from '../lib/pickup'
 import { formatGrams, formatPrice, priceFor } from '../lib/pricing'
 import { buildOrderLink, buildOrderMessage, LIMITS, orderTotal } from '../lib/whatsapp'
 import Button from './Button'
+import ChipGroup from './ChipGroup'
 import Icon from './Icon'
 import Picture from './Picture'
 import QtyStepper from './QtyStepper'
 import WhatsAppIcon from './WhatsAppIcon'
 
-const fieldClass = 'min-h-12 w-full rounded-xl border-2 border-kakao-700 bg-white px-4 aria-invalid:border-nar-600'
+const fieldClass = 'min-h-12 w-full rounded-xl border-2 border-granit-700 bg-white px-4 aria-invalid:border-kirmizi-600'
 const labelClass = 'mb-1 block text-sm font-semibold'
-const textButton = 'inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-kakao-700 underline underline-offset-4 hover:no-underline'
+const textButton = 'inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-kirmizi-600 underline underline-offset-4 hover:no-underline'
 
 /** Sepet: mobilde alttan, masaüstünde sağdan açılır. Bilgiler yalnızca WhatsApp mesajına girer. */
 export default function CartPanel() {
@@ -70,19 +72,19 @@ export default function CartPanel() {
         if (!focused || focused === document.body || focused.getClientRects().length === 0) document.getElementById('icerik')?.focus({ preventScroll: true })
       }}
       aria-labelledby={`${id}-baslik`}
-      className="cekmece mx-0 mt-auto mb-0 max-h-[92dvh] w-full max-w-none flex-col rounded-t-card open:flex bg-vanilya-50 text-kakao-900 backdrop:bg-kakao-900/70 md:mt-0 md:ml-auto md:h-dvh md:max-h-none md:max-w-md md:rounded-none"
+      className="cekmece mx-0 mt-auto mb-0 max-h-[92dvh] w-full max-w-none flex-col rounded-t-card open:flex bg-kutu-50 text-granit-900 backdrop:bg-granit-900/70 md:mt-0 md:ml-auto md:h-dvh md:max-h-none md:max-w-md md:rounded-none"
       {...{ closedby: 'any' }}
     >
-      <div className="flex items-center justify-between border-b border-altin-500 py-2 pr-3 pl-5">
+      <div className="flex items-center justify-between border-b border-mermer-300 py-2 pr-3 pl-5">
         <h2 id={`${id}-baslik`} ref={title} tabIndex={-1} className="text-2xl font-semibold focus-visible:shadow-none focus-visible:outline-none">Sepetiniz</h2>
-        <button type="button" onClick={() => dialog.current!.close()} aria-label="Sepeti kapat" className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full text-kakao-700 hover:bg-krema-100">
+        <button type="button" onClick={() => dialog.current!.close()} aria-label="Sepeti kapat" className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full text-kirmizi-600 hover:bg-mermer-100">
           <Icon name="kapat" />
         </button>
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
         {undo && (
-          <p className="mb-4 flex items-center justify-between gap-4 rounded-xl bg-krema-100 px-4 py-1">
+          <p className="mb-4 flex items-center justify-between gap-4 rounded-xl bg-mermer-100 px-4 py-1">
             {lines.length ? 'Ürün çıkarıldı.' : 'Sepet boşaltıldı.'}
             <button type="button" onClick={undoRemove} className={textButton}>Geri al</button>
           </p>
@@ -96,7 +98,7 @@ export default function CartPanel() {
           </div>
         ) : (
           <>
-            <ul className="divide-y divide-altin-500">
+            <ul className="divide-y divide-mermer-300">
               {lines.map((line) => {
                 const item = toItem(line)
                 if (!item) return null
@@ -109,7 +111,7 @@ export default function CartPanel() {
                     <div>
                       <div className="flex justify-between gap-3">
                         <h3 className="font-sans font-semibold">{p.name}</h3>
-                        <p className="font-serif text-lg font-semibold whitespace-nowrap text-kakao-700">{formatPrice(priceFor(p.pricing, item.selection))}</p>
+                        <p className="font-serif text-lg font-semibold whitespace-nowrap text-kirmizi-600">{formatPrice(priceFor(p.pricing, item.selection))}</p>
                       </div>
                       <p className="text-sm">{option}</p>
                       {line.inscription && <p className="text-sm break-words">Yazı: {line.inscription}</p>}
@@ -133,10 +135,22 @@ export default function CartPanel() {
               })}
             </ul>
 
-            <fieldset className="mt-2 border-t border-altin-500 pt-5">
+            <fieldset className="mt-2 border-t border-mermer-300 pt-5">
               <legend className="sr-only">Teslim bilgileri</legend>
-              <p aria-hidden className="font-serif text-xl font-semibold text-kakao-700">Teslim bilgileri</p>
-              <p className="mt-1 mb-4">Pastaneden gel-al. Aşağıdakiler isteğe bağlıdır, boş bırakırsanız WhatsApp’ta konuşuruz.</p>
+              <p aria-hidden className="font-serif text-xl font-semibold">Teslim bilgileri</p>
+              {business.delivery.courier && (
+                <div className="mt-3">
+                  <ChipGroup
+                    legend="Teslim şekli"
+                    options={[{ value: 'gel-al', label: 'Gel-al' }, { value: 'paket', label: 'Paket servis' }]}
+                    value={form.delivery}
+                    onChange={(delivery) => update({ delivery })}
+                  />
+                </div>
+              )}
+              <p aria-live="polite" className="mt-3 mb-4">
+                {form.delivery === 'paket' ? 'Bölgeyi ve ücreti WhatsApp’ta konuşuruz. Adresinizi orada yazabilirsiniz.' : 'Siparişinizi pastaneden alırsınız.'} Aşağıdakiler isteğe bağlıdır.
+              </p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="min-w-0">
                   <label htmlFor={`${id}-date`} className={labelClass}>Tarih</label>
@@ -147,7 +161,7 @@ export default function CartPanel() {
                   <input {...timeProps('time')} onChange={(e) => update({ time: e.target.value })} />
                 </div>
               </div>
-              <p id={`${id}-hata`} role="alert" className="mt-1 text-sm font-semibold text-nar-600">{shown?.text}</p>
+              <p id={`${id}-hata`} role="alert" className="mt-1 text-sm font-semibold text-kirmizi-600">{shown?.text}</p>
               <label htmlFor={`${id}-ad`} className={`${labelClass} mt-4`}>Ad soyad</label>
               <input id={`${id}-ad`} type="text" autoComplete="name" maxLength={LIMITS.name} value={form.name} onChange={(e) => update({ name: e.target.value })} className={fieldClass} />
               <label htmlFor={`${id}-not`} className={`${labelClass} mt-4`}>Not</label>
@@ -171,10 +185,10 @@ export default function CartPanel() {
       </div>
 
       {lines.length > 0 && (
-        <div className="border-t border-altin-500 bg-krema-100 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+        <div className="border-t border-mermer-300 bg-mermer-100 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <p className="flex items-baseline justify-between gap-4">
             <span className="font-semibold">Tahmini toplam <span className="text-sm font-normal">(KDV dahil)</span></span>
-            <output className="font-serif text-2xl font-semibold whitespace-nowrap text-kakao-700">{formatPrice(orderTotal(items))}</output>
+            <output className="font-serif text-2xl font-semibold whitespace-nowrap text-kirmizi-600">{formatPrice(orderTotal(items))}</output>
           </p>
           <Button
             variant="whatsapp"

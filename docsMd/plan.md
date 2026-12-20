@@ -18,7 +18,7 @@
 | 9 | Resmî ad: **Çavuşoğulları Pastahanesi** | Kullanıcı |
 | 10 | Sipariş şimdilik **0542 327 34 27** numarasına gider. Numara henüz WhatsApp Business değil, yayından önce geçiş yapılacak | Kullanıcı |
 | 11 | Yaş pasta **boy/kişilik** fiyatlı | Kullanıcı |
-| 12 | Teslimat: karar verilmedi, şimdilik yalnızca **gel-al**. Kurye sonra eklenebilir (`delivery.courier` bayrağı) | Kullanıcı |
+| 12 | Teslimat: gel-al ve **paket servis** (`delivery.courier: true`). Bölge ve ücret WhatsApp'ta konuşulur | Kullanıcı |
 | 13 | Fiyatlar: yaş pasta 4–6 kişilik 1.450 ₺, 7–8 kişilik 1.800 ₺, 10–12 kişilik 2.000 ₺. 500 g için: kuru pasta 750 ₺, soğuk lezzetler 1.050 ₺, ekler 800 ₺, ibiza 900 ₺, sütlü tatlılar 340 ₺ | Kullanıcı |
 | 14 | Gramaj seçenekleri: 500 g ve 1 kg. Soğuk baklava "Soğuk Lezzetler" grubunda | Kullanıcı |
 | 15 | Ana yaratıcı yön: **Tepsi ve baklava dilimi** (`tasarim-yonu.md`) | Kullanıcı |
@@ -49,7 +49,7 @@
 | 2 | 🟡 | **Çeşit adları ve kısa tanımlar alındı (28 çeşit).** Sütlü tatlılar adetle satılır (2026-12-20). Aile Boyu Karışık Ekler ve Muzlu İbiza eklendi. Eksik: alerjen bilgisi, 7–8 kişilik pastalardan 2'sinin adı | İşletme |
 | 3 | ✅ | **Çözüldü:** yaş pasta 4–6 kişilik 1.450 ₺, 7–8 kişilik 1.800 ₺, 10–12 kişilik 2.000 ₺ | Kullanıcı |
 | 4 | 🟢 | **Geçici çözüm:** sipariş 0542 327 34 27'ye gider. Yayından önce numara WhatsApp Business'a geçirilir (karşılama ve meşgul saat mesajı) | İşletme |
-| 5 | 🟢 | **Şimdilik yalnızca gel-al.** Kurye eklenirse: bölge, ücret, minimum tutar, `delivery.courier` bayrağı açılır | İşletme |
+| 5 | 🟢 | Paket servis var. Beklenen bilgi: bölge, ücret, minimum tutar | İşletme |
 | 6 | 🟡 | Ön sipariş süresi (özellikle yaş pasta için) | İşletme |
 | 7 | ✅ | **Çözüldü:** B, "Halkalı'nın tatlı durağı." | Kullanıcı |
 | 8 | 🟡 | **Geçici çözüm:** logo dosyası yok, yazı logosu ve baklava rozeti kullanılıyor (`src/components/Logo.tsx`). Gerçek logo gelirse değişir | İşletme |

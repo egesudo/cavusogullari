@@ -36,7 +36,7 @@ export default function Layout({ children }: { children: ReactNode }) {
     <>
       <a
         href="#icerik"
-        className="sr-only z-50 rounded-full bg-kakao-900 px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
+        className="sr-only z-50 rounded-full bg-granit-900 px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-5 focus:py-3"
       >
         İçeriğe geç
       </a>

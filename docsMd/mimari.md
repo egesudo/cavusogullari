@@ -73,7 +73,7 @@ docs/          bu md dosyaları
   "phone": "+905423273427",
   "phoneDisplay": "0542 327 34 27",
   "whatsapp": "905423273427",
-  "delivery": { "pickup": true, "courier": false },
+  "delivery": { "pickup": true, "courier": true },
   "hours": { "label": "Her gün", "opens": "09:00", "closes": "00:00" },
   "googleRating": { "value": 4.4, "asOf": "2026-12" },
   "mapsUrl": "TODO",
@@ -86,7 +86,7 @@ docs/          bu md dosyaları
 |---|---|
 | `phone` | Uluslararası format, `tel:` bağlantısı ve schema.org için |
 | `whatsapp` | `wa.me` için `+` ve boşluksuz numara. Şimdilik telefonla aynı numara. Numara henüz Business değil, **yayından önce WhatsApp Business'a geçilecek** |
-| `delivery` | V1'de yalnızca gel-al. `courier: true` yapılınca sepette teslim seçimi ve adres alanı açılır |
+| `delivery` | Gel-al ve paket servis. `courier: false` yapılınca sepetteki teslim seçimi kapanır. Bölge ve ücret WhatsApp'ta konuşulur |
 | `googleRating.asOf` | Puan değiştiği için sitede "Aralık 2026 itibarıyla" ibaresiyle gösterilir |
 | `legal` | Footer'da ticari unvan, vergi no, MERSİS için. İşletmeden alınacak |
 

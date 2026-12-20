@@ -1,17 +1,21 @@
 /* Tasarım tokenları: ui-ux.md §3–4, tasarim-yonu.md §4 ve §5.1 */
 :root {
-  /* Marka */
-  --kakao-900: #2E1A0E;   /* metin, footer */
-  --kakao-700: #6B3410;   /* başlık, birincil buton, bağlantı */
-  --karamel-500: #B8661E; /* yalnızca büyük metin, ikon, süs */
-  --krema-100: #F5E6CC;   /* kart yüzeyi */
-  --vanilya-50: #FFF8EC;  /* sayfa zemini */
-  --wa-700: #0B6B3A;      /* WhatsApp butonu */
+  /* Marka: logo, ışıklı tabela ve tezgâhtan alındı (tasarim-yonu.md §4) */
+  --granit-900: #1B1A19;  /* siyah granit tezgâh ve tabela: metin, koyu bölüm, footer */
+  --granit-700: #45403B;  /* alan ve seçenek kenarlığı, koyu zeminde ince çizgi */
+  --kirmizi-600: #BE1E2D; /* logo kırmızısı: birincil buton, fiyat, bağlantı, hata */
+  --kirmizi-900: #7A0F1A; /* kırmızı butonun üzerine gelince */
+  --yesil-700: #17633A;   /* logodaki defne: halka, "Gaziantepli", süs ikonu */
+  --kutu-50: #FFFDFA;     /* beyaz baklava kutusu: sayfa zemini */
+  --mermer-100: #F4F1EB;  /* açık mermer: bölüm zemini */
+  --mermer-300: #DDD6CA;  /* kart kenarı ve ayraç */
+  --wa-700: #0B6B3A;      /* yalnızca WhatsApp butonu */
 
   /* Vurgu */
-  --fistik-700: #4F6B1C;  /* yeşil metin ve ikon */
-  --nar-600: #B3261E;     /* etiket ve rozet */
-  --altin-500: #C9A24A;   /* koyu zeminde yaldız; açık zeminde yalnızca süs */
+  --fistik-700: #4F6B1C;  /* tabeladaki fıstık */
+  --fistik-500: #8DB32A;  /* fıstık tozu: yalnızca süs */
+  --karamel-500: #BF6210; /* kızarmış baklava: yıldız, ikon, odak halkası; metinde kullanılmaz */
+  --altin-500: #C9A24A;   /* altın mozaik; açık zeminde yalnızca süs */
   --altin-300: #E6C97A;   /* koyu zeminde başlık */
 
   /* Tipografi */
@@ -35,14 +39,18 @@
 @theme inline {
   --color-*: initial;
   --color-white: #fff;
-  --color-kakao-900: var(--kakao-900);
-  --color-kakao-700: var(--kakao-700);
-  --color-karamel-500: var(--karamel-500);
-  --color-krema-100: var(--krema-100);
-  --color-vanilya-50: var(--vanilya-50);
+  --color-granit-900: var(--granit-900);
+  --color-granit-700: var(--granit-700);
+  --color-kirmizi-600: var(--kirmizi-600);
+  --color-kirmizi-900: var(--kirmizi-900);
+  --color-yesil-700: var(--yesil-700);
+  --color-kutu-50: var(--kutu-50);
+  --color-mermer-100: var(--mermer-100);
+  --color-mermer-300: var(--mermer-300);
   --color-wa-700: var(--wa-700);
   --color-fistik-700: var(--fistik-700);
-  --color-nar-600: var(--nar-600);
+  --color-fistik-500: var(--fistik-500);
+  --color-karamel-500: var(--karamel-500);
   --color-altin-500: var(--altin-500);
   --color-altin-300: var(--altin-300);
 
