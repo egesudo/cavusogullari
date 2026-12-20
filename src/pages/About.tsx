@@ -1,5 +1,6 @@
 import Button from '../components/Button'
 import Container from '../components/Container'
+import DayTimeline from '../components/DayTimeline'
 import Gallery from '../components/Gallery'
 import Icon from '../components/Icon'
 import PageHeader from '../components/PageHeader'
@@ -12,13 +13,6 @@ import { hoursText } from '../lib/open-status'
 import { buildAskLink } from '../lib/whatsapp'
 
 // Hikâye logo, tabela, dükkân ve yorumlardaki bilgilerle anlatılır. Kişi adı ve aile geçmişi işletme vermeden yazılmaz.
-const [meydan] = business.branches
-const day = [
-  { time: meydan.hours.opens, title: 'Meydan uyanır', text: `${meydan.name} şubemiz günün ilk müşterisine kapısını açar.` },
-  { time: business.hours.opens, title: 'Vitrin ışıklanır', text: 'Karadut Sokağı’nda raflarda yaş pastalar, tezgâhta tepsi tepsi baklava sizi bekler.' },
-  { time: 'Gün boyu', title: 'Çayı da koyarız', text: 'Ayaküstü uğrayana bile bir çay, yanına küçük bir ikram.' },
-  { time: business.hours.closes, title: 'Son dilim', text: 'Gece yarısı ışıkları kapatırız. Ertesi gün yine buradayız.' },
-]
 const quote = reviews.find((r) => r.id === 'r5')!
 
 export default function About() {
@@ -66,20 +60,7 @@ export default function About() {
         </Container>
       </section>
 
-      <section aria-labelledby="gun" className="py-bolum">
-        <Container>
-          <h2 id="gun" className="belir text-h2 font-semibold">Bizde bir gün</h2>
-          <ol className="mt-10 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {day.map((d) => (
-              <li key={d.title} className="belir border-t-2 border-altin-500 pt-5">
-                <p className="font-serif text-3xl font-semibold">{d.time}</p>
-                <h3 className="mt-3 text-xl font-semibold">{d.title}</h3>
-                <p className="mt-1 text-lg">{d.text}</p>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+      <DayTimeline />
 
       <div className="relative overflow-hidden bg-granit-900 py-bolum text-mermer-100">
         <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />

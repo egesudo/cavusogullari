@@ -30,5 +30,27 @@ export function useIsOpen({ opens, closes } = business.hours) {
   return open
 }
 
+/**
+ * "Bizde bir gün" adımı: 0 yalnızca Meydan açık, 1 öğlene kadar, 2 kapanışa kadar, 3 gece.
+ * Sıra DayTimeline.tsx ile aynıdır.
+ */
+export function dayStep(time: string) {
+  const { opens, closes } = business.hours
+  if (isOpenTime(time, opens, closes)) return time < '12:00' ? 1 : 2
+  return isOpenTime(time, business.branches[0].hours.opens, opens) ? 0 : 3
+}
+
+/** Hazır HTML'de null, tarayıcıda İstanbul saatine göre adım */
+export function useDayStep() {
+  const [step, setStep] = useState<number | null>(null)
+  useEffect(() => {
+    const update = () => setStep(dayStep(istanbul.format(new Date())))
+    update()
+    const timer = setInterval(update, 30_000)
+    return () => clearInterval(timer)
+  }, [])
+  return step
+}
+
 export const hoursOf = ({ label, opens, closes } = business.hours) => `${label} ${opens}–${closes}`
 export const hoursText = hoursOf()

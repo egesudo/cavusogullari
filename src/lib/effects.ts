@@ -121,6 +121,36 @@ export function useHeroScroll(section: RefObject<HTMLElement | null>, photo: Ref
 }
 
 /**
+ * A18 gökyüzü (DayTimeline.tsx): güneş yay boyunca ilerler, gecede hilale döner. Kendi hâlinde hilal yerindedir, güneş gizlidir.
+ * Telefonda yay çizilmez, hareket de olmaz.
+ */
+export function useSunrise(sky: RefObject<SVGSVGElement | null>) {
+  const ok = useMotionOk()
+  useEffect(() => {
+    const svg = sky.current!
+    if (!ok || svg.getBoundingClientRect().top < innerHeight) return
+    const [sun, moon] = [svg.querySelector<SVGElement>('[data-gunes]')!, svg.querySelector<SVGElement>('[data-hilal]')!]
+    const arc = svg.querySelector('path')!
+    const running: ReturnType<typeof animate>[] = []
+    const stop = inView(svg, () => {
+      const length = arc.getTotalLength()
+      const path = Array.from({ length: 25 }, (_, i) => arc.getPointAtLength((length * i) / 24)).map((p) => `translate(${p.x}px, ${p.y}px)`)
+      const trip = { duration: 4.5, delay: 0.3 }
+      running.push(
+        animate(sun, { transform: path }, { ...trip, ease: 'easeInOut' }),
+        animate(sun, { opacity: [0, 1, 1, 0] }, { ...trip, times: [0, 0.08, 0.82, 1] }),
+        animate(moon, { opacity: [0, 0, 1] }, { ...trip, times: [0, 0.82, 1] }),
+      )
+    }, { amount: 0.5 })
+    return () => {
+      stop()
+      for (const a of running) a?.cancel()
+      sun.style.opacity = sun.style.transform = moon.style.opacity = ''
+    }
+  }, [ok, sky])
+}
+
+/**
  * A15 bölüm girişi: ".belir" öğeleri ekrana girince yükselir, yan yana olanlar sırayla gelir. İçlerindeki dilim rakamı
  * kabarır, ".ikon-ciz" ikonları çizilir. Yalnızca ekranın altında kalan öğe gizlenir, görünen içerik hiç kaybolmaz.
  */

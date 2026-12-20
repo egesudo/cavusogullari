@@ -19,6 +19,9 @@
   --karamel-500: #BF6210; /* kızarmış baklava: yıldız, ikon, odak halkası; metinde kullanılmaz */
   --altin-500: #C9A24A;   /* altın mozaik; açık zeminde yalnızca süs */
   --altin-300: #E6C97A;   /* koyu zeminde başlık */
+  --cikolata: #43210F;    /* fotoğraf kenarından akan çikolata: yalnızca süs */
+  --sutlu-cikolata: #9A6238;
+  --krema: #FFF8EA;
 
   /* Tipografi */
   --font-baslik: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -61,6 +64,8 @@
   --color-karamel-500: var(--karamel-500);
   --color-altin-500: var(--altin-500);
   --color-altin-300: var(--altin-300);
+  --color-cikolata: var(--cikolata);
+  --color-krema: var(--krema);
 
   --container-site: var(--genislik);
   --spacing-bolum: var(--bosluk-bolum);

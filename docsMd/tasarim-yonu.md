@@ -139,6 +139,7 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 | A14 | **Nasıl sipariş verilir** | 3 adım | Adımlar kaydırınca sırayla belirir (A15 ile aynı) | Düşük |
 | A15 | **Bölüm girişi** | Bölüm başlıkları, adımlar, "İçeri buyurun" maddeleri | `.belir`: ekrana girince yaylı yükseliş, yan yana olanlar sırayla. Dilim rakamı kabarır, ikonlar çizgi çizgi belirir. Ürünlerde ve ilk ekranda kullanılmaz | Düşük |
 | A17 | **Açılış ekranı** | Ana sayfa, ziyaret başına bir kez | Siyah granit, ortada logo, çevresinde 8 altın çizgi çizim. 2 sn sonunda baklava dilimi gibi açılır (`clip-path`). Kararı `public/acilis.js` ilk kareden önce verir, hareket yalnızca CSS'tedir. Dokununca geçilir | Düşük |
+| A18 | **Gökyüzü** | Hikâyemiz, "Bizde bir gün" | Sabah kreminden gece granitine geçen şerit, 4 çizim. Güneş yay boyunca ilerleyip hilale döner (4,5 sn, bir kez). Telefonda ve tablette şerit dikeydir, güneş hareket etmez. O anki adım "Şu an" ile işaretlenir | Düşük |
 | A16 | **Pencere, sepet, menü, sorular** | Ürün penceresi, sepet, mobil menü, SSS | `@starting-style` ile açılış, `afterExit` ile kapanış | Düşük |
 
 ### 5.3 Örnek: dilim açılışı (A2)

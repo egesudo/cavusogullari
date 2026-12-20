@@ -496,3 +496,13 @@ g:nth-of-type(8) > .acilis-oge > * {
 g:nth-of-type(9) > .acilis-oge > * {
   animation-delay: 570ms;
 }
+
+/* Bizde bir gün (components/DayTimeline.tsx): sabahtan geceye, telefonda yukarıdan aşağı */
+.gokyuzu {
+  background: linear-gradient(var(--gun-yonu, 180deg), var(--mermer-100), var(--altin-300) 34%, var(--karamel-500) 60%, var(--cikolata) 80%, var(--granit-900) 96%);
+}
+@media (width >= 64rem) {
+  .gokyuzu {
+    --gun-yonu: 90deg;
+  }
+}
