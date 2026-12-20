@@ -3,6 +3,10 @@
 @import './tokens.css';
 
 @layer base {
+  html {
+    scroll-padding-top: 6rem; /* yapışkan başlık odaklanan öğeyi örtmesin */
+  }
+
   body {
     background: var(--vanilya-50);
     color: var(--kakao-900);
@@ -50,8 +54,8 @@
 }
 
 /* Footer'daki "Animasyonları durdur" anahtarı <html data-hareket="kapali"> yazar. */
-:root[data-hareket='kapali'] .rozet-don {
-  animation-play-state: paused;
+:root[data-hareket='kapali'] * {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

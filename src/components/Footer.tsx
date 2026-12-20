@@ -1,0 +1,88 @@
+import { Link } from 'react-router-dom'
+import { business, known, publishedCategories } from '../data'
+import { addressLine, directionsUrl } from '../lib/maps'
+import { setStopped, useMotion } from '../lib/motion'
+import { hoursText } from '../lib/open-status'
+import Container from './Container'
+import Icon from './Icon'
+import Logo from './Logo'
+
+const linkClass = 'inline-flex min-h-11 items-center gap-2 hover:underline'
+const headingClass = 'mb-2 text-lg font-semibold text-altin-300'
+
+export default function Footer() {
+  const { stopped, reduced } = useMotion()
+  const { title, taxNo, mersis } = business.legal
+  const legal = [
+    known(title),
+    known(taxNo) && `Vergi no: ${taxNo}`,
+    known(mersis) && `MERSİS: ${mersis}`,
+  ].filter(Boolean)
+  const instagram = known(business.instagramUrl)
+
+  return (
+    <footer className="bg-kakao-900 text-krema-100">
+      <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-4">
+        <div className="max-sm:col-span-2">
+          <Logo className="text-altin-300" />
+          <p className="mt-4">{hoursText}</p>
+        </div>
+
+        <address className="not-italic max-sm:col-span-2">
+          <h2 className={headingClass}>Bize ulaşın</h2>
+          <p>{addressLine}</p>
+          <p>
+            <a href={`tel:${business.phone}`} className={linkClass}>
+              <Icon name="telefon" className="size-5" />
+              {business.phoneDisplay}
+            </a>
+          </p>
+          <p>
+            <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              <Icon name="yolTarifi" className="size-5" />
+              Yol tarifi al
+            </a>
+          </p>
+          {instagram && (
+            <p>
+              <a href={instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>Instagram</a>
+            </p>
+          )}
+        </address>
+
+        <nav aria-labelledby="footer-lezzet">
+          <h2 id="footer-lezzet" className={headingClass}>Lezzetlerimiz</h2>
+          <ul>
+            {publishedCategories.map((c) => (
+              <li key={c.slug}>
+                <Link to={`/lezzetlerimiz/${c.slug}`} className={linkClass}>{c.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-bilgi">
+          <h2 id="footer-bilgi" className={headingClass}>Bilgi</h2>
+          <ul>
+            <li><Link to="/hakkimizda" className={linkClass}>Hakkımızda</Link></li>
+            <li><Link to="/iletisim" className={linkClass}>İletişim ve konum</Link></li>
+            <li><Link to="/siparis-bilgilendirme" className={linkClass}>Sipariş bilgilendirme</Link></li>
+            <li><Link to="/gizlilik" className={linkClass}>Gizlilik</Link></li>
+          </ul>
+        </nav>
+      </Container>
+
+      <div className="border-t border-kakao-700">
+        <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 text-sm">
+          <p>{[business.name, ...legal].join(' · ')}</p>
+          {!reduced && (
+            <button type="button" onClick={() => setStopped(!stopped)} className={`cursor-pointer ${linkClass}`}>
+              <Icon name={stopped ? 'oynat' : 'duraklat'} className="size-5" />
+              {stopped ? 'Animasyonları başlat' : 'Animasyonları durdur'}
+            </button>
+          )}
+        </Container>
+      </div>
+    </footer>
+  )
+}

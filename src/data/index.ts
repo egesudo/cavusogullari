@@ -1,10 +1,19 @@
 import businessJson from './business.json'
+import categoriesJson from './categories.json'
 import productsJson from './products.json'
 import reviewsJson from './reviews.json'
-import type { Product, Review } from './types'
+import type { CategoryInfo, Product, Review } from './types'
 
 export const business = businessJson
 export const reviews: Review[] = reviewsJson
 // JSON'daki metinler TS'te `string` olur; gerçek değerleri data.test.ts denetler.
 export const products = productsJson.products as Product[]
+export const categories = categoriesJson as CategoryInfo[]
 export const pricesUpdatedAt = productsJson.updatedAt
+
+export const productsIn = (slug: string) => products.filter((p) => p.category === slug)
+/** Fiyatlı ürünü olmayan kategorinin (şimdilik Baklava) sayfası yayınlanmaz. */
+export const publishedCategories = categories.filter((c) => productsIn(c.slug).length > 0)
+
+/** İşletmeden henüz gelmemiş ("TODO") bilgi sitede görünmez. */
+export const known = (value: string) => (value === 'TODO' ? undefined : value)

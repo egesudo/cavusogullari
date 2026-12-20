@@ -1,0 +1,49 @@
+import { Link } from 'react-router-dom'
+import { productsIn } from '../data'
+import type { CategoryInfo } from '../data/types'
+import { buildAskLink } from '../lib/whatsapp'
+import Icon from './Icon'
+import Picture from './Picture'
+import WhatsAppIcon from './WhatsAppIcon'
+
+interface Props {
+  category: CategoryInfo
+  /** Geniş kart: görsel solda, metin sağda */
+  wide?: boolean
+}
+
+/** Tepsi kartı. Fiyatı henüz olmayan kategori (Baklava) sayfaya değil WhatsApp'a gider. */
+export default function CategoryCard({ category: c, wide = false }: Props) {
+  const published = productsIn(c.slug).length > 0
+  const cls = `group flex h-full flex-col overflow-hidden rounded-card border border-altin-500 bg-krema-100 ${wide ? 'lg:flex-row' : ''}`
+  const content = (
+    <>
+      <div className={`overflow-hidden ${wide ? 'lg:w-1/2 lg:shrink-0' : ''}`}>
+        <Picture
+          name={c.image}
+          alt={c.imageAlt}
+          sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 75vw"
+          className="aspect-4/5 size-full object-cover transition-transform duration-(--dur-slow) ease-out group-hover:scale-104 motion-reduce:transform-none"
+        />
+      </div>
+      <div className={`flex flex-1 flex-col p-5 ${wide ? 'lg:justify-center lg:p-8' : ''}`}>
+        <h3 className="text-2xl font-semibold">{c.name}</h3>
+        <p className="mt-1">{c.teaser}</p>
+        <span className={`inline-flex items-center gap-2 pt-4 font-semibold text-kakao-700 group-hover:underline ${wide ? 'max-lg:mt-auto' : 'mt-auto'}`}>
+          {published ? (
+            <>Fiyatları gör <Icon name="sagOk" className="size-5" /></>
+          ) : (
+            <><WhatsAppIcon className="size-5" /> Çeşit ve fiyat sorun</>
+          )}
+        </span>
+      </div>
+    </>
+  )
+  return published ? (
+    <Link to={`/lezzetlerimiz/${c.slug}`} className={cls}>{content}</Link>
+  ) : (
+    <a href={buildAskLink(`${c.name.toLocaleLowerCase('tr')} çeşitleri ve fiyatları`)} target="_blank" rel="noopener noreferrer" className={cls}>
+      {content}
+    </a>
+  )
+}

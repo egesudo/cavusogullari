@@ -82,3 +82,12 @@ export function buildOrderMessage({ items, date, time, name, note }: Order): str
 
 /** Numara yalnızca business.json'dan gelir. */
 export const buildOrderLink = (order: Order) => buildWaLink(business.whatsapp, buildOrderMessage(order))
+
+/** Sepetsiz kısa yol: genel sipariş ya da bir konu hakkında soru. */
+export const buildAskLink = (topic?: string) =>
+  buildWaLink(
+    business.whatsapp,
+    topic
+      ? `Merhaba ${business.name}, ${topic} hakkında bilgi almak istiyorum.`
+      : `Merhaba ${business.name}, siteden sipariş vermek istiyorum.`,
+  )

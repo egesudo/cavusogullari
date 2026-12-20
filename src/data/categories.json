@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "yas-pasta",
+    "name": "Yaş Pasta",
+    "image": "urun-yas-pasta-05",
+    "imageAlt": "TODO: Yaş pasta (geçici görsel)",
+    "teaser": "4–6 kişilikten 10–12 kişiliğe üç boy.",
+    "intro": "Yaş pastalarımız 4–6, 7–8 ve 10–12 kişilik boylarda hazırlanır. Pastanızın üzerine yazı isteyebilirsiniz.",
+    "title": "Halkalı Yaş Pasta Çeşitleri ve Fiyatları, Çavuşoğulları",
+    "description": "Taze yaş pasta çeşitleri, boy ve kişilik fiyatlarıyla. Halkalı Merkez'de, WhatsApp'tan ön sipariş verebilirsiniz."
+  },
+  {
+    "slug": "kuru-pasta",
+    "name": "Kuru Pasta",
+    "image": "urun-kuru-pasta-03",
+    "imageAlt": "TODO: Kuru pasta tabağı (geçici görsel)",
+    "teaser": "Çayın yanına, 500 g ve 1 kg.",
+    "intro": "Kuru pastalarımızı 500 g veya 1 kg olarak sipariş edebilirsiniz.",
+    "title": "Kuru Pasta Çeşitleri, Çavuşoğulları Pastahanesi Halkalı",
+    "description": "Gramaj fiyatlarıyla taze kuru pastalar. Halkalı Merkez'den alın ya da WhatsApp'tan sipariş verin."
+  },
+  {
+    "slug": "sutlu-tatlilar",
+    "name": "Sütlü Tatlılar",
+    "image": "urun-sutlu-tatlilar-04",
+    "imageAlt": "TODO: Sütlü tatlı (geçici görsel)",
+    "teaser": "Sofranın hafif kapanışı.",
+    "intro": "Sütlü tatlılarımızı 500 g veya 1 kg olarak sipariş edebilirsiniz.",
+    "title": "Sütlü Tatlılar ve Fiyatları, Çavuşoğulları Halkalı",
+    "description": "Sütlü tatlılar, 500 g ve 1 kg fiyatlarıyla. Halkalı Merkez'den alın ya da WhatsApp'tan sipariş verin."
+  },
+  {
+    "slug": "tatlilar-ekler",
+    "name": "Tatlılar & Ekler",
+    "image": "urun-ekler-03",
+    "imageAlt": "TODO: Ekler kutusu (geçici görsel)",
+    "teaser": "Soğuk baklava, ekler ve ibiza.",
+    "intro": "Soğuk baklavanın da yer aldığı soğuk lezzetler, ekler ve ibiza tatlı. Hepsi 500 g veya 1 kg olarak sipariş edilebilir.",
+    "title": "Soğuk Baklava, Ekler ve Tatlılar, Çavuşoğulları",
+    "description": "Soğuk baklava, ekler ve geleneksel tatlılar. Fiyatlar KDV dahil, WhatsApp'tan sipariş kolay."
+  },
+  {
+    "slug": "baklava",
+    "name": "Baklava",
+    "image": "baklava-tepsileri",
+    "imageAlt": "Pastanenin tezgâhında yan yana dizili baklava tepsileri",
+    "teaser": "Tepsi tepsi, tezgâhtan.",
+    "intro": "Tepsi baklavalarımızı 500 g veya 1 kg olarak sipariş edebilirsiniz.",
+    "title": "Halkalı Baklava Çeşitleri ve Fiyatları, Çavuşoğulları",
+    "description": "Tepsi baklava çeşitleri 500 g fiyatlarıyla. Halkalı Merkez'den alın ya da WhatsApp'tan sipariş verin."
+  }
+]

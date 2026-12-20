@@ -31,3 +31,14 @@ export interface Review {
   text: string
   badge?: string
 }
+
+export interface CategoryInfo {
+  slug: Category
+  name: string
+  image: string
+  imageAlt: string
+  teaser: string
+  intro: string
+  title: string
+  description: string
+}

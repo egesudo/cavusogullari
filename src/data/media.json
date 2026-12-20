@@ -1,10 +1,26 @@
 {
+  "baklava-tepsileri": {
+    "width": 576,
+    "height": 720,
+    "widths": [
+      480,
+      576
+    ]
+  },
   "dis-cephe-kose": {
     "width": 765,
     "height": 1020,
     "widths": [
       480,
       765
+    ]
+  },
+  "dukkan-ici": {
+    "width": 576,
+    "height": 768,
+    "widths": [
+      480,
+      576
     ]
   },
   "urun-ekler-01": {

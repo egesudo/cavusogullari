@@ -1,10 +1,16 @@
 import { Route, Routes } from 'react-router-dom'
-import Home from './pages/Home'
+import Layout from './components/Layout'
+import { notFoundPage, pages } from './pages'
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-    </Routes>
+    <Layout>
+      <Routes>
+        {pages.map((p) => (
+          <Route key={p.path} path={p.path} element={p.element} />
+        ))}
+        <Route path="*" element={notFoundPage.element} />
+      </Routes>
+    </Layout>
   )
 }

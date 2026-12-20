@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest'
-import { business, pricesUpdatedAt, products, reviews } from '.'
+import { business, categories, pricesUpdatedAt, products, productsIn, publishedCategories, reviews } from '.'
+import media from './media.json'
 
 const unique = (xs: string[]) => new Set(xs).size === xs.length
 const positive = (n: number) => Number.isInteger(n) && n > 0
@@ -47,4 +48,13 @@ it('yorumlarda soyad kısaltılmış, puan 1–5', () => {
 it('telefon alanları aynı numarayı gösterir', () => {
   expect(business.phone).toBe(`+${business.whatsapp}`)
   expect(`9${business.phoneDisplay.replace(/\D/g, '')}`).toBe(business.whatsapp)
+})
+
+it('kategoriler tam ve görselleri işlenmiş', () => {
+  expect(categories.map((c) => c.slug)).toEqual(['yas-pasta', 'kuru-pasta', 'sutlu-tatlilar', 'tatlilar-ekler', 'baklava'])
+  for (const c of categories) expect(Object.keys(media), c.slug).toContain(c.image)
+})
+
+it('fiyatı olmayan kategori yayınlanmaz', () => {
+  for (const c of categories) expect(publishedCategories.includes(c)).toBe(productsIn(c.slug).length > 0)
 })

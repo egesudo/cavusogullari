@@ -51,7 +51,7 @@
 | 4 | 🟢 | **Geçici çözüm:** sipariş 0542 327 34 27'ye gider. Yayından önce numara WhatsApp Business'a geçirilir (karşılama ve meşgul saat mesajı) | İşletme |
 | 5 | 🟢 | **Şimdilik yalnızca gel-al.** Kurye eklenirse: bölge, ücret, minimum tutar, `delivery.courier` bayrağı açılır | İşletme |
 | 6 | 🟡 | Ön sipariş süresi (özellikle yaş pasta için) | İşletme |
-| 7 | 🟡 | Hero başlığı: A, B veya C (`ui-ux.md` §5) | Kullanıcı |
+| 7 | ✅ | **Çözüldü:** B, "Halkalı'nın tatlı durağı." | Kullanıcı |
 | 8 | 🟡 | **Geçici çözüm:** logo dosyası yok, yazı logosu ve baklava rozeti kullanılıyor (`src/components/Logo.tsx`). Gerçek logo gelirse değişir | İşletme |
 | 9 | 🟡 | Hikâye: kuruluş yılı, ustalar, kökeni, imza ürünler | İşletme |
 | 10 | 🟢 | Ticari unvan, vergi no, MERSİS | İşletme / mali müşavir |

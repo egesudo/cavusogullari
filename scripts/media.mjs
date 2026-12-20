@@ -52,7 +52,7 @@ async function write(name, image) {
 
 await mkdir(out, { recursive: true })
 // Önceki çıktılar silinir ki ölçüsü değişen görselin eski dosyaları kalmasın.
-for (const f of await readdir(out)) if (/^(urun|dis-cephe).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
+for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
 const jobs = []
 
 // 1) Panodan 4:5 kareler
@@ -68,7 +68,13 @@ for (const { y, x, names } of rows) {
 // 2) Gerçek köşe cephe fotoğrafı (D2)
 jobs.push(['dis-cephe-kose', () => sharp(join(raw, 'çavuşoğlu3.webp')).rotate()])
 
-// 3) Gerçek ürün fotoğrafları: aynı adlı geçici karenin yerine geçer
+// 3) Videolardan alınan gerçek kareler (npm run video üretir)
+const stills = join(raw, 'kare')
+for (const file of existsSync(stills) ? await readdir(stills) : []) {
+  jobs.push([parse(file).name, () => sharp(join(stills, file))])
+}
+
+// 4) Gerçek ürün fotoğrafları: aynı adlı geçici karenin yerine geçer
 const real = join(raw, 'urun')
 for (const file of existsSync(real) ? await readdir(real) : []) {
   const { name } = parse(file)
