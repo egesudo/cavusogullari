@@ -169,8 +169,10 @@ export function useReveals() {
     for (const el of waiting) el.style.opacity = '0'
 
     const show = (el: HTMLElement) => {
-      const delay = [...el.parentElement!.children].filter((s) => s.classList.contains('belir')).indexOf(el) * 0.09
-      play(el, { transform: ['translateY(28px)', 'translateY(0px)'] }, { ...soft(0.8), delay })
+      // Fotoğraf baskısı (Gallery.tsx) yukarıdan tezgâha bırakılır, diğerleri yükselir
+      const print = el.classList.contains('baski')
+      const delay = [...el.parentElement!.children].filter((s) => s.classList.contains('belir')).indexOf(el) * (print ? 0.14 : 0.09)
+      play(el, { transform: print ? ['translateY(-48px) scale(1.2)', 'translateY(0px) scale(1)'] : ['translateY(28px)', 'translateY(0px)'] }, { ...soft(0.8), delay })
       // Hareket başlayamazsa içerik gizli kalmasın
       if (!play(el, { opacity: [0, 1] }, { duration: 0.45, delay })) el.style.opacity = ''
       const slice = el.querySelector('.dilim-rakam')

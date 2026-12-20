@@ -506,3 +506,49 @@ g:nth-of-type(9) > .acilis-oge > * {
     --gun-yonu: 90deg;
   }
 }
+
+/* Dükkândan kareler (components/Gallery.tsx): tezgâha saçılmış baskılar. Yerler kapsayıcının yüzdesidir, taşma olmaz. */
+.baskilar {
+  position: relative;
+  aspect-ratio: 335 / 700;
+}
+.baski {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--en);
+  rotate: var(--egim);
+}
+.baski:nth-child(1) { --x: 1%; --y: 0%; --en: 58%; --egim: -3deg; }
+.baski:nth-child(2) { --x: 53%; --y: 8%; --en: 46%; --egim: 4deg; }
+.baski:nth-child(3) { --x: 47%; --y: 34%; --en: 51%; --egim: -4deg; }
+.baski:nth-child(4) { --x: 1%; --y: 41%; --en: 50%; --egim: 3deg; }
+.baski:nth-child(5) { --x: 17%; --y: 66%; --en: 64%; --egim: 2deg; }
+@media (width >= 40rem) {
+  .baskilar {
+    aspect-ratio: 1088 / 760;
+  }
+  .baski:nth-child(1) { --x: 36%; --y: 0%; --en: 27%; --egim: 2deg; }
+  .baski:nth-child(2) { --x: 3%; --y: 9%; --en: 33%; --egim: -8deg; }
+  .baski:nth-child(3) { --x: 62%; --y: 4%; --en: 34%; --egim: 6deg; }
+  .baski:nth-child(4) { --x: 19%; --y: 51%; --en: 31%; --egim: 5deg; }
+  .baski:nth-child(5) { --x: 49%; --y: 48%; --en: 33%; --egim: -4deg; }
+}
+/* Albüm baskısı: kenar çikolatadan kremaya döner */
+.baski-kenar {
+  padding: 4%;
+  border-radius: 4px;
+  background: linear-gradient(var(--cikolata) 6%, var(--sutlu-cikolata) 22%, var(--krema) 52%);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 36px -10px rgb(0 0 0 / 0.65);
+}
+/* Üzerine gelinen veya klavyeyle seçilen baskı doğrulur, öne çıkar */
+.baski:is(:hover, :focus-within) {
+  z-index: 1;
+  rotate: 0deg;
+  scale: 1.05;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .baski {
+    transition: rotate var(--dur-base) var(--ease-out), scale var(--dur-base) var(--ease-out);
+  }
+}

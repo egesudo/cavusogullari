@@ -62,27 +62,25 @@ export default function About() {
 
       <DayTimeline />
 
-      <div className="relative overflow-hidden bg-granit-900 py-bolum text-mermer-100">
+      <section aria-labelledby="kareler" className="relative overflow-clip bg-granit-900 py-bolum text-mermer-100">
         <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
         <Container className="relative">
-          <figure className="mx-auto max-w-4xl text-center">
-            <blockquote className="belir font-serif text-h2 text-altin-300">“{quote.text}”</blockquote>
-            <figcaption className="mt-6 text-lg">{quote.author}, Google yorumu</figcaption>
-          </figure>
-        </Container>
-      </div>
-
-      <section aria-labelledby="kareler" className="py-bolum">
-        <Container>
-          <h2 id="kareler" className="belir text-h2 font-semibold">Dükkândan kareler</h2>
-          <p className="mt-3 mb-8 max-w-prose text-lg">Hepsi kendi dükkânımızdan. Büyütmek için dokunun.</p>
+          <h2 id="kareler" className="belir text-h2 font-semibold text-altin-300">Dükkândan kareler</h2>
+          <p className="mt-3 mb-10 max-w-prose text-lg">Hepsi kendi dükkânımızdan. Büyütmek için dokunun.</p>
           <Gallery />
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Button href={directionsUrl} icon={<Icon name="yolTarifi" />}>Yol tarifi al</Button>
-            <Button variant="ikincil" href="/ozel-gun-pastasi">Özel gün pastası</Button>
-          </div>
         </Container>
       </section>
+
+      <Container className="py-bolum text-center">
+        <figure className="mx-auto max-w-4xl">
+          <blockquote className="belir font-serif text-h2">“{quote.text}”</blockquote>
+          <figcaption className="mt-6 text-lg">{quote.author}, Google yorumu</figcaption>
+        </figure>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <Button href={directionsUrl} icon={<Icon name="yolTarifi" />}>Yol tarifi al</Button>
+          <Button variant="ikincil" href="/ozel-gun-pastasi">Özel gün pastası</Button>
+        </div>
+      </Container>
     </>
   )
 }
