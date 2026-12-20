@@ -1,108 +1,183 @@
-import { useState } from 'react'
 import Button from '../components/Button'
-import Card from '../components/Card'
-import ChipGroup from '../components/ChipGroup'
+import CategoryCard from '../components/CategoryCard'
 import Container from '../components/Container'
 import Divider from '../components/Divider'
+import Faq from '../components/Faq'
+import Hero from '../components/Hero'
 import Icon, { type IconName } from '../components/Icon'
-import Logo from '../components/Logo'
-import Picture from '../components/Picture'
-import SignBadge from '../components/SignBadge'
+import MapFacade from '../components/MapFacade'
+import OpenSign from '../components/OpenSign'
+import ProductCard from '../components/ProductCard'
+import ReviewMarquee from '../components/ReviewMarquee'
+import SyrupDrip from '../components/SyrupDrip'
+import VideoCard from '../components/VideoCard'
 import WhatsAppIcon from '../components/WhatsAppIcon'
-import { business, products } from '../data'
-import { formatGrams, formatPrice, priceFor } from '../lib/pricing'
+import { business, categories, products } from '../data'
+import { formatMonth } from '../lib/format'
+import { addressLine, directionsUrl } from '../lib/maps'
+import { hoursText } from '../lib/open-status'
+import { buildAskLink } from '../lib/whatsapp'
 
-// Faz 3 kontrol sayfası: tasarım sistemi bir arada. Faz 5'te gerçek ana sayfayla değişir.
-const iconNames: IconName[] = [
-  'pastaDilimi', 'ekler', 'baklava', 'kase', 'kurabiye', 'cay', 'saat', 'konum', 'telefon', 'sepet', 'yildiz',
-  'kopyala', 'yolTarifi', 'menu', 'kapat', 'arti', 'eksi', 'onay', 'sagOk', 'asagiOk', 'duraklat', 'oynat',
-  'sut', 'gluten', 'yumurta', 'findik', 'fistik', 'susam',
+const headingClass = 'text-3xl font-semibold sm:text-4xl'
+const featured = ['soguk-lezzetler', 'ekler', 'yas-pasta'].map((id) => products.find((p) => p.id === id)!)
+
+// Alıntılar reviews.json'daki yorumlardan kelimesi kelimesine alınır.
+const values: { icon: IconName; title: string; quote: string; author: string }[] = [
+  { icon: 'pastaDilimi', title: 'Taze', quote: 'Çok lezzetli ürünler, taze ve kaliteli hizmet.', author: 'Hüseyin Ş.' },
+  { icon: 'gulenYuz', title: 'Güler yüz', quote: 'gerçekten çok güler yüzlü insanlar', author: 'Cihat K.' },
+  { icon: 'cay', title: 'İkram', quote: 'ayak üstü uğrasam bile çay dahi unutmayan…', author: 'Damla K.' },
 ]
-const ekler = products.find((p) => p.id === 'ekler')!
-const pasta = products.find((p) => p.id === 'yas-pasta')!
+
+const steps = [
+  { title: 'Seçin', text: 'Ürünü, gramajı veya pasta boyunu seçin. Fiyat hemen güncellenir.' },
+  { title: 'WhatsApp’a geçin', text: 'Sipariş mesajınız hazır gelir. Göndermeden önce değiştirebilirsiniz.' },
+  { title: 'Pastaneden alın', text: 'Tutarı ve saati WhatsApp’ta teyit ederiz, siparişinizi gelip alırsınız.' },
+]
 
 export default function Home() {
-  const [grams, setGrams] = useState(500)
-  const [size, setSize] = useState('7–8 kişilik')
-
+  const rating = business.googleRating
   return (
-    <main>
-      <Container className="py-8">
-        <Logo className="text-kakao-700" />
-      </Container>
+    <>
+      <Hero />
 
-      <section className="relative overflow-hidden bg-kakao-900 py-bolum text-krema-100">
+      <div className="bg-krema-100">
+        <Container>
+          <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-1 py-4 font-semibold text-kakao-700">
+            <li className="flex items-center gap-2">
+              <Icon name="yildiz" className="size-5 text-karamel-500" />
+              Google’da {rating.value.toLocaleString('tr-TR')}
+              <span className="text-sm font-normal text-kakao-900">({formatMonth(rating.asOf)})</span>
+            </li>
+            <li className="flex items-center gap-2"><Icon name="saat" className="size-5" /> {hoursText}</li>
+            <li className="flex items-center gap-2"><Icon name="konum" className="size-5" /> Halkalı, {business.address.district}</li>
+          </ul>
+        </Container>
+        <div className="bg-vanilya-50"><SyrupDrip /></div>
+      </div>
+
+      <section aria-labelledby="tepsiler" className="pt-8 pb-bolum">
+        <Container>
+          <h2 id="tepsiler" className={headingClass}>Beş tepsi, beş lezzet</h2>
+        </Container>
+        <ul className="mx-auto mt-8 grid max-w-site gap-5 px-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:pb-3 sm:grid-cols-2 sm:px-8 lg:grid-cols-6">
+          {categories.map((c, i) => (
+            <li key={c.slug} className={`max-sm:w-[75vw] max-sm:shrink-0 max-sm:snap-start ${i < 3 ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+              <CategoryCard category={c} wide={i >= 3} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="one-cikanlar" className="bg-krema-100 py-bolum">
+        <Container>
+          <h2 id="one-cikanlar" className={headingClass}>Öne çıkanlar</h2>
+          <p className="mt-2 max-w-prose">Müşteri yorumlarında adı geçen üç lezzet. Miktarı seçin, siparişi WhatsApp’a taşıyın.</p>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((p) => (
+              <li key={p.id}><ProductCard product={p} /></li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      <section aria-labelledby="tezgah" className="relative overflow-hidden bg-kakao-900 py-bolum text-krema-100">
         <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
         <Container className="relative grid items-center gap-10 md:grid-cols-2">
+          <VideoCard
+            name="baklava-tepsileri"
+            alt="Pastanenin tezgâhında yan yana dizili baklava tepsileri"
+            sizes="(min-width: 768px) 30rem, 100vw"
+            className="mx-auto aspect-4/5 w-full max-w-md rounded-card border border-altin-500"
+          />
           <div>
-            <h1 className="text-h1 font-semibold text-altin-300">{business.name}</h1>
-            <p className="mt-4 text-lg">Site hazırlanıyor. Bu sayfa tasarım sisteminin kontrolü içindir.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button variant="altin">Lezzetleri Keşfet</Button>
-              <Button variant="whatsapp" icon={<WhatsAppIcon />}>WhatsApp ile Sipariş</Button>
-            </div>
-          </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            <Picture
-              name="dis-cephe-kose"
-              alt="Çavuşoğulları Pastahanesi'nin gün batımında köşe cephesi, ışıklı tabelası ve asılı yuvarlak baklava tabelası"
-              sizes="(min-width: 768px) 24rem, 100vw"
-              priority
-              className="kemer w-full"
-            />
-            <SignBadge spin className="absolute -bottom-6 -left-4 size-32" />
+            <h2 id="tezgah" className={`${headingClass} text-altin-300`}>Tepsiden tezgâha</h2>
+            <p className="mt-4 max-w-prose text-lg">
+              Baklavalar tezgâhta tepsi tepsi durur. Günün çeşitlerini ve fiyatlarını WhatsApp’tan sorabilirsiniz.
+            </p>
+            <Button variant="altin" href={buildAskLink('baklava çeşitleri ve fiyatları')} icon={<WhatsAppIcon />} className="mt-8">
+              Baklava çeşitlerini sorun
+            </Button>
           </div>
         </Container>
       </section>
 
-      <Container className="py-bolum">
-        <h2 className="text-3xl font-semibold">Butonlar</h2>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Button>Sepete ekle</Button>
-          <Button variant="ikincil" icon={<Icon name="kopyala" />}>Mesajı kopyala</Button>
-          <Button variant="whatsapp" icon={<WhatsAppIcon />}>WhatsApp’tan sor</Button>
-          <Button disabled>Tükendi</Button>
-        </div>
-        <Divider className="my-12" />
+      <section aria-labelledby="ruh" className="py-bolum">
+        <Container className="grid items-center gap-12 md:grid-cols-[5fr_6fr]">
+          <VideoCard
+            name="dukkan-ici"
+            alt="Pastanenin içi: yaş pastalar ve tatlılarla dolu aydınlık vitrin"
+            sizes="(min-width: 768px) 28rem, 100vw"
+            className="kemer mx-auto aspect-3/4 w-full max-w-md"
+          />
+          <div>
+            <h2 id="ruh" className={headingClass}>İçeri buyurun</h2>
+            <p className="mt-3 text-lg">Pastanemizi en iyi müşterilerimiz anlatıyor.</p>
+            <ul className="mt-8 space-y-7">
+              {values.map((v) => (
+                <li key={v.title} className="flex gap-4">
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-krema-100 text-kakao-700"><Icon name={v.icon} className="size-7" /></span>
+                  <div>
+                    <h3 className="text-xl font-semibold">{v.title}</h3>
+                    <p>“{v.quote}” <span className="whitespace-nowrap">{v.author}</span></p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
 
-        <h2 className="text-3xl font-semibold">Kartlar ve seçiciler</h2>
-        <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <Card as="article">
-            <Picture name={ekler.image.src} alt={ekler.image.alt} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw" className="w-full" />
-            <div className="p-5">
-              <h3 className="text-xl font-semibold">{ekler.name}</h3>
-              <p className="mt-1 mb-4">{ekler.short}</p>
-              <ChipGroup legend="Gramaj" value={grams} onChange={setGrams} options={[500, 1000].map((g) => ({ value: g, label: formatGrams(g) }))} />
-              <p className="mt-4 font-serif text-2xl font-semibold text-kakao-700">{formatPrice(priceFor(ekler.pricing, { grams, qty: 1 }))}</p>
-              <p className="text-sm">KDV dahil</p>
-            </div>
-          </Card>
-          <Card as="article">
-            <Picture name={pasta.image.src} alt={pasta.image.alt} sizes="(min-width: 1024px) 22rem, (min-width: 640px) 45vw, 90vw" className="w-full" />
-            <div className="p-5">
-              <h3 className="text-xl font-semibold">{pasta.name}</h3>
-              <p className="mt-1 mb-4">{pasta.short}</p>
-              <ChipGroup legend="Boy" value={size} onChange={setSize} options={pasta.pricing.type === 'boy' ? pasta.pricing.sizes.map((s) => ({ value: s.label, label: s.label })) : []} />
-              <p className="mt-4 font-serif text-2xl font-semibold text-kakao-700">{formatPrice(priceFor(pasta.pricing, { size, qty: 1 }))}</p>
-              <p className="text-sm">KDV dahil</p>
-            </div>
-          </Card>
-          <Card>
-            <Picture name="urun-ibiza-tatli-01" alt="" sizes="22rem" className="w-full" />
-          </Card>
-        </div>
-        <Divider className="my-12" />
+      <section aria-labelledby="yorumlar" className="bg-krema-100 py-bolum">
+        <Container className="mb-8 flex items-end gap-4">
+          <svg viewBox="0 0 40 60" aria-hidden className="h-16 w-11 shrink-0 text-kakao-700" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path className="buhar" d="M15 16c-3-3 3-5 0-9" />
+            <path className="buhar" style={{ animationDelay: '1s' }} d="M24 16c-3-3 3-5 0-9" />
+            <path d="M11 21h18c.6 5-3 8-3 13 0 4.500 4 7 4 12 0 4-2.500 6-6 6h-8c-3.500 0-6-2-6-6 0-5 4-7.500 4-12 0-5-3.600-8-3-13ZM12 28h16M4 56h32" />
+          </svg>
+          <h2 id="yorumlar" className={headingClass}>Çay eşliğinde yorumlar</h2>
+        </Container>
+        <ReviewMarquee />
+      </section>
 
-        <h2 className="text-3xl font-semibold">İkonlar</h2>
-        <ul className="mt-5 grid grid-cols-4 gap-4 text-kakao-700 sm:grid-cols-7">
-          {iconNames.map((n) => (
-            <li key={n} className="flex flex-col items-center gap-2 text-sm">
-              <Icon name={n} className="size-10" />
-              {n}
-            </li>
-          ))}
-        </ul>
-      </Container>
-    </main>
+      <section aria-labelledby="nasil" className="py-bolum">
+        <Container>
+          <h2 id="nasil" className={headingClass}>Nasıl sipariş verilir?</h2>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="flex gap-4">
+                <span aria-hidden className="dilim-rakam flex h-16 w-14 shrink-0 items-center justify-center bg-kakao-700 font-serif text-xl font-semibold text-white">{i + 1}</span>
+                <div>
+                  <h3 className="text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-1">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <Divider className="mt-bolum" />
+        </Container>
+      </section>
+
+      <section aria-labelledby="konum" className="pb-bolum">
+        <Container className="grid gap-10 lg:grid-cols-2">
+          <div>
+            <h2 id="konum" className={headingClass}>Konum ve saatler</h2>
+            <p className="mt-4 max-w-prose text-lg">{business.name}, {addressLine} adresindedir.</p>
+            <div className="mt-6"><OpenSign /></div>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button href={directionsUrl} icon={<Icon name="yolTarifi" />}>Yol tarifi al</Button>
+              <Button variant="ikincil" href={`tel:${business.phone}`} icon={<Icon name="telefon" />}>{business.phoneDisplay}</Button>
+            </div>
+          </div>
+          <MapFacade />
+        </Container>
+      </section>
+
+      <section aria-labelledby="sss" className="pb-bolum">
+        <Container className="grid gap-6 lg:grid-cols-[1fr_2fr]">
+          <h2 id="sss" className={headingClass}>Sık sorulanlar</h2>
+          <Faq />
+        </Container>
+      </section>
+    </>
   )
 }

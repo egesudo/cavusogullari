@@ -4,6 +4,7 @@ import { addressLine, directionsUrl } from '../lib/maps'
 import { setStopped, useMotion } from '../lib/motion'
 import { hoursText } from '../lib/open-status'
 import Container from './Container'
+import GoldenTrio from './GoldenTrio'
 import Icon from './Icon'
 import Logo from './Logo'
 
@@ -22,6 +23,11 @@ export default function Footer() {
 
   return (
     <footer className="bg-kakao-900 text-krema-100">
+      <div className="border-b border-kakao-700">
+        <Container className="py-8">
+          <GoldenTrio className="justify-center text-xl sm:text-4xl" />
+        </Container>
+      </div>
       <Container className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 lg:grid-cols-4">
         <div className="max-sm:col-span-2">
           <Logo className="text-altin-300" />
