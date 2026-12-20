@@ -84,7 +84,7 @@ Ek şemalar: kategori sayfalarında `BreadcrumbList`, SSS'te `FAQPage` (zengin s
 - [x] Statik prerender: sayfa kaynağında (View Source) ürün adları, fiyatlar, adres görünüyor
 - [x] `sitemap.xml` build'de otomatik (alan adı girilince üretilir), `lastmod` dolu. `robots.txt` sitemap'i gösteriyor
 - [ ] Tek alan adı biçimi (www veya çıplak), diğeri 301 ile yönlenir. HTTPS zorunlu
-- [ ] Gerçek 404 durum kodu, kırık iç bağlantı yok
+- [x] Gerçek 404 durum kodu, kırık iç bağlantı yok
 - [x] `<html lang="tr">`. TR dışı dil yok, `hreflang` gerekmez
 - [x] Open Graph + Twitter kartı (1200×630), favicon seti (`npm run share`)
 - [x] Görseller: AVIF/WebP, `width`/`height` yazılı, hero `fetchpriority="high"`, alttakiler `loading="lazy"`
@@ -103,7 +103,7 @@ Ek şemalar: kategori sayfalarında `BreadcrumbList`, SSS'te `FAQPage` (zengin s
 ## 6. GEO
 
 - **Cevap önce:** her sayfanın ilk 1–2 cümlesi olgusal ve alıntılanabilir olur. Örnek: *"Çavuşoğulları Pastahanesi, İstanbul Küçükçekmece Halkalı Merkez, Karadut Sokağı No:14'te hizmet veren bir pastanedir. Her gün 09:00–00:00 arası açıktır."*
-- **SSS bölümü (8 soru):** Nerede? Saatler? Nasıl sipariş verilir? Yaş pasta için ne kadar önce sipariş gerekir? Teslimat var mı? (şimdilik cevap: yalnızca pastaneden gel-al, kurye eklenince güncellenir) Alerjen bilgisi? Soğuk baklava var mı? Fiyatlar KDV dahil mi? (Cevaplar işletmeden teyit edilir, tahminle yazılmaz.)
+- **SSS bölümü (8 soru):** Nerede? Saatler? Nasıl sipariş verilir? Yaş pasta için ne kadar önce sipariş gerekir? Teslimat var mı? (cevap: paket servis var, bölge ve ücret WhatsApp'tan sorulur) Alerjen bilgisi? Soğuk baklava var mı? Fiyatlar KDV dahil mi? (Cevaplar işletmeden teyit edilir, tahminle yazılmaz.)
 - **Yapılandırılmış sunum:** fiyatlar gerçek HTML `<table>` ile, madde işaretli listelerle. Yapay zekâ araçları düz, taranabilir metni daha doğru alıntılar.
 - **Güncellik:** fiyat sayfalarında "Son güncelleme: Aralık 2026" ve `dateModified`.
 - **Tutarlı varlık adı:** sitede, şemada, GBP'de aynı yazım.

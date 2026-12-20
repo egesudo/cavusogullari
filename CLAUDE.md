@@ -1,6 +1,6 @@
 # Çavuşoğulları Pastahanesi sitesi
 Statik site: Vite + React + TS + Tailwind v4, prerender (scripts/prerender.mjs). Backend yok.
-Belgeler: docsMd/ (mimari, tasarim-yonu, ui-ux, seo-geo, security, plan, insa). Değişiklikten önce ilgili bölümü oku.
+Belgeler: docsMd/ (proje-ozeti: genel bakış; mimari, tasarim-yonu, ui-ux, seo-geo, security, plan, insa). Değişiklikten önce ilgili bölümü oku.
 Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public/ altında konur.
 
 ## Kurallar
