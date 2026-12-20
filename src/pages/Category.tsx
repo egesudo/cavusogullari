@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Button from '../components/Button'
+import CategoryNav from '../components/CategoryNav'
 import Container from '../components/Container'
 import PageHeader from '../components/PageHeader'
 import ProductCard from '../components/ProductCard'
@@ -20,7 +21,8 @@ export default function Category({ category: c }: { category: CategoryInfo }) {
       <PageHeader title={c.name} trail={[{ to: '/lezzetlerimiz', label: 'Lezzetlerimiz' }]}>
         <p>{c.intro} {items.length} çeşit arasından seçebilirsiniz, en düşük fiyat {formatPrice(lowest)}.</p>
       </PageHeader>
-      <Container className="space-y-14 py-12">
+      <Container className="space-y-10 py-8 sm:space-y-12 sm:py-10">
+        <CategoryNav />
         {groups.map(([group, items]) => (
           <section key={group} aria-label={group}>
             <h2 className={groups.length > 1 ? 'mb-6 text-3xl font-semibold' : 'sr-only'}>{groups.length > 1 ? group : 'Çeşitler'}</h2>

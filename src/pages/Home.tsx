@@ -20,7 +20,7 @@ import { addressLine, directionsUrl } from '../lib/maps'
 import { hoursText } from '../lib/open-status'
 import { buildAskLink } from '../lib/whatsapp'
 
-const headingClass = 'text-3xl font-semibold sm:text-4xl'
+const headingClass = 'belir text-3xl font-semibold sm:text-4xl'
 const featured = products.filter((p) => p.featured)
 
 // Alıntılar reviews.json'daki yorumlardan kelimesi kelimesine alınır.
@@ -83,6 +83,23 @@ export default function Home() {
         </Container>
       </section>
 
+      <section aria-labelledby="nasil" className="py-bolum">
+        <Container>
+          <h2 id="nasil" className={headingClass}>Nasıl sipariş verilir?</h2>
+          <ol className="mt-8 grid gap-8 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="belir flex gap-4">
+                <span aria-hidden className="dilim-rakam flex h-16 w-14 shrink-0 items-center justify-center bg-kirmizi-600 font-serif text-xl font-semibold text-white">{i + 1}</span>
+                <div>
+                  <h3 className="text-xl font-semibold">{s.title}</h3>
+                  <p className="mt-1">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
       <section aria-labelledby="tezgah" className="relative overflow-hidden bg-granit-900 py-bolum text-mermer-100">
         <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
         <Container className="relative grid items-center gap-10 md:grid-cols-2">
@@ -117,7 +134,7 @@ export default function Home() {
             <p className="mt-3 text-lg">Pastanemizi en iyi müşterilerimiz anlatıyor.</p>
             <ul className="mt-8 space-y-7">
               {values.map((v) => (
-                <li key={v.title} className="flex gap-4">
+                <li key={v.title} className="belir flex gap-4">
                   <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-mermer-100 text-yesil-700"><Icon name={v.icon} className="size-7" /></span>
                   <div>
                     <h3 className="text-xl font-semibold">{v.title}</h3>
@@ -144,25 +161,7 @@ export default function Home() {
 
       <InstagramSection />
 
-      <section aria-labelledby="nasil" className="py-bolum">
-        <Container>
-          <h2 id="nasil" className={headingClass}>Nasıl sipariş verilir?</h2>
-          <ol className="mt-8 grid gap-8 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4">
-                <span aria-hidden className="dilim-rakam flex h-16 w-14 shrink-0 items-center justify-center bg-kirmizi-600 font-serif text-xl font-semibold text-white">{i + 1}</span>
-                <div>
-                  <h3 className="text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-1">{s.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <Divider className="mt-bolum" />
-        </Container>
-      </section>
-
-      <section aria-labelledby="konum" className="pb-bolum">
+      <section aria-labelledby="konum" className="py-bolum">
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
             <h2 id="konum" className={headingClass}>Konum ve saatler</h2>
@@ -179,6 +178,7 @@ export default function Home() {
       </section>
 
       <section aria-labelledby="sss" className="pb-bolum">
+        <Container><Divider className="mb-bolum" /></Container>
         <Container className="grid gap-6 lg:grid-cols-[1fr_2fr]">
           <h2 id="sss" className={headingClass}>Sık sorulanlar</h2>
           <Faq />

@@ -39,3 +39,6 @@ export function watchMotion() {
   query.addEventListener('change', update)
   return () => query.removeEventListener('change', update)
 }
+
+/** Pencerenin kapanış geçişi bitince çalışır. Geçiş yoksa (hareket kapalı, eski tarayıcı) hemen. */
+export const afterExit = (el: Element, done: () => void) => void Promise.allSettled(el.getAnimations().map((a) => a.finished)).then(done)

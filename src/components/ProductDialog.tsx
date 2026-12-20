@@ -1,11 +1,13 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Product } from '../data/types'
 import { allergenNote } from '../lib/allergens'
-import { formatPrice, priceFor, type Selection } from '../lib/pricing'
+import { afterExit } from '../lib/motion'
+import { priceFor, type Selection } from '../lib/pricing'
 import { LIMITS } from '../lib/whatsapp'
 import AddButton from './AddButton'
 import Icon from './Icon'
 import Picture from './Picture'
+import Price from './Price'
 import ProductOptions from './ProductOptions'
 import QtyStepper from './QtyStepper'
 
@@ -29,9 +31,9 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
   return (
     <dialog
       ref={dialog}
-      onClose={onClose}
+      onClose={(e) => afterExit(e.currentTarget, onClose)}
       aria-labelledby={`${id}-ad`}
-      className="m-auto w-[calc(100%-1.5rem)] max-w-lg rounded-card border border-mermer-300 bg-kutu-50 text-granit-900 backdrop:bg-granit-900/70"
+      className="pencere m-auto scroll-pb-28 w-[calc(100%-1.5rem)] max-w-lg rounded-card border border-mermer-300 bg-kutu-50 text-granit-900 backdrop:bg-granit-900/70"
       {...{ closedby: 'any' }}
     >
       <div className="p-5 sm:p-6">
@@ -46,12 +48,8 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
             <Icon name="kapat" />
           </button>
         </div>
-        <div className="mt-3 flex gap-4">
-          <div className="size-28 shrink-0 sm:size-40">
-            <Picture name={p.image.src} alt={p.image.alt} sizes="10rem" priority className="size-full rounded-xl object-cover" />
-          </div>
-          <p>{p.description || p.short || p.group}</p>
-        </div>
+        <Picture name={p.image.src} alt={p.image.alt} sizes="(min-width: 640px) 29rem, 85vw" priority className="mt-3 aspect-4/3 w-full sm:aspect-3/2 rounded-xl object-cover" />
+        <p className="mt-4">{p.description || p.short || p.group}</p>
 
         <div className="mt-5 space-y-5">
           <ProductOptions product={p} selection={selection} onChange={setSelection} />
@@ -77,14 +75,17 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
           )}
         </div>
 
-        <p aria-live="polite" className="mt-6">
-          <span className="font-serif text-3xl font-semibold text-kirmizi-600">{formatPrice(priceFor(p.pricing, selection))}</span>{' '}
-          <span className="text-sm">KDV dahil</span>
+        <p className="mt-5 text-sm">{allergenNote}</p>
+      </div>
+      {/* Küçük ekranda da fiyat ve düğme hep görünür, üstteki alan kayar */}
+      <div className="sticky bottom-0 flex items-center gap-4 border-t border-mermer-300 bg-kutu-50 px-5 py-3 sm:px-6">
+        <p aria-live="polite" className="shrink-0 leading-tight">
+          <Price value={priceFor(p.pricing, selection)} live={selection !== initial} />{' '}
+          <span className="block text-sm">KDV dahil</span>
         </p>
-        <div className="mt-3">
+        <div className="grow">
           <AddButton line={{ id: p.id, ...selection, inscription }} name={p.name} onAdded={() => dialog.current!.close()} />
         </div>
-        <p className="mt-4 text-sm">{allergenNote}</p>
       </div>
     </dialog>
   )

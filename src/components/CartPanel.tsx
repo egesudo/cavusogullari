@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type MouseEvent } from 'react'
 import { business } from '../data'
 import { clearCart, closeCart, keyOf, removeLine, setForm, setQty, toItem, undoRemove, useCart } from '../lib/cart'
+import { afterExit } from '../lib/motion'
 import { pickupError, today } from '../lib/pickup'
 import { formatGrams, formatPrice, priceFor } from '../lib/pricing'
 import { buildOrderLink, buildOrderMessage, LIMITS, orderTotal } from '../lib/whatsapp'
@@ -65,14 +66,15 @@ export default function CartPanel() {
   return (
     <dialog
       ref={dialog}
-      onClose={() => {
-        closeCart()
-        // Sepeti açan düğme, sepet boşalınca gizlenmiş olabilir: odak görünür bir yerde değilse içeriğe geçer
+      onClose={(e) => {
+        afterExit(e.currentTarget, closeCart)
+        // Sepeti açan düğme, sepet boşalınca gizlenmiş olabilir: odak görünür bir yerde değilse veya
+        // kapanmakta olan panelde kaldıysa içeriğe geçer
         const focused = document.activeElement
-        if (!focused || focused === document.body || focused.getClientRects().length === 0) document.getElementById('icerik')?.focus({ preventScroll: true })
+        if (!focused || focused === document.body || e.currentTarget.contains(focused) || focused.getClientRects().length === 0) document.getElementById('icerik')?.focus({ preventScroll: true })
       }}
       aria-labelledby={`${id}-baslik`}
-      className="cekmece mx-0 mt-auto mb-0 max-h-[92dvh] w-full max-w-none flex-col rounded-t-card open:flex bg-kutu-50 text-granit-900 backdrop:bg-granit-900/70 md:mt-0 md:ml-auto md:h-dvh md:max-h-none md:max-w-md md:rounded-none"
+      className="pencere cekmece mx-0 mt-auto mb-0 max-h-[92dvh] w-full max-w-none flex-col rounded-t-card open:flex bg-kutu-50 text-granit-900 backdrop:bg-granit-900/70 md:mt-0 md:ml-auto md:h-dvh md:max-h-none md:max-w-md md:rounded-none"
       {...{ closedby: 'any' }}
     >
       <div className="flex items-center justify-between border-b border-mermer-300 py-2 pr-3 pl-5">

@@ -30,4 +30,6 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Instagram yerleştirme kodu (embed) KULLANILMAZ, gönderiler girişsiz açılmadığı için bağlantı profile gider. Takipçi sayısı `business.json` → `instagram`, tarihiyle birlikte güncellenir.
 - Şubeler `business.json` → `branches`. Online sipariş ve teslim saati denetimi ana pastanenin saatine göredir.
 - Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.
+- Zemin krem, kartlar beyaz (kullanıcı kararı 2026-12-20). Denetim ve önerilen işler: docsMd/denetim.md.
+- Yeni hareket eklerken: `prefers-reduced-motion` ve footer anahtarı (`data-hareket='kapali'`) ikisi de denenir, içerik yarı saydam kalmamalı. Animasyon kütüphanesi eklenmez.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

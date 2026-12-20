@@ -16,7 +16,7 @@ interface Props {
 /** Tepsi kartı. Fiyatı henüz olmayan kategori (Baklava) sayfaya değil WhatsApp'a gider. */
 export default function CategoryCard({ category: c, wide = false }: Props) {
   const published = productsIn(c.slug).length > 0
-  const cls = `group flex h-full flex-col overflow-hidden rounded-card border border-mermer-300 bg-white ${wide ? 'lg:flex-row' : ''}`
+  const cls = `group flex h-full flex-col overflow-hidden rounded-card border border-mermer-300 bg-white shadow-kart transition-[transform,box-shadow] duration-(--dur-base) ease-out hover:-translate-y-1 hover:shadow-kart-ust motion-reduce:transform-none ${wide ? 'lg:flex-row' : ''}`
   const content = (
     <>
       <SliceReveal className={`overflow-hidden ${wide ? 'lg:w-1/2 lg:shrink-0' : ''}`}>
@@ -32,7 +32,7 @@ export default function CategoryCard({ category: c, wide = false }: Props) {
         <p className="mt-1">{c.teaser}</p>
         <span className={`inline-flex items-center gap-2 pt-4 font-semibold text-kirmizi-600 group-hover:underline ${wide ? 'max-lg:mt-auto' : 'mt-auto'}`}>
           {published ? (
-            <>Çeşitleri gör <Icon name="sagOk" className="size-5" /></>
+            <>Çeşitleri gör <Icon name="sagOk" className="size-5 transition-transform duration-(--dur-base) ease-out group-hover:translate-x-1 motion-reduce:transform-none" /></>
           ) : (
             <><WhatsAppIcon className="size-5" /> Çeşit ve fiyat sorun</>
           )}

@@ -7,9 +7,9 @@
   --kirmizi-900: #7A0F1A; /* kırmızı butonun üzerine gelince */
   --yesil-700: #17633A;   /* logodaki defne: halka, "Gaziantepli", süs ikonu */
   --yesil-500: #009A4B;   /* logonun canlı yeşili: yalnızca çizgi ve halka */
-  --kutu-50: #FFFDFA;     /* beyaz baklava kutusu: sayfa zemini */
-  --mermer-100: #F4F1EB;  /* açık mermer: bölüm zemini */
-  --mermer-300: #DDD6CA;  /* kart kenarı ve ayraç */
+  --kutu-50: #FBF6EC;     /* krem: sayfa zemini */
+  --mermer-100: #F3EADA;  /* koyu krem: bölüm zemini, koyu zeminde metin */
+  --mermer-300: #DFD1B9;  /* kart kenarı ve ayraç */
   --wa-700: #0B6B3A;      /* yalnızca WhatsApp butonu */
 
   /* Vurgu */
@@ -28,11 +28,14 @@
   --genislik: 72rem;                         /* sayfa içeriği */
   --bosluk-bolum: clamp(3.5rem, 8vw, 6rem);  /* bölümler arası */
   --radius-kart: 1.25rem;
+  --golge-kart: 0 1px 2px rgb(74 48 16 / 0.05), 0 10px 24px -16px rgb(74 48 16 / 0.22);
+  --golge-kart-ust: 0 2px 4px rgb(74 48 16 / 0.06), 0 20px 36px -18px rgb(74 48 16 / 0.38);
 
   /* Hareket */
   --dur-fast: 150ms;      /* buton, çip */
   --dur-base: 250ms;      /* kart hover, menü */
   --dur-slow: 600ms;      /* bölüm girişi, dilim açılışı */
+  --dur-exit: 180ms;      /* kapanış: açılıştan kısa */
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
@@ -59,6 +62,8 @@
   --container-site: var(--genislik);
   --spacing-bolum: var(--bosluk-bolum);
   --radius-card: var(--radius-kart);
+  --shadow-kart: var(--golge-kart);
+  --shadow-kart-ust: var(--golge-kart-ust);
 
   --font-serif: var(--font-baslik);
   --font-sans: var(--font-govde);

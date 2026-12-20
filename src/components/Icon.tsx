@@ -3,7 +3,12 @@ import type { ReactNode } from 'react'
 /** Tek stil: 24 px ızgara, 1,75 px çizgi, yuvarlak uç, currentColor (ui-ux.md §9). */
 const icons = {
   // Ürünler
-  pastaDilimi: <path d="M3.5 12 13.5 5.5c4 0 7 2.8 7 6.5v7h-17Zm0 0h17M3.5 15.5h17" />,
+  pastaDilimi: (
+    <>
+      <circle cx="8.75" cy="6" r="1.75" />
+      <path d="M3.5 12.5 14 6.25c3.9.8 6.5 3.3 6.5 6.25v6.25a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1ZM3.5 12.5h17M3.5 16.1h17" />
+    </>
+  ),
   ekler: (
     <>
       <rect x="2.75" y="7.75" width="18.5" height="8.5" rx="4.25" />
@@ -26,12 +31,12 @@ const icons = {
     </>
   ),
   cay: (
-    <path d="M8 3.5h8c.3 2.4-1.5 3.8-1.5 6 0 2.1 2 3.2 2 5.6 0 1.8-1.2 2.9-2.8 2.9h-3.4c-1.6 0-2.8-1.1-2.8-2.9 0-2.4 2-3.5 2-5.6 0-2.2-1.8-3.6-1.5-6ZM8.9 7.25h6.2M5 20.75h14" />
+    <path d="M8 3.5h8c.3 2.2-1.7 3.3-1.7 5.2 0 1.8 2.2 2.6 2.2 4.8 0 2.1-1.5 3.5-3.3 3.5h-2.4c-1.8 0-3.3-1.4-3.3-3.5 0-2.2 2.2-3 2.2-4.8C9.7 6.8 7.7 5.7 8 3.5ZM9 6.5h6M3.5 18.25c1.8 1.6 4.6 2.25 8.5 2.25s6.7-.65 8.5-2.25" />
   ),
   gulenYuz: (
     <>
       <circle cx="12" cy="12" r="8.5" />
-      <path d="M8 13.75c.9 1.6 2.3 2.4 4 2.4s3.100-.8 4-2.400M9 9.500h.01M15 9.500h.01" />
+      <path d="M8 13.75c.9 1.6 2.3 2.4 4 2.4s3.1-.8 4-2.4M9 9.5h.01M15 9.5h.01" />
     </>
   ),
   // Bilgi ve eylem
@@ -62,7 +67,14 @@ const icons = {
       <path d="M15.5 5.75V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h.25" />
     </>
   ),
-  yolTarifi: <path d="m20.5 3.5-7 17-3-7-7-3ZM10.5 13.5l4-4" />,
+  yolTarifi: (
+    <>
+      <circle cx="6" cy="18.5" r="2.25" />
+      <circle cx="18" cy="5.5" r="2.25" />
+      <path d="M8.25 18.5h7.5a3.25 3.25 0 0 0 0-6.5h-7.5a3.25 3.25 0 0 1 0-6.5h7.5" />
+    </>
+  ),
+  disari: <path d="M14 4.5h5.5V10M19.5 4.5l-8 8M18 13.5V18a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V7.5A1.5 1.5 0 0 1 6 6h4.5" />,
   // Arayüz
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   kapat: <path d="m6 6 12 12M18 6 6 18" />,
@@ -108,7 +120,7 @@ export default function Icon({ name, label, className = 'size-6' }: Props) {
       strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`shrink-0 ${className}`}
+      className={`ikon shrink-0 ${className}`}
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
     >
       {icons[name]}

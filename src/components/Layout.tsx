@@ -1,7 +1,8 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useCart, watchCart } from '../lib/cart'
 import { watchMotion } from '../lib/motion'
+import { usePageTransition } from '../lib/page-transition'
 import { pageFor } from '../pages'
 import CartBar from './CartBar'
 import CartPanel from './CartPanel'
@@ -20,7 +21,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   useEffect(watchCart, [])
 
   // Sayfa değişince: başlık güncellenir, en üste çıkılır, odak içeriğe geçer (ekran okuyucu yeni sayfayı duyurur).
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (shownPath.current === pathname) return
     shownPath.current = pathname
     const page = pageFor(pathname)
@@ -31,6 +32,9 @@ export default function Layout({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0)
     main.current?.focus({ preventScroll: true })
   }, [pathname])
+
+  // Yukarıdakinden sonra gelir: geçiş, yeni sayfa en üstteyken başlar
+  usePageTransition()
 
   return (
     <>

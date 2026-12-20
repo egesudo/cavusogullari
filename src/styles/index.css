@@ -22,6 +22,17 @@
     text-wrap: balance;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Durum değişimleri aniden olmaz. Bileşendeki transition sınıfı bunun yerine geçer. */
+  a,
+  button,
+  summary {
+    transition: color var(--dur-fast), background-color var(--dur-fast), border-color var(--dur-fast), text-decoration-color var(--dur-fast);
+  }
+
   :focus-visible {
     outline: 2px solid var(--karamel-500);
     outline-offset: 2px;
@@ -40,7 +51,101 @@ html:has(dialog[open]) {
   scrollbar-gutter: stable;
 }
 
+/* Pencere ve sepet: açılırken belirir, kapanırken çekilir. Kapanış bitince bileşen kaldırılır (lib/motion.ts afterExit). */
+@media (prefers-reduced-motion: no-preference) {
+  .pencere,
+  .pencere::backdrop {
+    opacity: 0;
+    transition: opacity var(--dur-exit) var(--ease-out), transform var(--dur-exit) var(--ease-out), display var(--dur-exit) allow-discrete, overlay var(--dur-exit) allow-discrete;
+  }
+  .pencere {
+    transform: translateY(1.5rem);
+  }
+  .cekmece {
+    transform: translateY(4rem);
+    @media (width >= 48rem) {
+      transform: translateX(4rem);
+    }
+  }
+  .pencere[open],
+  .pencere[open]::backdrop {
+    opacity: 1;
+    transform: none;
+    transition-duration: var(--dur-base);
+  }
+  @starting-style {
+    .pencere[open],
+    .pencere[open]::backdrop {
+      opacity: 0;
+    }
+    .pencere[open] {
+      transform: translateY(1.5rem);
+    }
+    .cekmece[open] {
+      transform: translateY(4rem);
+      @media (width >= 48rem) {
+        transform: translateX(4rem);
+      }
+    }
+  }
+
+  /* Mobil menü */
+  .menu-ac {
+    transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(-0.5rem);
+    }
+  }
+
+  /* Sık sorulanlar: yalnızca destekleyen tarayıcıda, yoksa olağan açılır */
+  @supports (interpolate-size: allow-keywords) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height var(--dur-base) var(--ease-out), opacity var(--dur-base) var(--ease-out), content-visibility var(--dur-base) allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+
+  /* A13 sayfa geçişi: üst çubuk yerinde kalır, içerik yumuşakça değişir */
+  .ust-cubuk {
+    view-transition-name: ust-cubuk;
+  }
+  .alt-cubuk {
+    view-transition-name: alt-cubuk;
+  }
+  ::view-transition-old(root) {
+    animation: sayfa-git var(--dur-fast) ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: sayfa-gel 320ms var(--ease-out) both;
+  }
+}
+
 @layer components {
+  /* İkon çizgisi her boyda aynı kalınlıkta görünür */
+  .ikon * {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* Menü bağlantısının alt çizgisi: üzerine gelince soldan uzanır, açık sayfada durur */
+  .alt-cizgi {
+    background: linear-gradient(var(--kirmizi-600) 0 0) no-repeat 0 100% / 0 3px;
+    transition: background-size var(--dur-base) var(--ease-out);
+  }
+  a:hover > .alt-cizgi,
+  [aria-current='page'] > .alt-cizgi {
+    background-size: 100% 3px;
+  }
+
   /* Logodaki kırmızı-beyaz-yeşil halkanın düz hali: üst çubuğun altı ve footer */
   .bant {
     height: 6px;
@@ -122,8 +227,32 @@ html:has(dialog[open]) {
   .zipla {
     animation: zipla 400ms var(--ease-out);
   }
-  .cekmece {
-    animation: cekmece var(--dur-base) var(--ease-out);
+  /* A7 */
+  .fiyat-yeni {
+    animation: fiyat-yeni var(--dur-base) var(--ease-out);
+  }
+
+  /* A15 bölüm girişi ve üst çubuk gölgesi: kaydırmaya bağlı, JS yok. Destek yoksa içerik hep görünür. */
+  @supports (animation-timeline: view()) {
+    @media screen {
+      .belir {
+        animation: belir linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 9rem;
+      }
+      /* Yan yana öğeler sırayla gelir */
+      .belir:nth-child(2) {
+        animation-range: entry 2rem entry 11rem;
+      }
+      .belir:nth-child(3) {
+        animation-range: entry 4rem entry 13rem;
+      }
+      .ust-cubuk {
+        animation: ust-golge linear both;
+        animation-timeline: scroll();
+        animation-range: 2.75rem 8rem;
+      }
+    }
   }
   /* A12 */
   .tabela {
@@ -173,10 +302,35 @@ html:has(dialog[open]) {
     transform: scale(1.35);
   }
 }
-@keyframes cekmece {
+@keyframes fiyat-yeni {
   from {
-    transform: translateY(2rem);
+    opacity: 0.2;
+    transform: translateY(0.4rem);
+  }
+}
+@keyframes belir {
+  from {
     opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes ust-golge {
+  from {
+    box-shadow: 0 8px 20px -14px rgb(74 48 16 / 0);
+  }
+  to {
+    box-shadow: 0 8px 20px -14px rgb(74 48 16 / 0.45);
+  }
+}
+@keyframes sayfa-git {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sayfa-gel {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
   }
 }
 @keyframes tabela {
@@ -191,4 +345,20 @@ html:has(dialog[open]) {
 /* Footer'daki "Animasyonları durdur" anahtarı <html data-hareket="kapali"> yazar. */
 :root[data-hareket='kapali'] * {
   animation-play-state: paused !important;
+}
+/* Bunlar yarıda donmasın, içerik tam görünsün */
+:root[data-hareket='kapali'] :is(.belir, .ust-cubuk, .fiyat-yeni) {
+  animation: none !important;
+}
+/* Pencere, menü ve sorular geçişsiz açılır */
+:root[data-hareket='kapali'] :is(.pencere, .menu-ac) {
+  transition: none !important;
+}
+:root[data-hareket='kapali'] .pencere::backdrop {
+  transition: none !important;
+}
+@supports selector(::details-content) {
+  :root[data-hareket='kapali'] details::details-content {
+    transition: none !important;
+  }
 }

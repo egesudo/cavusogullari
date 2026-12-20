@@ -45,7 +45,7 @@ Ton: sıcak, bol, esnaf cömertliği. Karanlık lüks veya soğuk minimalizm de�
 
 ## 4. Palet (logo, tabela ve Instagram)
 
-Aralık 2026'da işletmenin Instagram hesabı (@gazianteplicavusogullari), logosu ve dükkân cephesi incelenerek yenilendi. Önceki kakao ve krema paleti bırakıldı.
+Aralık 2026'da işletmenin Instagram hesabı (@gazianteplicavusogullari), logosu ve dükkân cephesi incelenerek yenilendi. Önceki kakao ve krema paleti bırakıldı. 20 Aralık 2026'da zemin beyazdan yumuşak kreme alındı (`denetim.md`): beyaz kart beyaz zeminde kayboluyordu. Krem yalnızca zemindedir, marka renkleri ve beyaz kartlar değişmedi. Kartlar ince kenar ve sıcak gölgeyle (`--golge-kart`) ayrılır.
 
 | Nereden | Ne görünüyor | Sitede |
 |---|---|---|
@@ -61,9 +61,9 @@ Aralık 2026'da işletmenin Instagram hesabı (@gazianteplicavusogullari), logos
   --kirmizi-900: #7A0F1A; /* kırmızı butonun üzerine gelince */
   --yesil-700: #17633A;   /* logodaki defne: halka, "Gaziantepli", süs ikonu */
   --yesil-500: #009A4B;   /* logonun canlı yeşili: yalnızca çizgi ve halka */
-  --kutu-50: #FFFDFA;     /* beyaz baklava kutusu: sayfa zemini */
-  --mermer-100: #F4F1EB;  /* açık mermer: bölüm zemini */
-  --mermer-300: #DDD6CA;  /* kart kenarı ve ayraç */
+  --kutu-50: #FBF6EC;     /* krem: sayfa zemini */
+  --mermer-100: #F3EADA;  /* koyu krem: bölüm zemini, koyu zeminde metin */
+  --mermer-300: #DFD1B9;  /* kart kenarı ve ayraç */
   --wa-700: #0B6B3A;      /* yalnızca WhatsApp butonu */
 
   /* Vurgu */
@@ -80,16 +80,16 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 
 | Metin / zemin | Oran |
 |---|---|
-| granit-900 / kutu-50 | 17,12 |
-| granit-900 / mermer-100 | 15,42 |
-| kirmizi-600 / kutu-50 | 6,06 |
-| kirmizi-600 / mermer-100 | 5,46 |
+| granit-900 / kutu-50 | 16,13 |
+| granit-900 / mermer-100 | 14,56 |
+| kirmizi-600 / kutu-50 | 5,17 |
+| kirmizi-600 / mermer-100 | 4,67 |
 | beyaz / kirmizi-600 | 6,15 |
 | beyaz / wa-700 | 6,61 |
-| yesil-700 / kutu-50 | 7,18 |
+| yesil-700 / kutu-50 | 6,76 |
 | altin-300 / granit-900 | 10,76 |
-| mermer-100 / granit-900 | 15,42 |
-| karamel-500 / kutu-50 | 4,16 (yalnızca ikon) |
+| mermer-100 / granit-900 | 14,56 |
+| karamel-500 / kutu-50 | 3,92 (yalnızca ikon) |
 
 ## 5. Hareket sistemi
 
@@ -109,11 +109,12 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 | `--dur-fast` | Buton basma, çip seçimi |
 | `--dur-base` | Kart hover, menü |
 | `--dur-slow` | Bölüm girişi, dilim açılışı |
+| `--dur-exit` (180ms) | Pencere ve sepet kapanışı, açılıştan kısa |
 | `--ease-out` | Hızlı başlayıp yumuşak biten eğri, "yerine oturma" hissi |
 
-- Yalnızca `transform`, `opacity` ve `clip-path` canlandırılır. Boyut/konum (`width`, `top`) canlandırılmaz.
+- Yalnızca `transform`, `opacity` ve `clip-path` canlandırılır. Boyut/konum (`width`, `top`) canlandırılmaz. Tek istisna sık sorulanların açılışı (`height`): küçük bir alan, seyrek kullanılır.
 - Önce CSS ve `IntersectionObserver`. Kütüphane ancak CSS yetmezse eklenir (GSAP, Motion). Ek JS bütçesi **≤ 20 KB gzip**.
-- CSS scroll-driven animation kullanılacaksa `@supports` içinde, desteklemeyen tarayıcıda `IntersectionObserver` yedeğiyle.
+- CSS scroll-driven animation kullanılacaksa `@supports` içinde, desteklemeyen tarayıcıda içerik hareketsiz ama tam görünür.
 - LCP öğesi (hero fotoğrafı) hiçbir animasyonu beklemez, ilk karede görünür.
 - `prefers-reduced-motion: reduce` ve `Save-Data` açıksa bütün süslü hareketler kapanır (§5.4).
 
@@ -126,15 +127,17 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 | A3 | **Altın üçlü** | Hero ve footer | "pasta… baklava… fırın…" kelimeleri sırayla altın parıltısı (gradient kaydırma) | Düşük |
 | A4 | **Dönen tabela rozeti** | Hero köşesi, yükleme, kaydırma halkası | SVG dilimli daire, 40 sn yavaş dönüş. Halka: `stroke-dashoffset` ile sayfa ilerlemesi | Düşük |
 | A5 | **Hero yavaş yakınlaşma** | Hero fotoğrafı | `transform: scale(1 → 1.06)` 14 sn, bir kez. Tabela LED'inde yumuşak parıltı (`opacity`) | Düşük |
-| A6 | **Tepsi eğimi** | Ürün kartları (yalnızca fare olan cihaz) | Hover'da `perspective` ile 3° eğim. Dokunmatikte yok | Düşük |
-| A7 | **Fiyat sayacı** | Gramaj/boy çipi | Rakamlar 200 ms'de yeni değere "yuvarlanır" | Düşük |
+| A6 | **Kart tepkisi** | Kategori kartı, ürün görseli | Üzerine gelince kart 4 px yükselir ve gölgesi artar, görsel hafif büyür, ok kayar. Planlanan 3° eğim yapılmadı: alışverişte işlevi yok | Düşük |
+| A7 | **Fiyat sayacı** | Gramaj/boy çipi | Seçim değişince yeni fiyat alttan belirir (`Price`, 250 ms). İlk açılışta hareket yok | Düşük |
 | A8 | **Dilim sepete uçar** | "Sepete ekle" | Küçük elmas dilim, karttan sepet ikonuna FLIP ile süzülür, ikon zıplar | Orta |
 | A9 | **Çay buharı** | Yorum başlığı | 3 sn döngülü SVG buhar çizgileri | Düşük |
 | A10 | **Yorum şeridi** | Yorumlar | `translateX` sonsuz kayma (`ui-ux.md` §6 kuralları) | Düşük |
 | A11 | **Video kartı** | V1/V2 | Yarısı ekrana gelince kendiliğinden bir kez oynar, son karede durur; bölüme dönülünce yeniden oynar. Sessiz, döngüsüz, **düğmesiz** (karar: 2026-12-20). Klipler 5 sn'den kısa | Orta |
 | A12 | **Asılı AÇIĞIZ/KAPALI tabelası** | Konum bölümü | Durum rozeti, hover'da hafif sallanma (`rotate` ±3°) | Düşük |
-| A13 | **Sayfa geçişi** | Kategori sayfalarına geçiş | `document.startViewTransition` (destek varsa), yoksa kısa fade | Düşük |
-| A14 | **Nasıl sipariş verilir** | 3 adım | Dilim ikonları sırayla dolar (`stroke-dashoffset`) | Düşük |
+| A13 | **Sayfa geçişi** | Site içi bütün bağlantılar | `document.startViewTransition` (`lib/page-transition.ts`), üst çubuk yerinde kalır. Destek yoksa olağan geçiş | Düşük |
+| A14 | **Nasıl sipariş verilir** | 3 adım | Adımlar kaydırınca sırayla belirir (A15 ile aynı) | Düşük |
+| A15 | **Bölüm girişi** | Bölüm başlıkları, adımlar, "İçeri buyurun" maddeleri | `.belir`: `animation-timeline: view()`, JS yok. Ürünlerde ve ilk ekranda kullanılmaz | Düşük |
+| A16 | **Pencere, sepet, menü, sorular** | Ürün penceresi, sepet, mobil menü, SSS | `@starting-style` ile açılış, `afterExit` ile kapanış | Düşük |
 
 ### 5.3 Örnek: dilim açılışı (A2)
 
@@ -162,7 +165,7 @@ Denge kuralı: kırmızı yalnızca eylem, fiyat ve bağlantıda. Seçili seçen
 
 | Durum | Davranış |
 |---|---|
-| `prefers-reduced-motion: reduce` | A1, A2, A3, A5, A6, A8, A9, A13 kapalı. Yorum şeridi yatay kaydırılabilir diziye döner, videolar poster karede durur |
+| `prefers-reduced-motion: reduce` | A1, A2, A3, A5, A6, A7, A8, A9, A13, A15, A16 kapalı. Yorum şeridi yatay kaydırılabilir diziye döner, videolar poster karede durur |
 | `Save-Data` açık veya yavaş bağlantı | Videolar yüklenmez, poster gösterilir |
 | 5 sn'den uzun otomatik hareket (A4, A10) | Görünür **Duraklat** düğmesi veya hareketi duraklatan ortak "Animasyonları durdur" anahtarı (footer'da) |
 | Odak | Animasyon odak halkasını gizlemez. Tüm etkileşimler klavyeyle de çalışır |

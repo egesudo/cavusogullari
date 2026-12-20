@@ -1,0 +1,88 @@
+# UI/UX ve Arayüz Denetimi
+
+**Tarih:** 20 Aralık 2026 · **İncelenen sürüm:** `c9204a7` · **Yöntem:** 7 sayfa, telefon (390 px) ve bilgisayar (1280 px) görüntüleri, tarayıcıda ölçüm, kod okuması
+
+## 1. Kısa sonuç
+
+Sitenin temeli sağlam: kimliği belli, hızlı, erişilebilir, sipariş akışı çalışıyor. Eksik olan cila ve birkaç kullanım kolaylığı. En büyük kazanç dört yerde: krem zemin, kategoriler arası geçiş, ürün görseline dokununca büyümesi ve durum değişimlerinin yumuşaması.
+
+## 2. Müşteri gözüyle
+
+| İyi | Sorun | Etkisi |
+|---|---|---|
+| İlk ekranda ne satıldığı, saat ve sipariş düğmesi belli | "Nasıl sipariş verilir?" telefonda yaklaşık 9 ekran aşağıda | İlk kez gelen, sürecin WhatsApp'ta bittiğini geç öğreniyor |
+| Fiyat, boy ve sepet aynı kartta | Bir kategoriden diğerine geçmek için geri dönmek gerekiyor | Pasta alan kişi ekleri görmeden çıkıyor |
+| Açık/kapalı bilgisi, yol tarifi ve telefon her sayfada | Ürün görseli küçük ve dokununca bir şey olmuyor | Pasta gözle seçilir, müşteri yakından bakamıyor |
+| Gerçek yorumlar, gerçek dükkân görüntüleri | Telefonda üçüncü pasta boyu alt satıra düşüyor | Kart gereksiz uzuyor |
+| Üye olmadan, ödeme bilgisi vermeden sipariş | Boy değişince fiyat fark edilmeden değişiyor | Müşteri fiyatın güncellendiğini görmeyebilir |
+
+## 3. Geliştirici gözüyle
+
+| Alan | Bulgu | Kanıt | Durum |
+|---|---|---|---|
+| Renk | Beyaz kart, neredeyse beyaz zeminde kayboluyor | Kart/zemin kontrastı 1,02 | Düzeltilmeli |
+| Renk | Kırmızı yalnızca eylem ve fiyat, yeşil düğme yalnızca WhatsApp | Kural tutarlı uygulanmış | Korunmalı |
+| Tipografi | Fraunces başlık, Figtree metin, akışkan H1 | Kademeler tutarlı | Korunmalı |
+| Boşluk | Bölüm aralıkları tek değişkenden geliyor | `--bosluk-bolum` | Korunmalı |
+| İkon | Aynı set farklı kalınlıkta görünüyor | Çizgi 1,17 ile 3,21 px arasında | Düzeltilmeli |
+| İkon | Üç simge yanlış okunuyor | Yol tarifi "gönder" uçağı, çay bardağı satranç taşı, pasta dilimi yazıcı gibi | Düzeltilmeli |
+| İkon | Dış bağlantıda iç bağlantı oku var | "Google'da tüm yorumlar" | Düzeltilmeli |
+| Etkileşim | Renk değişimleri bir anda oluyor | Ana sayfada 51 öğenin 39'unda geçiş yok | Düzeltilmeli |
+| Hareket | Pencere ve menü aniden açılıp kapanıyor, sayfa geçişi yok | Planlanan A7 ve A13 yapılmamış | Düzeltilmeli |
+| Erişilebilirlik | Klavye, odak, kontrast, hareket azaltma | Denetimler temiz | Korunmalı |
+| Uyum | 320–1280 px arası taşma yok | 6 genişlikte 6 sayfa | Korunmalı |
+| Hız | Yavaş 4G'de ana içerik yaklaşık 2 sn, düzen kayması 0 | Önceki ölçüm | Korunmalı |
+
+## 4. İsteklerin değerlendirmesi
+
+**Krem zemin: evet, ama yalnızca zeminde.** İlk tasarım kahve ve krem ağırlıklıydı ve markaya uymadığı için bırakıldı. Bu yüzden logo kırmızısı, yeşil ve granit siyahı aynen kaldı. Ürün kartları beyaz kalır: fotoğrafların zemini açık gri, krem kart üstünde kirli görünürler.
+
+**İkonlar: yeni paket değil, mevcut setin onarımı.** Hazır bir ikon kütüphanesi bağımlılık getirir ve çay bardağı, baklava gibi yerel simgeleri içermez.
+
+**Animasyon: daha çok değil, daha anlamlı.** Her hareket bir sebep-sonuç göstermeli. Kütüphane eklenmez, tarayıcının kendi özellikleri kullanılır. Desteklemeyen tarayıcıda içerik hareketsiz ama eksiksiz görünür.
+
+## 5. Önerilen İşler
+
+Değer, emek ve risk 1–5 arası puanlandı.
+
+| Sıra | İş | Değer | Emek | Risk | Karar |
+|---|---|---|---|---|---|
+| 1 | Krem zemin, sıcak gölge, kart ayrışması | 5 | 1 | 1 | Yapıldı |
+| 2 | Kategori sayfalarında kategori çubuğu | 5 | 1 | 1 | Yapıldı |
+| 3 | Ürün görseline dokununca ayrıntı, pencerede büyük görsel | 5 | 2 | 1 | Yapıldı |
+| 4 | Düğme, bağlantı, kart ve menüde yumuşak durum geçişi | 4 | 2 | 1 | Yapıldı |
+| 5 | "Nasıl sipariş verilir?" bölümünü öne alma | 4 | 1 | 1 | Yapıldı |
+| 6 | Sayfa, pencere ve sepet geçişleri (açılış ve kapanış) | 4 | 3 | 2 | Yapıldı |
+| 7 | İkonlarda eşit çizgi, üç simgenin yeniden çizimi, dış bağlantı simgesi | 4 | 2 | 1 | Yapıldı |
+| 8 | Boy seçicinin kısalması ("Kaç kişilik?" 4–6, 7–8, 10–12) | 3 | 1 | 1 | Yapıldı |
+| 9 | Fiyat değişince kısa vurgu | 3 | 1 | 1 | Yapıldı |
+| 10 | Bölüm başlıklarının kaydırınca belirmesi | 3 | 1 | 1 | Yapıldı |
+| 11 | Gerçek ürün fotoğrafları | 5 | 4 | 1 | İşletmeyi bekliyor |
+| 12 | Baklava sayfası | 5 | 2 | 1 | Çeşit ve fiyat bekleniyor |
+| 13 | Sepette şube seçimi | 3 | 2 | 2 | İşletmenin cevabı bekleniyor |
+
+## 6. Bilerek yapılmayanlar
+
+- **Animasyon kütüphanesi (GSAP, Motion):** 20–50 KB ek yük getirir, buradaki işlerin hepsi CSS ile yapılıyor.
+- **Katalogda kartların tek tek belirmesi:** alışveriş yapanı bekletir.
+- **Paralaks, özel imleç, kaydırmayı ele geçirme:** süs, ayrıca hareket hassasiyeti olanı rahatsız eder.
+- **Krem kartlar, kahverengi düğmeler:** marka renklerini zayıflatır.
+- **Karanlık mod:** talep yok, her rengin ikinci kez tasarlanmasını gerektirir.
+
+## 7. Uygulama sonrası ölçümler
+
+| Ölçüm | Önce | Sonra |
+|---|---|---|
+| Beyaz kart / zemin kontrastı | 1,02 | 1,08, ayrıca sıcak gölge |
+| Kırmızı metin / zemin kontrastı | 6,06 | 5,17 (sınır 4,5) |
+| Geçişi olmayan etkileşimli öğe, ana sayfa | 39 / 51 | 0 / 52 |
+| Geçişi olmayan etkileşimli öğe, Yaş Pasta | 32 / 44 | 0 / 58 |
+| İkon çizgi kalınlığı | 1,17–3,21 px | her boyda 1,75 px |
+| Ana içeriğin görünmesi, yavaş 4G, telefon (5 ölçümün ortancası) | 2,54 sn | 2,29 sn (fark ölçüm oynaması içinde) |
+| Düzen kayması | 0 | 0 |
+| Yeni bağımlılık | – | 0 |
+
+Uygulama sırasında çıkan ve düzeltilen iki sorun:
+
+- Büyük ürün görseli, telefonda "Sepete ekle" düğmesini ekranın altına itti. Fiyat ve düğme pencerenin altına sabitlendi.
+- Sepetin kapanış hareketi telefonda klavye odağını kaybettiriyordu. Odak artık içeriğe geçiyor.

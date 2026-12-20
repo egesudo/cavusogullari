@@ -22,11 +22,9 @@ function NavLinks() {
     <li key={to}>
       <NavLink
         to={to}
-        className={({ isActive }) =>
-          `flex min-h-12 items-center rounded-full px-4 font-semibold hover:bg-mermer-100 ${isActive ? 'underline decoration-kirmizi-600 decoration-3 underline-offset-8' : ''}`
-        }
+        className="flex min-h-12 items-center px-4 font-semibold"
       >
-        {label}
+        <span className="alt-cizgi py-1.5">{label}</span>
       </NavLink>
     </li>
   ))
@@ -68,7 +66,7 @@ export default function Header() {
         </Container>
       </div>
 
-      <header className="sticky top-0 z-40 bg-kutu-50">
+      <header className="ust-cubuk sticky top-0 z-40 bg-kutu-50">
         <Container className="flex items-center justify-between gap-3 py-2">
           <Link to="/" aria-label={`${business.name}, ana sayfa`} className="shrink-0 rounded-xl">
             <Logo />
@@ -99,14 +97,14 @@ export default function Header() {
               aria-controls="mobil-menu"
               aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
               onClick={() => setMenuOpen(!menuOpen)}
-              className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border-2 border-granit-700 lg:hidden"
+              className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full border-2 border-granit-700 hover:bg-mermer-100 lg:hidden"
             >
               <Icon name={menuOpen ? 'kapat' : 'menu'} />
             </button>
           </div>
         </Container>
 
-        <nav id="mobil-menu" aria-label="Mobil menü" hidden={!menuOpen} className="border-t border-mermer-100 pb-4 lg:hidden">
+        <nav id="mobil-menu" aria-label="Mobil menü" hidden={!menuOpen} className="menu-ac border-t border-mermer-300 pb-4 lg:hidden">
           <Container>
             <ul className="flex flex-col gap-1 pt-3 text-lg">
               <NavLinks />

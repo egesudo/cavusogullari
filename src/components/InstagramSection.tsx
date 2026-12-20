@@ -37,7 +37,7 @@ export default function InstagramSection() {
               </span>
             </p>
           </div>
-          <h2 id="instagram" className="mt-8 text-3xl font-semibold text-altin-300 sm:text-4xl">Tepsiler Instagram’da</h2>
+          <h2 id="instagram" className="belir mt-8 text-3xl font-semibold text-altin-300 sm:text-4xl">Tepsiler Instagram’da</h2>
           <p className="mt-4 max-w-prose text-lg">Baklava ve tatlı videolarımızı Instagram’da paylaşıyoruz. Takip edin, canınız çekince uğrayın.</p>
           <Button href={url} icon={<Icon name="instagram" />} className="mt-8">Instagram’da takip edin</Button>
         </div>
