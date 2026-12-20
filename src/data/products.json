@@ -10,8 +10,9 @@
       "short": "İçi akışkan çikolatalı, özel antep fıstıklı pasta.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-01",
-        "alt": "TODO: Antep Fıstıklı Çikolatalı Pasta (geçici görsel)"
+        "src": "urun-antep-fistikli-cikolatali-pasta",
+        "alt": "Yanları Antep fıstığı serpili, üstü çikolata yapraklı çikolatalı pasta",
+        "temporary": true
       },
       "featured": true,
       "available": true,
@@ -47,8 +48,9 @@
       "short": "Akışkan çikolata dolgulu, çilek ve muzlu özel pasta.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-05",
-        "alt": "TODO: Çilek Muz Çikolata (geçici görsel)"
+        "src": "urun-cilek-muz-cikolata",
+        "alt": "Üstü ve çevresi çilek ve muz dilimli çikolatalı pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -83,8 +85,9 @@
       "short": "Beyaz kreması, muz ve akışkan çikolata katıyla özel pasta.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-07",
-        "alt": "TODO: Beyaz İnci Pasta (geçici görsel)"
+        "src": "urun-beyaz-inci-pasta",
+        "alt": "Beyaz çikolata yapraklarıyla kaplı, kurdeleli Beyaz İnci pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -119,8 +122,9 @@
       "short": "Taze muz, frambuaz ve özel krema ile hazırlanır.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-08",
-        "alt": "TODO: Frambuaz Muz Vanilyalı Pasta (geçici görsel)"
+        "src": "urun-frambuaz-muz-vanilyali-pasta",
+        "alt": "Üstü frambuaz soslu ve muz dilimli, katları görünen vanilyalı pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -150,8 +154,9 @@
       "short": "Akışkan çikolata, orman meyveleri ve çilekle hazırlanır.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-06",
-        "alt": "TODO: Orman Meyveli Çikolatalı Pasta (geçici görsel)"
+        "src": "urun-orman-meyveli-cikolatali-pasta",
+        "alt": "Üstü ahududu, böğürtlen ve yaban mersinli çikolatalı pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -182,7 +187,8 @@
       "description": "",
       "image": {
         "src": "urun-cilekli-cikolata",
-        "alt": "TODO: Çilekli Çikolata (geçici görsel)"
+        "alt": "Fındık kırıklı, üstü çilekli ve bisküvili çikolatalı pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -207,8 +213,9 @@
       "short": "İçi akışkan çikolatalı, muz ve frambuazlı özel pasta.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-02",
-        "alt": "TODO: Antep Fıstıklı Frambuaz Muz Çikolatalı Pasta (geçici görsel)"
+        "src": "urun-antep-fistikli-frambuaz-muz-cikolatali-pasta",
+        "alt": "Üstü frambuaz, muz ve Antep fıstıklı çikolatalı pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -233,8 +240,9 @@
       "short": "Akışkan çikolata dolgusu ve yoğun fındık lezzetiyle hazırlanır.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-03",
-        "alt": "TODO: Fındık Çikolatalı Pasta (geçici görsel)"
+        "src": "urun-findik-cikolatali-pasta",
+        "alt": "Fındık parçalı, üstü çikolata plakalı pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -259,8 +267,9 @@
       "short": "Akışkan çikolata ve profiterol lezzetiyle hazırlanan özel pasta.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-04",
-        "alt": "TODO: Profiterollü Çikolatalı Pasta (geçici görsel)"
+        "src": "urun-profiterollu-cikolatali-pasta",
+        "alt": "Çikolata plakalarıyla çevrili, kurdeleli profiterollü pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -282,11 +291,12 @@
       "category": "yas-pasta",
       "group": "Yaş Pasta",
       "name": "Kuş Yuvası",
-      "short": "Akışkan fındık çikolatası ile hazırlanan özel kuş yuvası pasta.",
+      "short": "Akışkan fındık çikolatasıyla hazırlanan özel pasta.",
       "description": "",
       "image": {
-        "src": "urun-yas-pasta-09",
-        "alt": "TODO: Kuş Yuvası (geçici görsel)"
+        "src": "urun-kus-yuvasi",
+        "alt": "Kuş yuvası gibi sıkılmış çikolata kremalı, ortası beyaz draje süslü pasta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -303,16 +313,17 @@
       }
     },
     {
-      "id": "karisik-kuru-pasta-tatli-tuzlu",
-      "slug": "karisik-kuru-pasta-tatli-tuzlu",
+      "id": "karisik-kuru-pasta",
+      "slug": "karisik-kuru-pasta",
       "category": "kuru-pasta",
       "group": "Kuru Pasta",
       "name": "Karışık Kuru Pasta (Tatlı & Tuzlu)",
-      "short": "Karışık tatlı tuzlu çeşitler.",
+      "short": "Tatlı ve tuzlu kuru pastalar bir arada.",
       "description": "",
       "image": {
         "src": "urun-karisik-kuru-pasta",
-        "alt": "TODO: Karışık Kuru Pasta (Tatlı & Tuzlu) (geçici görsel)"
+        "alt": "Tabakta çikolatalı ve sade karışık kuru pastalar",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -333,11 +344,12 @@
       "category": "kuru-pasta",
       "group": "Kuru Pasta",
       "name": "Tuzlu Kuru Pasta",
-      "short": "Günlük taze karışık tuzlu lezzetler.",
+      "short": "Günlük taze, karışık tuzlu çeşitler.",
       "description": "",
       "image": {
         "src": "urun-tuzlu-kuru-pasta",
-        "alt": "TODO: Tuzlu Kuru Pasta (geçici görsel)"
+        "alt": "Tabakta susamlı ve çörek otlu tuzlu kuru pastalar",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -358,11 +370,12 @@
       "category": "kuru-pasta",
       "group": "Kuru Pasta",
       "name": "Tatlı Kuru Pasta",
-      "short": "Tatlı çeşit çeşit karışık lezzetler.",
+      "short": "Çikolatalı ve marmelatlı tatlı çeşitler.",
       "description": "",
       "image": {
-        "src": "urun-kuru-pasta-01",
-        "alt": "TODO: Tatlı Kuru Pasta (geçici görsel)"
+        "src": "urun-tatli-kuru-pasta",
+        "alt": "Çikolata kaplı ve ortası marmelatlı tatlı kuru pastalar",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -383,11 +396,12 @@
       "category": "kuru-pasta",
       "group": "Kuru Pasta",
       "name": "Un Kurabiyesi",
-      "short": "Karışık un kurabiyesi çeşitleri.",
+      "short": "Pudra şekerli, ağızda dağılan un kurabiyesi.",
       "description": "",
       "image": {
-        "src": "urun-kuru-pasta-04",
-        "alt": "TODO: Un Kurabiyesi (geçici görsel)"
+        "src": "urun-un-kurabiyesi",
+        "alt": "Pudra şekerli un kurabiyeleri",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -408,11 +422,12 @@
       "category": "sutlu-tatlilar",
       "group": "Sütlü Tatlılar",
       "name": "Karamelli Trileçe",
-      "short": "Karamelli, sütlü enfes lezzet.",
+      "short": "Süte doymuş yumuşak kek, üstünde karamel sos.",
       "description": "",
       "image": {
-        "src": "urun-sutlu-tatlilar-01",
-        "alt": "TODO: Karamelli Trileçe (geçici görsel)"
+        "src": "urun-karamelli-trilece",
+        "alt": "Beyaz tabakta karamel soslu trileçe dilimi",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -428,11 +443,12 @@
       "category": "sutlu-tatlilar",
       "group": "Sütlü Tatlılar",
       "name": "Frambuazlı Trileçe",
-      "short": "Frambuazlı, sütlü enfes lezzet.",
+      "short": "Süte doymuş yumuşak kek, üstünde frambuaz sos.",
       "description": "",
       "image": {
-        "src": "urun-sutlu-tatlilar-02",
-        "alt": "TODO: Frambuazlı Trileçe (geçici görsel)"
+        "src": "urun-frambuazli-trilece",
+        "alt": "Beyaz tabakta frambuaz soslu trileçe dilimi",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -448,11 +464,12 @@
       "category": "sutlu-tatlilar",
       "group": "Sütlü Tatlılar",
       "name": "Kazandibi",
-      "short": "",
+      "short": "Altı karamelize, kıvamlı sütlü tatlı.",
       "description": "",
       "image": {
-        "src": "urun-sutlu-tatlilar-03",
-        "alt": "TODO: Kazandibi (geçici görsel)"
+        "src": "urun-kazandibi",
+        "alt": "Üstü karamelize kazandibi, şeffaf kapta",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -468,11 +485,12 @@
       "category": "sutlu-tatlilar",
       "group": "Sütlü Tatlılar",
       "name": "Güveç Sütlaç",
-      "short": "",
+      "short": "Güveçte fırınlanmış, üstü kızarmış sütlaç.",
       "description": "",
       "image": {
-        "src": "urun-sutlu-tatlilar-04",
-        "alt": "TODO: Güveç Sütlaç (geçici görsel)"
+        "src": "urun-guvec-sutlac",
+        "alt": "Toprak güveçte üstü kızarmış fırın sütlaç",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -488,11 +506,12 @@
       "category": "tatlilar-ekler",
       "group": "Soğuk Lezzetler",
       "name": "Soğuk Baklava",
-      "short": "Bol sütlü ve antep fıstığıyla hafif, serinleten eşsiz lezzet.",
+      "short": "Bol sütlü, Antep fıstıklı, hafif ve serin.",
       "description": "",
       "image": {
-        "src": "urun-soguk-lezzetler-01",
-        "alt": "TODO: Soğuk Baklava (geçici görsel)"
+        "src": "urun-soguk-baklava",
+        "alt": "Mermer tabakta üstü Antep fıstıklı soğuk baklava",
+        "temporary": true
       },
       "featured": true,
       "available": true,
@@ -514,11 +533,12 @@
       "category": "tatlilar-ekler",
       "group": "Soğuk Lezzetler",
       "name": "Soğuk Kadayıf",
-      "short": "Bol fıstıklı, sütlü, hafif ve soğuk lezzetiyle tatlı keyfi.",
+      "short": "Bol fıstıklı, sütlü, hafif ve serin.",
       "description": "",
       "image": {
         "src": "urun-soguk-kadayif",
-        "alt": "TODO: Soğuk Kadayıf (geçici görsel)"
+        "alt": "Mermer tabakta üstü Antep fıstığı kaplı soğuk kadayıf",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -542,8 +562,9 @@
       "short": "Çikolatalı, çilekli, frambuazlı, vanilyalı, lotuslu ve orman meyveli ekler.",
       "description": "",
       "image": {
-        "src": "urun-ekler-01",
-        "alt": "TODO: Karışık Ekler (geçici görsel)"
+        "src": "urun-karisik-ekler",
+        "alt": "Kutuda 12 adet karışık ekler",
+        "temporary": true
       },
       "featured": true,
       "available": true,
@@ -554,7 +575,31 @@
         "refGrams": 500,
         "refPrice": 800,
         "grams": [
-          500,
+          500
+        ]
+      }
+    },
+    {
+      "id": "aile-boyu-karisik-ekler",
+      "slug": "aile-boyu-karisik-ekler",
+      "category": "tatlilar-ekler",
+      "group": "Ekler",
+      "name": "Aile Boyu Karışık Ekler",
+      "short": "Karışık ekler, 1 kg’lık büyük kutuda.",
+      "description": "",
+      "image": {
+        "src": "urun-aile-boyu-karisik-ekler",
+        "alt": "Büyük kutuda çikolatalı, pembe ve beyaz glazürlü karışık ekler",
+        "temporary": true
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 1000,
+        "refPrice": 1600,
+        "grams": [
           1000
         ]
       }
@@ -565,11 +610,12 @@
       "category": "tatlilar-ekler",
       "group": "Ekler",
       "name": "Çikolatalı Ekler",
-      "short": "Gerçek çikolata, özel dolgu krema ve günlük üretim.",
+      "short": "Gerçek çikolata ve özel dolgu kremayla, günlük üretim.",
       "description": "",
       "image": {
-        "src": "urun-ekler-02",
-        "alt": "TODO: Çikolatalı Ekler (geçici görsel)"
+        "src": "urun-cikolatali-ekler",
+        "alt": "Kutuda 12 adet çikolata kaplı ekler",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -593,8 +639,9 @@
       "short": "Orman meyveli sos ve özel krema ile hazırlanır.",
       "description": "",
       "image": {
-        "src": "urun-ekler-03",
-        "alt": "TODO: Orman Meyveli Ekler (geçici görsel)"
+        "src": "urun-orman-meyveli-ekler",
+        "alt": "Kutuda üstü orman meyveli ekler",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -618,8 +665,9 @@
       "short": "Frambuaz sosu ve özel krema ile hazırlanır.",
       "description": "",
       "image": {
-        "src": "urun-ekler-04",
-        "alt": "TODO: Frambuazlı Ekler (geçici görsel)"
+        "src": "urun-frambuazli-ekler",
+        "alt": "Kutuda kırmızı frambuaz glazürlü ekler",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -643,8 +691,9 @@
       "short": "Lotus kreması ve özel sos ile hazırlanır.",
       "description": "",
       "image": {
-        "src": "urun-ekler-05",
-        "alt": "TODO: Lotuslu Ekler (geçici görsel)"
+        "src": "urun-lotuslu-ekler",
+        "alt": "Kutuda lotus kremalı ekler",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -668,8 +717,9 @@
       "short": "Yoğun vanilya kremalı.",
       "description": "",
       "image": {
-        "src": "urun-ekler-06",
-        "alt": "TODO: Vanilyalı Ekler (geçici görsel)"
+        "src": "urun-vanilyali-ekler",
+        "alt": "Kutuda vanilya kremalı beyaz ekler",
+        "temporary": true
       },
       "available": true,
       "allergens": [],
@@ -689,12 +739,13 @@
       "slug": "ibiza-tatli",
       "category": "tatlilar-ekler",
       "group": "İbiza Tatlı",
-      "name": "İbiza Tatlı",
-      "short": "",
+      "name": "Muzlu İbiza",
+      "short": "Muzlu, çikolatalı rulo tatlı.",
       "description": "",
       "image": {
-        "src": "urun-ekler-07",
-        "alt": "TODO: İbiza Tatlı (geçici görsel)"
+        "src": "urun-ibiza-tatli",
+        "alt": "Kutuda üstü muz dilimli çikolatalı ibiza tatlısı",
+        "temporary": true
       },
       "available": true,
       "allergens": [],

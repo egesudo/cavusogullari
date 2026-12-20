@@ -217,7 +217,7 @@ HTML'de `mp4` kaynağı, `muted playsinline loop` ve `poster` verilir.
 - Ürün panosu (P1) satır/sütun ızgarasıyla **26 kareye** kesilir: 1. satır 8 ekler kutusu, 2. satır 9 yaş pasta, 3. satır 9 kuru pasta ve sütlü/soğuk tatlı. Kare adları `urun-ekler-01.webp` biçimindedir. Gerçek fotoğraflar gelince adlar korunur, içerik değişir.
 - Her kare AVIF/WebP, 480/800/1200 px `srcset`.
 - EXIF/GPS silinir (`security.md` §7).
-- Yer tutucu görsellerin `alt` metni "TODO" ile başlar. Yayın kapısında TODO kalmamalı.
+- Yer tutucu görseller `products.json`'da `image.temporary: true` ile işaretlenir, alt metinleri görseli anlatır. Yayın kapısında işaret kalmamalı ya da "temsilidir" notu onaylanmalı.
 
 ## 9. Gerçek çekim listesi (yayından önce)
 

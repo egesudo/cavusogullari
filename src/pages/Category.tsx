@@ -1,20 +1,24 @@
+import { Link } from 'react-router-dom'
 import Button from '../components/Button'
 import Container from '../components/Container'
 import PageHeader from '../components/PageHeader'
 import ProductCard from '../components/ProductCard'
 import WhatsAppIcon from '../components/WhatsAppIcon'
-import { groupsOf, pricesUpdatedAt, productsIn } from '../data'
+import { groupsOf, photoNote, pricesUpdatedAt, productsIn } from '../data'
 import type { CategoryInfo } from '../data/types'
 import { allergenNote } from '../lib/allergens'
 import { formatMonth } from '../lib/format'
+import { formatPrice, optionsOf } from '../lib/pricing'
 import { buildAskLink } from '../lib/whatsapp'
 
 export default function Category({ category: c }: { category: CategoryInfo }) {
-  const groups = groupsOf(productsIn(c.slug))
+  const items = productsIn(c.slug)
+  const groups = groupsOf(items)
+  const lowest = Math.min(...items.flatMap((p) => optionsOf(p.pricing).map((o) => o.price)))
   return (
     <>
       <PageHeader title={c.name} trail={[{ to: '/lezzetlerimiz', label: 'Lezzetlerimiz' }]}>
-        <p>{c.intro}</p>
+        <p>{c.intro} {items.length} çeşit arasından seçebilirsiniz, en düşük fiyat {formatPrice(lowest)}.</p>
       </PageHeader>
       <Container className="space-y-14 py-12">
         {groups.map(([group, items]) => (
@@ -30,6 +34,8 @@ export default function Category({ category: c }: { category: CategoryInfo }) {
         <div className="max-w-prose space-y-4">
           <p>Fiyatlar KDV dahildir. Son güncelleme: {formatMonth(pricesUpdatedAt)}</p>
           <p>{allergenNote}</p>
+          {photoNote && <p>{photoNote}</p>}
+          <p><Link to="/siparis-bilgilendirme" className="inline-flex min-h-11 items-center font-semibold text-kakao-700 underline underline-offset-4">Sipariş ve teslim bilgileri</Link></p>
           <Button variant="ikincil" href={buildAskLink(c.name.toLocaleLowerCase('tr'))} icon={<WhatsAppIcon />}>
             Aradığınızı bulamadınız mı? Sorun
           </Button>

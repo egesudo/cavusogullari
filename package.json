@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "media": "node scripts/media.mjs",
-    "video": "node scripts/video.mjs"
+    "video": "node scripts/video.mjs",
+    "share": "node scripts/share.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

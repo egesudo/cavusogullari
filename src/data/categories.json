@@ -2,8 +2,8 @@
   {
     "slug": "yas-pasta",
     "name": "Yaş Pasta",
-    "image": "urun-yas-pasta-05",
-    "imageAlt": "TODO: Yaş pasta (geçici görsel)",
+    "image": "urun-cilek-muz-cikolata",
+    "imageAlt": "Üstü ve çevresi çilek ve muz dilimli çikolatalı pasta",
     "teaser": "4–6 kişilikten 10–12 kişiliğe üç boy.",
     "intro": "Yaş pastalarımız 4–6, 7–8 ve 10–12 kişilik boylarda hazırlanır. Pastanızın üzerine yazı isteyebilirsiniz.",
     "title": "Halkalı Yaş Pasta Çeşitleri ve Fiyatları, Çavuşoğulları",
@@ -12,8 +12,8 @@
   {
     "slug": "kuru-pasta",
     "name": "Kuru Pasta",
-    "image": "urun-kuru-pasta-03",
-    "imageAlt": "TODO: Kuru pasta tabağı (geçici görsel)",
+    "image": "urun-tatli-kuru-pasta",
+    "imageAlt": "Çikolata kaplı ve ortası marmelatlı tatlı kuru pastalar",
     "teaser": "Çayın yanına, 500 g ve 1 kg.",
     "intro": "Kuru pastalarımızı 500 g veya 1 kg olarak sipariş edebilirsiniz.",
     "title": "Kuru Pasta Çeşitleri, Çavuşoğulları Pastahanesi Halkalı",
@@ -22,8 +22,8 @@
   {
     "slug": "sutlu-tatlilar",
     "name": "Sütlü Tatlılar",
-    "image": "urun-sutlu-tatlilar-04",
-    "imageAlt": "TODO: Sütlü tatlı (geçici görsel)",
+    "image": "urun-guvec-sutlac",
+    "imageAlt": "Toprak güveçte üstü kızarmış fırın sütlaç",
     "teaser": "Sofranın hafif kapanışı.",
     "intro": "Sütlü tatlılarımız adetle satılır, dilediğiniz kadarını sepete ekleyebilirsiniz.",
     "title": "Sütlü Tatlılar ve Fiyatları, Çavuşoğulları Halkalı",
@@ -32,8 +32,8 @@
   {
     "slug": "tatlilar-ekler",
     "name": "Tatlılar & Ekler",
-    "image": "urun-ekler-03",
-    "imageAlt": "TODO: Ekler kutusu (geçici görsel)",
+    "image": "urun-orman-meyveli-ekler",
+    "imageAlt": "Kutuda üstü orman meyveli ekler",
     "teaser": "Soğuk baklava, ekler ve ibiza.",
     "intro": "Soğuk baklavanın da yer aldığı soğuk lezzetler, ekler ve ibiza tatlı. Hepsi 500 g veya 1 kg olarak sipariş edilebilir.",
     "title": "Soğuk Baklava, Ekler ve Tatlılar, Çavuşoğulları",

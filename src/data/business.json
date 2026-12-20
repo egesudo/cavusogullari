@@ -1,5 +1,7 @@
 {
   "name": "Çavuşoğulları Pastahanesi",
+  "siteUrl": "TODO",
+  "updatedAt": "2026-12-20",
   "schemaType": "Bakery",
   "brand": { "subtitle": "Gaziantepli", "sign": "Gaziantepli Çavuşoğulları" },
   "address": {

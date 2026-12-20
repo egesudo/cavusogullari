@@ -75,21 +75,21 @@ Ana sayfada, `business.json`'dan **otomatik üretilir** (elle kopyalanmaz):
 | `hasMenu` | Katalog sayfasına işaret eder |
 | `sameAs` | Aynı işletmenin diğer resmî profilleri. Entity eşleştirmesi için |
 
-Ek şemalar: kategori sayfalarında `BreadcrumbList`, SSS'te `FAQPage` (zengin sonuç garantisi yok, GEO için içerik değeri var). Ürün fiyatı işaretlemesi (`Offer`) ancak fiyatlar JSON'dan otomatik ve güncel basılıyorsa eklenir.
+Ek şemalar: kategori sayfalarında `BreadcrumbList`, SSS'te `FAQPage` (zengin sonuç garantisi yok, GEO için içerik değeri var). Menü ve kategori sayfalarında `Menu` → `MenuItem` → `Offer` vardır, fiyatlar `products.json`'dan otomatik basılır (`src/lib/schema.ts`).
 
 **Eklenmeyecek:** `AggregateRating` / `Review`. İşletmenin kendi sitesindeki puan işaretlemesi faydalı sonuç vermez ve yönerge riski taşır. Puan sayfada görsel olarak, Google bağlantısıyla gösterilir.
 
 ## 4. Teknik SEO kontrol listesi
 
-- [ ] Statik prerender: sayfa kaynağında (View Source) ürün adları, fiyatlar, adres görünüyor
-- [ ] `sitemap.xml` build'de otomatik, `lastmod` dolu. `robots.txt` sitemap'i gösteriyor
+- [x] Statik prerender: sayfa kaynağında (View Source) ürün adları, fiyatlar, adres görünüyor
+- [x] `sitemap.xml` build'de otomatik (alan adı girilince üretilir), `lastmod` dolu. `robots.txt` sitemap'i gösteriyor
 - [ ] Tek alan adı biçimi (www veya çıplak), diğeri 301 ile yönlenir. HTTPS zorunlu
 - [ ] Gerçek 404 durum kodu, kırık iç bağlantı yok
-- [ ] `<html lang="tr">`. TR dışı dil yok, `hreflang` gerekmez
-- [ ] Open Graph + Twitter kartı (1200×630), favicon seti
-- [ ] Görseller: AVIF/WebP, `width`/`height` yazılı, hero `fetchpriority="high"`, alttakiler `loading="lazy"`
-- [ ] Dosya adı anlamlı: `soguk-baklava-halkali.webp`. `alt` Türkçe ve açıklayıcı
-- [ ] İç bağlantı: kategori ↔ ürünler ↔ sipariş bilgilendirme ↔ iletişim
+- [x] `<html lang="tr">`. TR dışı dil yok, `hreflang` gerekmez
+- [x] Open Graph + Twitter kartı (1200×630), favicon seti (`npm run share`)
+- [x] Görseller: AVIF/WebP, `width`/`height` yazılı, hero `fetchpriority="high"`, alttakiler `loading="lazy"`
+- [x] Dosya adı anlamlı: `urun-soguk-baklava-….webp`. `alt` Türkçe ve açıklayıcı
+- [x] İç bağlantı: kategori ↔ ürünler ↔ sipariş bilgilendirme ↔ iletişim
 - [ ] Core Web Vitals bütçesi (`mimari.md` §8) mobilde sağlanıyor
 
 ## 5. Yerel SEO

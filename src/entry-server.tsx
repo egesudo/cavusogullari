@@ -2,11 +2,11 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
-import { notFoundPage, pages } from './pages'
+import { siteUrl } from './data'
+import { headTags, robots, sitemap } from './lib/head'
+import { notFoundPage, pages, trailOf } from './pages'
 
-export const routes = [...pages, notFoundPage].map(({ path, title, description }) => ({ path, title, description }))
-
-export const render = (path: string) =>
+const render = (path: string) =>
   renderToString(
     <StrictMode>
       <StaticRouter location={path}>
@@ -14,3 +14,10 @@ export const render = (path: string) =>
       </StaticRouter>
     </StrictMode>,
   )
+
+/** Derlemede yazılacak sayfalar ve dosyalar. base: "https://alanadi.com" ya da undefined */
+export const build = (base = siteUrl) => ({
+  base,
+  pages: [...pages, notFoundPage].map((p) => ({ path: p.path, head: headTags(p, trailOf(p), base), body: render(p.path) })),
+  files: { 'robots.txt': robots(base), ...(base && { 'sitemap.xml': sitemap(pages, base) }) },
+})

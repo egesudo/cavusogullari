@@ -1,8 +1,8 @@
 // Ham görselleri (image-video/) siteye hazırlar: keser, AVIF/WebP üretir, EXIF/GPS siler.
 // Kullanım: npm run media
-// Gerçek fotoğraf gelince: aynı adla image-video/urun/ içine koy (örn. urun-ekler-01.jpg), komutu yeniden çalıştır.
+// Gerçek fotoğraf gelince: ürün kimliğiyle image-video/urun/ içine koy (örn. soguk-baklava.jpg), komutu yeniden çalıştır.
 import { existsSync } from 'node:fs'
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { dirname, join, parse } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
@@ -15,18 +15,22 @@ const WIDTHS = [480, 800, 1200]
 // Ürün panosu (P1, yapay zekâ üretimi, geçici): satırların y aralığı ve karelerin x aralıkları
 const BOARD = 'Gemini_Generated_Image_ukigubukigubukig.jpg'
 const columns = [[12, 375], [391, 748], [764, 1115], [1130, 1481], [1495, 1846], [1862, 2212], [2227, 2562], [2577, 2910], [2925, 3276]]
-const numbered = (name, n) => Array.from({ length: n }, (_, i) => `${name}-${String(i + 1).padStart(2, '0')}`)
 const rows = [
   {
     y: [4, 402],
     x: [[9, 407], [421, 816], [830, 1232], [1247, 1653], [1670, 2075], [2093, 2497], [2511, 2878], [2895, 3276]],
-    names: numbered('urun-ekler', 8),
+    ids: ['karisik-ekler', 'cikolatali-ekler', 'orman-meyveli-ekler', 'frambuazli-ekler', 'lotuslu-ekler', 'vanilyali-ekler', 'ibiza-tatli', 'aile-boyu-karisik-ekler'],
   },
-  { y: [429, 822], x: columns, names: numbered('urun-yas-pasta', 9) },
+  {
+    y: [429, 822],
+    x: columns,
+    ids: ['antep-fistikli-cikolatali-pasta', 'antep-fistikli-frambuaz-muz-cikolatali-pasta', 'findik-cikolatali-pasta', 'profiterollu-cikolatali-pasta', 'cilek-muz-cikolata', 'orman-meyveli-cikolatali-pasta', 'beyaz-inci-pasta', 'frambuaz-muz-vanilyali-pasta', 'kus-yuvasi'],
+  },
   {
     y: [853, 1225],
     x: columns,
-    names: [...numbered('urun-kuru-pasta', 4), 'urun-soguk-lezzetler-01', ...numbered('urun-sutlu-tatlilar', 4)],
+    // 2. karede "tuzlu" yazıyor ama görselde tatlı çeşitler var: kullanılmaz
+    ids: ['karisik-kuru-pasta', null, 'tatli-kuru-pasta', 'un-kurabiyesi', 'soguk-baklava', 'karamelli-trilece', 'frambuazli-trilece', 'kazandibi', 'guvec-sutlac'],
   },
 ]
 
@@ -55,20 +59,18 @@ await mkdir(out, { recursive: true })
 for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
 const jobs = []
 
-// 1) Panodan 4:5 kareler
-for (const { y, x, names } of rows) {
-  const height = y[1] - y[0]
-  const width = Math.round(height * 0.8)
-  names.forEach((name, i) => {
-    const left = Math.round((x[i][0] + x[i][1] - width) / 2)
-    jobs.push([name, () => sharp(join(raw, BOARD)).extract({ left, top: y[0], width, height })])
+// 1) Panodan kareler: yuvarlatılmış köşeler için 4 px içeriden
+for (const { y, x, ids } of rows) {
+  ids.forEach((id, i) => {
+    if (!id) return
+    const area = { left: x[i][0] + 4, top: y[0] + 4, width: x[i][1] - x[i][0] - 8, height: y[1] - y[0] - 8 }
+    jobs.push([`urun-${id}`, () => sharp(join(raw, BOARD)).extract(area)])
   })
 }
 
 // Panoda karesi olmayan çeşitler: işletmenin sipariş listesinin ekran görüntüsünden (küçük, geçici)
 const LISTING = [
   ['urun-cilekli-cikolata', '162823', 596, 445],
-  ['urun-karisik-kuru-pasta', '162920', 26, 76],
   ['urun-tuzlu-kuru-pasta', '162920', 583, 76],
   ['urun-soguk-kadayif', '162924', 44, 82],
 ]
@@ -87,19 +89,24 @@ for (const file of existsSync(stills) ? await readdir(stills) : []) {
   jobs.push([parse(file).name, () => sharp(join(stills, file))])
 }
 
-// 4) Gerçek ürün fotoğrafları: aynı adlı geçici karenin yerine geçer
+// 4) Gerçek ürün fotoğrafları: ürünün geçici karesinin yerine geçer. 600 px'ten küçük dosya panodaki kareden iyi değildir, atlanır.
+const { products } = JSON.parse(await readFile(join(root, 'src', 'data', 'products.json'), 'utf8'))
 const real = join(raw, 'urun')
+const skipped = []
 for (const file of existsSync(real) ? await readdir(real) : []) {
-  const { name } = parse(file)
-  if (!name.startsWith('urun-')) {
-    console.warn(`Atlandı (ad urun-… ile başlamalı): ${file}`)
+  const id = parse(file).name.replace(/^urun-/, '')
+  const { width = 0, height = 0 } = await sharp(join(real, file)).metadata()
+  if (!products.some((p) => p.id === id) || Math.min(width, height) < 600) {
+    skipped.push(file)
     continue
   }
+  const name = `urun-${id}`
   const job = [name, () => sharp(join(real, file)).rotate().resize(1200, 1500, { fit: 'cover', withoutEnlargement: true })]
   const i = jobs.findIndex(([n]) => n === name)
   if (i >= 0) jobs[i] = job
   else jobs.push(job)
 }
+if (skipped.length) console.warn(`urun/ içinde atlanan ${skipped.length} dosya (600 px'ten küçük veya adı ürün kimliği değil): ${skipped.join(', ')}`)
 
 await Promise.all(jobs.map(([name, image]) => write(name, image().toColourspace('srgb').png())))
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)))

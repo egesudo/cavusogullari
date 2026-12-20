@@ -17,7 +17,8 @@ export interface Product {
   short: string
   description: string
   /** src: media.json içindeki ad. Listede yoksa Picture yer tutucu gösterir. */
-  image: { src: string; alt: string }
+  /** temporary: yapay zekâ üretimi ya da geçici kare. Biri bile varsa sitede "temsilidir" notu çıkar. */
+  image: { src: string; alt: string; temporary?: boolean }
   featured?: boolean
   available: boolean
   allergens: Allergen[]

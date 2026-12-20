@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { addTo, addToCart, clearCart, countOf, keyOf, parseCart, removeLine, undoRemove, useCart, type Line } from './cart'
 import { pickupError, today } from './pickup'
 
-const ekler: Line = { id: 'karisik-ekler', grams: 500, qty: 1 }
+const ekler: Line = { id: 'cikolatali-ekler', grams: 500, qty: 1 }
 const pasta: Line = { id: 'kus-yuvasi', size: '10–12 kişilik', qty: 1, inscription: 'Işıl' }
 
 describe('sepet', () => {

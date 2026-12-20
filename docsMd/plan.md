@@ -46,7 +46,7 @@
 | # | Seviye | Soru / eksik | Kimden |
 |---|---|---|---|
 | 1 | ✅ | **Çözüldü:** resmî ad "Çavuşoğulları Pastahanesi" (tabela ve vergi levhası yazımı yayından önce aynı mı diye bakılır) | Kullanıcı |
-| 2 | 🟡 | **Çeşit adları ve kısa tanımlar alındı (27 çeşit).** Sütlü tatlılar adetle satılır (2026-12-20). Eksik: alerjen bilgisi, 7–8 kişilik pastalardan 2 ve Ekler-İbiza'dan 2 çeşit (ekran görüntüsünde görünmüyor), Kazandibi, Güveç Sütlaç ve İbiza tanımları | İşletme |
+| 2 | 🟡 | **Çeşit adları ve kısa tanımlar alındı (28 çeşit).** Sütlü tatlılar adetle satılır (2026-12-20). Aile Boyu Karışık Ekler ve Muzlu İbiza eklendi. Eksik: alerjen bilgisi, 7–8 kişilik pastalardan 2'sinin adı | İşletme |
 | 3 | ✅ | **Çözüldü:** yaş pasta 4–6 kişilik 1.450 ₺, 7–8 kişilik 1.800 ₺, 10–12 kişilik 2.000 ₺ | Kullanıcı |
 | 4 | 🟢 | **Geçici çözüm:** sipariş 0542 327 34 27'ye gider. Yayından önce numara WhatsApp Business'a geçirilir (karşılama ve meşgul saat mesajı) | İşletme |
 | 5 | 🟢 | **Şimdilik yalnızca gel-al.** Kurye eklenirse: bölge, ücret, minimum tutar, `delivery.courier` bayrağı açılır | İşletme |
@@ -108,7 +108,7 @@ Her faz `insa.md` içinde kabul kriteriyle tanımlıdır.
 | Ağır görsel/animasyon hızı düşürür | Hız bütçesi, V1'de ağır efekt yok |
 | Eksik ürün verisi inşayı yavaşlatır | Ürün tablosunu Faz 2'den önce al, bekleyen ürünler `available: false` |
 | Numara henüz WhatsApp Business değil | Yayından önce Business'a geçiş. O zamana kadar akış aynı numarayla test edilir |
-| Yapay zekâ üretimi görseller yayında kalır, gerçek ürünü yansıtmaz | Alt metni "TODO", yayın kapısında taranır. Yer tutucu kalmamalı veya onaylı "temsilidir" notu olmalı |
+| Yapay zekâ üretimi görseller yayında kalır, gerçek ürünü yansıtmaz | `products.json`'da `image.temporary: true`, varken sitede "temsilidir" notu çıkar. Yer tutucu kalmamalı veya onaylı "temsilidir" notu olmalı |
 
 ## 7. Tamamlanma ölçütü (Definition of Done)
 
@@ -118,6 +118,6 @@ Her faz `insa.md` içinde kabul kriteriyle tanımlıdır.
 - [ ] Sayfa kaynağında içerik görünüyor (prerender)
 - [ ] `security.md` §9 kapısı geçildi
 - [ ] Tüm bilgiler `business.json` ile PDF'e uyuyor (adres, telefon, saat, puan)
-- [ ] Yapay zekâ üretimi yer tutucu görsel/video kalmadı (alt metinde "TODO" yok) ya da işletme onaylı "görseller temsilidir" notu eklendi
+- [ ] Yapay zekâ üretimi yer tutucu görsel/video kalmadı (`products.json`'da `temporary` yok) ya da işletme onaylı "görseller temsilidir" notu eklendi
 - [ ] Hareket azaltma açıkken site eksiksiz çalışıyor (`tasarim-yonu.md` §5.4)
 - [ ] İşletme son hali onayladı

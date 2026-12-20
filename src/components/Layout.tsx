@@ -26,6 +26,8 @@ export default function Layout({ children }: { children: ReactNode }) {
     const page = pageFor(pathname)
     document.title = page.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) canonical.href = new URL(page.path, canonical.href).href
     window.scrollTo(0, 0)
     main.current?.focus({ preventScroll: true })
   }, [pathname])

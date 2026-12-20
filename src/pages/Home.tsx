@@ -12,7 +12,7 @@ import ReviewMarquee from '../components/ReviewMarquee'
 import SyrupDrip from '../components/SyrupDrip'
 import VideoCard from '../components/VideoCard'
 import WhatsAppIcon from '../components/WhatsAppIcon'
-import { business, categories, products } from '../data'
+import { business, categories, photoNote, products } from '../data'
 import { formatMonth } from '../lib/format'
 import { addressLine, directionsUrl } from '../lib/maps'
 import { hoursText } from '../lib/open-status'
@@ -77,6 +77,7 @@ export default function Home() {
               <li key={p.id}><ProductCard product={p} /></li>
             ))}
           </ul>
+          {photoNote && <p className="mt-6 text-sm">{photoNote}</p>}
         </Container>
       </section>
 

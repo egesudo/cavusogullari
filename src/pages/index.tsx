@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
-import { business, publishedCategories } from '../data'
+import { business, pricesUpdatedAt, publishedCategories } from '../data'
 import { hoursText } from '../lib/open-status'
+import { faqPage, menu } from '../lib/schema'
 import About from './About'
 import Category from './Category'
 import Contact from './Contact'
@@ -12,8 +13,18 @@ import Privacy from './Privacy'
 
 export interface Page {
   path: string
+  /** Kısa ad: gezinti izi ve paylaşım görselinin alt metni */
+  name: string
   title: string
   description: string
+  /** İçeriğin son değiştiği gün (sitemap ve şema) */
+  updated: string
+  /** public/og/<og>.jpg, yoksa ana.jpg */
+  og?: string
+  /** Arama motorlarına kapalı */
+  noindex?: boolean
+  /** Sayfaya özel yapılandırılmış veri */
+  schema?: (base: string) => Record<string, unknown>[]
   element: ReactNode
 }
 
@@ -21,42 +32,60 @@ export interface Page {
 export const pages: Page[] = [
   {
     path: '/',
+    name: 'Ana sayfa',
+    updated: pricesUpdatedAt,
+    schema: () => [faqPage()],
     title: `${business.name}, Halkalı Küçükçekmece Pastane`,
     description: `Halkalı Merkez'de yaş pasta, ekler, soğuk baklava ve sütlü tatlılar. ${hoursText} açığız. WhatsApp'tan kolayca sipariş verin.`,
     element: <Home />,
   },
   {
     path: '/lezzetlerimiz',
+    name: 'Lezzetlerimiz',
+    updated: pricesUpdatedAt,
+    schema: (base) => [menu(base, '/lezzetlerimiz', 'Lezzetlerimiz', publishedCategories.map((c) => c.slug))],
     title: 'Lezzetlerimiz ve Fiyatlar, Çavuşoğulları Pastahanesi',
     description: 'Yaş pasta, kuru pasta, sütlü tatlılar, soğuk baklava ve ekler. KDV dahil fiyat listesi ve WhatsApp sipariş.',
     element: <Menu />,
   },
   ...publishedCategories.map((c) => ({
     path: `/lezzetlerimiz/${c.slug}`,
+    name: c.name,
+    updated: pricesUpdatedAt,
+    og: c.slug,
+    schema: (base: string) => [menu(base, `/lezzetlerimiz/${c.slug}`, c.name, [c.slug])],
     title: c.title,
     description: c.description,
     element: <Category category={c} />,
   })),
   {
     path: '/hakkimizda',
+    name: 'Hakkımızda',
+    updated: business.updatedAt,
     title: `Hakkımızda, ${business.name}`,
     description: "Güler yüz, taze ürün ve ikram kültürüyle Halkalı'da hizmet veren pastane.",
     element: <About />,
   },
   {
     path: '/iletisim',
+    name: 'İletişim ve konum',
+    updated: business.updatedAt,
     title: `Adres, Telefon ve Saatler, ${business.name}`,
     description: `${business.address.street}, ${business.address.district}. ${hoursText}. Tel: ${business.phoneDisplay}.`,
     element: <Contact />,
   },
   {
     path: '/siparis-bilgilendirme',
+    name: 'Sipariş bilgilendirme',
+    updated: business.updatedAt,
     title: `Sipariş Bilgilendirme, ${business.name}`,
     description: 'WhatsApp siparişi, pastaneden teslim, fiyat ve alerjen bilgileri.',
     element: <OrderInfo />,
   },
   {
     path: '/gizlilik',
+    name: 'Gizlilik',
+    updated: business.updatedAt,
     title: `Gizlilik, ${business.name}`,
     description: 'Bu site kişisel veri toplamaz. WhatsApp ve Google Haritalar kullanımı hakkında bilgi.',
     element: <Privacy />,
@@ -65,10 +94,16 @@ export const pages: Page[] = [
 
 export const notFoundPage: Page = {
   path: '/404',
+  name: 'Sayfa bulunamadı',
+  updated: business.updatedAt,
+  noindex: true,
   title: `Sayfa bulunamadı, ${business.name}`,
   description: 'Aradığınız sayfa bulunamadı.',
   element: <NotFound />,
 }
+
+/** Üst sayfalar, ana sayfadan başlayarak: /lezzetlerimiz/ekler → [/, /lezzetlerimiz] */
+export const trailOf = ({ path }: Page) => pages.filter((p) => p.path === '/' ? path !== '/' : path.startsWith(`${p.path}/`))
 
 export const pageFor = (pathname: string) =>
   pages.find((p) => p.path === (pathname.replace(/\/+$/, '') || '/')) ?? notFoundPage

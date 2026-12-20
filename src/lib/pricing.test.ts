@@ -8,7 +8,7 @@ describe('priceFor', () => {
   it.each([
     ['tuzlu-kuru-pasta', 750, 1500],
     ['soguk-baklava', 1050, 2100],
-    ['karisik-ekler', 800, 1600],
+    ['cikolatali-ekler', 800, 1600],
     ['ibiza-tatli', 900, 1800],
   ])('%s: 500 g = %i ₺, 1 kg = %i ₺', (id, half, kilo) => {
     expect(priceFor(pricing(id), { grams: 500, qty: 1 })).toBe(half)
@@ -24,7 +24,7 @@ describe('priceFor', () => {
   })
 
   it('adetle çarpar, gramaj seçilmezse 500 g kabul eder', () => {
-    expect(priceFor(pricing('karisik-ekler'), { qty: 3 })).toBe(2400)
+    expect(priceFor(pricing('cikolatali-ekler'), { qty: 3 })).toBe(2400)
     expect(priceFor(pricing('karamelli-trilece'), { qty: 2 })).toBe(680)
   })
 
@@ -35,9 +35,9 @@ describe('priceFor', () => {
   it('geçersiz boy, gramaj ve adette hata fırlatır', () => {
     expect(() => priceFor(pricing('beyaz-inci-pasta'), { size: '20 kişilik', qty: 1 })).toThrow('Geçersiz boy')
     expect(() => priceFor(pricing('beyaz-inci-pasta'), { qty: 1 })).toThrow('Geçersiz boy')
-    expect(() => priceFor(pricing('karisik-ekler'), { grams: 1, qty: 1 })).toThrow('Geçersiz gramaj')
+    expect(() => priceFor(pricing('cikolatali-ekler'), { grams: 1, qty: 1 })).toThrow('Geçersiz gramaj')
     for (const qty of [0, -1, 1.5, NaN]) {
-      expect(() => priceFor(pricing('karisik-ekler'), { qty })).toThrow('Geçersiz adet')
+      expect(() => priceFor(pricing('cikolatali-ekler'), { qty })).toThrow('Geçersiz adet')
     }
   })
 })

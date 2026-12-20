@@ -178,7 +178,7 @@ Not: `r4` bir çalışanın adını içerir. Sitede yayımlamadan önce çalış
 
 ### 5.5 Başlangıç ürün verisi (işletmenin verdiği fiyatlar)
 
-**27 çeşit** var (2026-12-20, işletmenin sipariş listesinden). Ad ve kısa tanımlar oradan alındı, fiyatlar aşağıdaki gruplarla aynı. Her ürünün `group` alanı bu tablodaki gruptur. Listedeki "Sepette …" indirimleri siteye alınmadı. Tam veri: `products.json`.
+**28 çeşit** var (2026-12-20, işletmenin sipariş listesinden). Ad ve kısa tanımlar oradan alındı, fiyatlar aşağıdaki gruplarla aynı. Her ürünün `group` alanı bu tablodaki gruptur. Listedeki "Sepette …" indirimleri siteye alınmadı. Tam veri: `products.json`.
 
 | Grup (kart) | Kategori | Fiyat tipi | Fiyatlar (KDV durumu teyit bekliyor) |
 |---|---|---|---|

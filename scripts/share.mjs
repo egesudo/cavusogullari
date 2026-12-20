@@ -1,0 +1,84 @@
+// Paylaşım görselleri (public/og/*.jpg, 1200×630) ve simge seti. Chrome yalnızca bunu çizmek için kullanılır, projeye kurulu değildir.
+// Kullanım: npm run share (Chrome başka yerdeyse CHROME=<yol>)
+import { execFile } from 'node:child_process'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import { promisify } from 'node:util'
+import sharp from 'sharp'
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const pub = join(root, 'public')
+const chrome = process.env.CHROME ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe'
+const data = async (name) => JSON.parse(await readFile(join(root, 'src', 'data', name), 'utf8'))
+const embed = async (file, type) => `data:${type};base64,${(await readFile(join(pub, file))).toString('base64')}`
+
+const [business, categories, { products }, media] = await Promise.all(['business.json', 'categories.json', 'products.json', 'media.json'].map(data))
+const font = (f) => embed(`fonts/${f}`, 'font/woff2')
+const [serif, serifExt, sans, sansExt, logo, pattern] = await Promise.all([
+  font('fraunces-latin-wght-normal.woff2'), font('fraunces-latin-ext-wght-normal.woff2'),
+  font('figtree-latin-wght-normal.woff2'), font('figtree-latin-ext-wght-normal.woff2'),
+  embed('favicon.svg', 'image/svg+xml'), embed('images/dilim-desen.svg', 'image/svg+xml'),
+])
+const tokens = await readFile(join(root, 'src', 'styles', 'tokens.css'), 'utf8')
+const color = (name) => {
+  const m = tokens.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`))
+  if (!m) throw new Error(`Renk yok: ${name}`)
+  return m[1]
+}
+const text = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+
+const cards = [
+  { name: 'ana', title: 'Halkalı’nın tatlı durağı.', image: 'dis-cephe-kose' },
+  ...categories.filter((c) => products.some((p) => p.category === c.slug)).map((c) => ({ name: c.slug, title: c.name, image: c.image })),
+]
+const tmp = await mkdtemp(join(tmpdir(), 'paylasim-'))
+await mkdir(join(pub, 'og'), { recursive: true })
+
+await Promise.all(
+  cards.map(async ({ name, title, image }) => {
+    const photo = await embed(`images/${image}-${media[image].width}.webp`, 'image/webp')
+    const html = `<!doctype html><meta charset="utf-8"><style>
+      @font-face{font-family:S;src:url(${serifExt});font-weight:100 900}@font-face{font-family:S;src:url(${serif});font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+      @font-face{font-family:B;src:url(${sansExt});font-weight:100 900}@font-face{font-family:B;src:url(${sans});font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
+      *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:${color('kakao-900')};color:${color('krema-100')};font:30px/1.4 B}
+      i{position:absolute;inset:0;background:${color('altin-500')};opacity:.15;mask:url(${pattern}) center/64px 80px}
+      main{position:relative;display:flex;align-items:center;justify-content:space-between;height:630px;padding:0 80px}
+      h1{font:600 ${title.length > 18 ? 76 : 92}px/1.08 S;color:${color('altin-300')};max-width:600px}p{margin-top:28px}
+      header{display:flex;align-items:center;gap:20px;font:600 34px S;margin-bottom:44px}header img{width:72px}
+      .k{width:384px;height:512px;object-fit:cover;border-radius:50% 50% 20px 20px/37.5% 37.5% 20px 20px;border:3px solid ${color('altin-500')}}
+    </style><i></i><main><div><header><img src="${logo}">${text(business.name)}</header><h1>${text(title)}</h1><p>Halkalı, ${text(business.address.district)}</p></div><img class="k" src="${photo}"></main>`
+    const page = join(tmp, `${name}.html`)
+    const shot = join(tmp, `${name}.png`)
+    await writeFile(page, html)
+    await promisify(execFile)(chrome, ['--headless=new', `--user-data-dir=${join(tmp, name)}`, '--no-first-run', '--hide-scrollbars', '--force-device-scale-factor=1', '--window-size=1200,630', '--virtual-time-budget=2000', `--screenshot=${shot}`, pathToFileURL(page).href])
+    const info = await sharp(shot).extract({ left: 0, top: 0, width: 1200, height: 630 }).jpeg({ quality: 82, mozjpeg: true }).toFile(join(pub, 'og', `${name}.jpg`))
+    console.log(`og/${name}.jpg ${(info.size / 1024).toFixed(0)} KB`)
+  }),
+)
+await rm(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
+
+// Simgeler: telefon ana ekranı için köşesi dolu zemin, tarayıcı için saydam
+const svg = await readFile(join(pub, 'favicon.svg'))
+const icon = (size) => sharp(svg, { density: 600 }).resize(size).png()
+const solid = (size) => sharp({ create: { width: size, height: size, channels: 3, background: color('kakao-900') } })
+await Promise.all([
+  ...[192, 512].map((s) => icon(s).toFile(join(pub, `icon-${s}.png`))),
+  solid(180).composite([{ input: await icon(156).toBuffer() }]).png().toFile(join(pub, 'apple-touch-icon.png')),
+])
+// favicon.ico: içinde tek 48 px PNG
+const png = await icon(48).toBuffer()
+const head = Buffer.alloc(22)
+head.writeUInt16LE(1, 2)
+head.writeUInt16LE(1, 4)
+head.set([48, 48], 6)
+head.writeUInt16LE(1, 10)
+head.writeUInt16LE(32, 12)
+head.writeUInt32LE(png.length, 14)
+head.writeUInt32LE(22, 18)
+await writeFile(join(pub, 'favicon.ico'), Buffer.concat([head, png]))
+await writeFile(
+  join(pub, 'site.webmanifest'),
+  `${JSON.stringify({ name: business.name, short_name: 'Çavuşoğulları', lang: 'tr', start_url: '/', display: 'browser', background_color: color('vanilya-50'), theme_color: color('vanilya-50'), icons: [192, 512].map((s) => ({ src: `/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }, null, 2)}\n`,
+)

@@ -20,3 +20,7 @@ export const publishedCategories = categories.filter((c) => productsIn(c.slug).l
 
 /** İşletmeden henüz gelmemiş ("TODO") bilgi sitede görünmez. */
 export const known = (value: string) => (value === 'TODO' ? undefined : value)
+/** "https://alanadi.com" (sonunda / yok). Alan adı alınana kadar undefined. */
+export const siteUrl = known(business.siteUrl)
+/** Geçici görsel varken sitede gösterilen not */
+export const photoNote = products.some((p) => p.image.temporary) ? 'Ürün görselleri temsilidir.' : undefined
