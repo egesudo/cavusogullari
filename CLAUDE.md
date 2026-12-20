@@ -15,6 +15,8 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Küçük, odaklı değişiklik yap. Tüm dosyayı yeniden yazma.
 
 ## Notlar
+- Görseller `npm run media` ile üretilir (src/data/media.json'u da yazar), `Picture` bileşeniyle basılır. Gerçek fotoğraf: image-video/urun/<aynı ad>.jpg.
+- Faz 3'te ffmpeg ve Python kurulumuna onay verilmedi. Videolar işlenmeden public/ altına KONMAZ (seslerinde müşteri konuşması olabilir).
 - vite-react-ssg KULLANILMAZ: react-router 6'ya bağlı, o sürümde düzeltmesi olmayan yüksek seviye açık var (GHSA-x8j4-g9rr-8j87).
 - Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

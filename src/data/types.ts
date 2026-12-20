@@ -13,6 +13,7 @@ export interface Product {
   name: string
   short: string
   description: string
+  /** src: media.json içindeki ad. Listede yoksa Picture yer tutucu gösterir. */
   image: { src: string; alt: string }
   featured?: boolean
   available: boolean

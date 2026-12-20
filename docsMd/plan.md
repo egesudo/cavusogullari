@@ -52,7 +52,7 @@
 | 5 | 🟢 | **Şimdilik yalnızca gel-al.** Kurye eklenirse: bölge, ücret, minimum tutar, `delivery.courier` bayrağı açılır | İşletme |
 | 6 | 🟡 | Ön sipariş süresi (özellikle yaş pasta için) | İşletme |
 | 7 | 🟡 | Hero başlığı: A, B veya C (`ui-ux.md` §5) | Kullanıcı |
-| 8 | 🟡 | Logo dosyası (SVG/PNG) ve marka renkleri varsa | İşletme |
+| 8 | 🟡 | **Geçici çözüm:** logo dosyası yok, yazı logosu ve baklava rozeti kullanılıyor (`src/components/Logo.tsx`). Gerçek logo gelirse değişir | İşletme |
 | 9 | 🟡 | Hikâye: kuruluş yılı, ustalar, kökeni, imza ürünler | İşletme |
 | 10 | 🟢 | Ticari unvan, vergi no, MERSİS | İşletme / mali müşavir |
 | 11 | 🟢 | Alan adı (örn. `.com` / `.com.tr`) ve hosting tercihi | Kullanıcı |
@@ -60,12 +60,12 @@
 | 13 | 🟢 | Toplam Google yorum sayısı (yalnızca doğrulanırsa yazılır) | İşletme |
 | 14 | 🟢 | Çalışan adı içeren yorum (r4) için onay | İşletme |
 | 15 | 🟢 | Eğitim botlarına (GPTBot vb.) izin: evet/hayır | İşletme |
-| 16 | 🔴 | Verilen fiyatlar **KDV dahil mi?** Sitede "KDV dahil" yazılacak, teyit şart | İşletme |
-| 17 | 🟡 | 1 kg için ayrı bir fiyat var mı, yoksa 500 g'nin iki katı mı? (varsayım A8) | İşletme |
+| 16 | ✅ | **Çözüldü:** fiyatlar KDV dahil (20 Aralık 2026) | Kullanıcı |
+| 17 | ✅ | **Çözüldü:** 1 kg = 500 g fiyatının iki katı (20 Aralık 2026) | Kullanıcı |
 | 18 | 🟡 | **Baklava çeşit adları ve 500 g fiyatları.** Baklava kategori sayfası bunsuz yayınlanmaz | İşletme |
 | 19 | 🟡 | Gerçek fotoğraflar: ürün başına bir kare + yatay cephe, D2'nin orijinal çözünürlüğü (`tasarim-yonu.md` §9) | İşletme |
 | 20 | 🟢 | Adres yazımı: sokak levhasında "1. Karadut Sokağı" görünüyor, raporda "Karadut Sokağı No:14". Google profiliyle aynı yazım teyit edilmeli | İşletme |
-| 21 | 🟢 | Tabelada "Gaziantepli" var. Sitede marka alt başlığı olarak kullanılsın mı? (Resmî ad "Çavuşoğulları Pastahanesi" kalır) | Kullanıcı |
+| 21 | ✅ | **Çözüldü:** "Gaziantepli" marka alt başlığında ve rozette kullanılır. Resmî ad "Çavuşoğulları Pastahanesi" kalır | Kullanıcı |
 
 ## 4. Teslim edilecek varlıklar (görsel / video)
 

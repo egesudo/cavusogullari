@@ -19,6 +19,11 @@
   --font-govde: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --metin-h1: clamp(2.25rem, 6vw, 4rem);
 
+  /* Yerleşim */
+  --genislik: 72rem;                         /* sayfa içeriği */
+  --bosluk-bolum: clamp(3.5rem, 8vw, 6rem);  /* bölümler arası */
+  --radius-kart: 1.25rem;
+
   /* Hareket */
   --dur-fast: 150ms;      /* buton, çip */
   --dur-base: 250ms;      /* kart hover, menü */
@@ -40,6 +45,10 @@
   --color-nar-600: var(--nar-600);
   --color-altin-500: var(--altin-500);
   --color-altin-300: var(--altin-300);
+
+  --container-site: var(--genislik);
+  --spacing-bolum: var(--bosluk-bolum);
+  --radius-card: var(--radius-kart);
 
   --font-serif: var(--font-baslik);
   --font-sans: var(--font-govde);

@@ -1,6 +1,7 @@
 {
   "name": "Çavuşoğulları Pastahanesi",
   "schemaType": "Bakery",
+  "brand": { "subtitle": "Gaziantepli", "sign": "Gaziantepli Çavuşoğulları" },
   "address": {
     "street": "Halkalı Merkez, Karadut Sokağı No:14",
     "postalCode": "34303",

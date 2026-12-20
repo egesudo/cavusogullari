@@ -24,3 +24,38 @@
     box-shadow: 0 0 0 6px #fff;
   }
 }
+
+@layer components {
+  /* Baklava dilimi deseni: rengi bulunduğu öğenin metin renginden alır. */
+  .dilim-desen {
+    background: currentColor;
+    mask: url('/images/dilim-desen.svg') center / 48px 60px;
+  }
+
+  /* Vitrindeki kemerli panellerden gelen fotoğraf çerçevesi (3:4 görsele göre). */
+  .kemer {
+    overflow: hidden;
+    border-radius: 50% 50% var(--radius-kart) var(--radius-kart) / 37.5% 37.5% var(--radius-kart) var(--radius-kart);
+  }
+
+  .rozet-don {
+    animation: rozet-don 40s linear infinite;
+  }
+}
+
+@keyframes rozet-don {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Footer'daki "Animasyonları durdur" anahtarı <html data-hareket="kapali"> yazar. */
+:root[data-hareket='kapali'] .rozet-don {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rozet-don {
+    animation: none;
+  }
+}

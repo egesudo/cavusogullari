@@ -9,8 +9,8 @@
       "short": "4–6, 7–8 ve 10–12 kişilik boylarda.",
       "description": "",
       "image": {
-        "src": "/images/placeholder-4x5.webp",
-        "alt": "TODO: Yaş Pasta fotoğrafı"
+        "src": "urun-yas-pasta-02",
+        "alt": "TODO: Yaş Pasta (geçici görsel)"
       },
       "featured": true,
       "available": true,
@@ -45,8 +45,8 @@
       "short": "500 g ve 1 kg seçenekleriyle.",
       "description": "",
       "image": {
-        "src": "/images/placeholder-4x5.webp",
-        "alt": "TODO: Kuru Pasta fotoğrafı"
+        "src": "urun-kuru-pasta-03",
+        "alt": "TODO: Kuru Pasta (geçici görsel)"
       },
       "available": true,
       "allergens": [],
@@ -69,8 +69,8 @@
       "short": "500 g ve 1 kg seçenekleriyle.",
       "description": "",
       "image": {
-        "src": "/images/placeholder-4x5.webp",
-        "alt": "TODO: Sütlü Tatlılar fotoğrafı"
+        "src": "urun-sutlu-tatlilar-04",
+        "alt": "TODO: Sütlü Tatlılar (geçici görsel)"
       },
       "available": true,
       "allergens": [],
@@ -93,8 +93,8 @@
       "short": "Soğuk baklava dahil, 500 g ve 1 kg seçenekleriyle.",
       "description": "",
       "image": {
-        "src": "/images/placeholder-4x5.webp",
-        "alt": "TODO: Soğuk Lezzetler fotoğrafı"
+        "src": "urun-soguk-lezzetler-01",
+        "alt": "TODO: Soğuk Lezzetler (geçici görsel)"
       },
       "featured": true,
       "available": true,
@@ -118,8 +118,8 @@
       "short": "500 g ve 1 kg seçenekleriyle.",
       "description": "",
       "image": {
-        "src": "/images/placeholder-4x5.webp",
-        "alt": "TODO: Ekler fotoğrafı"
+        "src": "urun-ekler-01",
+        "alt": "TODO: Ekler (geçici görsel)"
       },
       "featured": true,
       "available": true,
@@ -143,8 +143,8 @@
       "short": "500 g ve 1 kg seçenekleriyle.",
       "description": "",
       "image": {
-        "src": "/images/placeholder-4x5.webp",
-        "alt": "TODO: İbiza Tatlı fotoğrafı"
+        "src": "urun-ibiza-tatli-01",
+        "alt": "TODO: İbiza Tatlı (geçici görsel)"
       },
       "available": true,
       "allergens": [],
