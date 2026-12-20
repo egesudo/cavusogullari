@@ -1,0 +1,163 @@
+{
+  "updatedAt": "2026-12-20",
+  "products": [
+    {
+      "id": "yas-pasta",
+      "slug": "yas-pasta",
+      "category": "yas-pasta",
+      "name": "Yaş Pasta",
+      "short": "4–6, 7–8 ve 10–12 kişilik boylarda.",
+      "description": "",
+      "image": {
+        "src": "/images/placeholder-4x5.webp",
+        "alt": "TODO: Yaş Pasta fotoğrafı"
+      },
+      "featured": true,
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "boy",
+        "sizes": [
+          {
+            "label": "4–6 kişilik",
+            "serves": "4–6 kişi",
+            "price": 1450
+          },
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          },
+          {
+            "label": "10–12 kişilik",
+            "serves": "10–12 kişi",
+            "price": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "kuru-pasta",
+      "slug": "kuru-pasta",
+      "category": "kuru-pasta",
+      "name": "Kuru Pasta",
+      "short": "500 g ve 1 kg seçenekleriyle.",
+      "description": "",
+      "image": {
+        "src": "/images/placeholder-4x5.webp",
+        "alt": "TODO: Kuru Pasta fotoğrafı"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 750,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "sutlu-tatlilar",
+      "slug": "sutlu-tatlilar",
+      "category": "sutlu-tatlilar",
+      "name": "Sütlü Tatlılar",
+      "short": "500 g ve 1 kg seçenekleriyle.",
+      "description": "",
+      "image": {
+        "src": "/images/placeholder-4x5.webp",
+        "alt": "TODO: Sütlü Tatlılar fotoğrafı"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 340,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "soguk-lezzetler",
+      "slug": "soguk-lezzetler",
+      "category": "tatlilar-ekler",
+      "name": "Soğuk Lezzetler",
+      "short": "Soğuk baklava dahil, 500 g ve 1 kg seçenekleriyle.",
+      "description": "",
+      "image": {
+        "src": "/images/placeholder-4x5.webp",
+        "alt": "TODO: Soğuk Lezzetler fotoğrafı"
+      },
+      "featured": true,
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 1050,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "ekler",
+      "slug": "ekler",
+      "category": "tatlilar-ekler",
+      "name": "Ekler",
+      "short": "500 g ve 1 kg seçenekleriyle.",
+      "description": "",
+      "image": {
+        "src": "/images/placeholder-4x5.webp",
+        "alt": "TODO: Ekler fotoğrafı"
+      },
+      "featured": true,
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 800,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "ibiza-tatli",
+      "slug": "ibiza-tatli",
+      "category": "tatlilar-ekler",
+      "name": "İbiza Tatlı",
+      "short": "500 g ve 1 kg seçenekleriyle.",
+      "description": "",
+      "image": {
+        "src": "/images/placeholder-4x5.webp",
+        "alt": "TODO: İbiza Tatlı fotoğrafı"
+      },
+      "available": true,
+      "allergens": [],
+      "allergensVerified": false,
+      "pricing": {
+        "type": "gram",
+        "refGrams": 500,
+        "refPrice": 900,
+        "grams": [
+          500,
+          1000
+        ]
+      }
+    }
+  ]
+}

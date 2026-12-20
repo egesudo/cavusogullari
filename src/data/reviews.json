@@ -1,0 +1,14 @@
+[
+  { "id": "r1", "author": "Hüseyin Ş.", "rating": 5,
+    "text": "Çok lezzetli ürünler, taze ve kaliteli hizmet. Güler yüzlü personeliyle kesinlikle tavsiye ederim. Herkese gönül rahatlığıyla öneriyorum!" },
+  { "id": "r2", "author": "Mustafa B.", "rating": 5,
+    "text": "…soğuk baklavası ve pastalarını deneyin." },
+  { "id": "r3", "author": "Güler Ö.", "rating": 5, "badge": "Yerel Rehber",
+    "text": "Eklerin müdavimi olduk o kadar lezzetli ki ben ekler yemem diyen misafir Ay ne güzelmiş diyerek afiyetle yedi…" },
+  { "id": "r4", "author": "Efes D.", "rating": 5,
+    "text": "…ikram olarak verdiği tatlı boğazımdan aktı gitti aşırı güzeldi. Lütfen bütün dünya bu lezzetin farkına acilen varsın." },
+  { "id": "r5", "author": "Damla K.", "rating": 5,
+    "text": "Ne zaman uğrasam her zaman ikramda bulunulan, ayak üstü uğrasam bile çay dahi unutmayan…" },
+  { "id": "r6", "author": "Cihat K.", "rating": 5,
+    "text": "Sürekli tatlıları burdan alıyorum, gerçekten çok güler yüzlü insanlar, karşılaması müşteriyle iletişimi gerçekten çok iyi, kesinlikle tavsiye ediyorum." }
+]
