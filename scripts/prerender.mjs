@@ -1,7 +1,7 @@
 // Derleme sonrası her sayfayı HTML olarak dist/ içine yazar, robots.txt ve sitemap.xml üretir.
 // /hakkimizda → dist/hakkimizda.html (Cloudflare Pages ve Netlify uzantısız sunar), /404 → dist/404.html
 // Alan adı: business.json → siteUrl. Denemek için: SITE_URL=https://ornek.com npm run build
-// Alan adı yokken Vercel'in geçici adresi yalnızca paylaşım önizlemesinde kullanılır, sayfalar noindex kalır.
+// Alan adı yokken geçici adres (business.json → tempUrl) yalnızca paylaşım önizlemesinde kullanılır, sayfalar noindex kalır.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -15,11 +15,10 @@ const fill = (html, marker, value) => {
   return html.replace(marker, () => value)
 }
 
-const { build, siteUrl } = await import(pathToFileURL(join(server, 'entry-server.js')).href)
+const { build, business, siteUrl } = await import(pathToFileURL(join(server, 'entry-server.js')).href)
 const template = await readFile(join(dist, 'index.html'), 'utf8')
-const { SITE_URL, VERCEL_PROJECT_PRODUCTION_URL } = process.env
-const domain = SITE_URL || siteUrl
-const base = domain ?? (VERCEL_PROJECT_PRODUCTION_URL && `https://${VERCEL_PROJECT_PRODUCTION_URL}`)
+const domain = process.env.SITE_URL || siteUrl
+const base = domain ?? business.tempUrl
 if (base && !/^https:\/\/[a-z0-9.-]+$/.test(base)) throw new Error(`Geçersiz alan adı: ${base} (https://alanadi.com biçiminde, sonunda / olmadan)`)
 const { pages, files } = build(base, Boolean(domain))
 

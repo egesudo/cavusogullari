@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
-export { siteUrl } from './data'
+export { business, siteUrl } from './data'
 import { headTags, robots, sitemap } from './lib/head'
 import { notFoundPage, pages, trailOf } from './pages'
 

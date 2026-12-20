@@ -24,7 +24,7 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Sepet: `src/lib/cart.ts` (zustand + `localStorage` "sepet"). Fiyat, ad, not ve teslim zamanı cihaza YAZILMAZ.
 - `image-video/urun/` içindeki fotoğrafın adı ürünün kimliği olmalı (`soguk-baklava.jpg`) ve kısa kenarı en az 600 px olmalı, yoksa `npm run media` atlar. Gerçek fotoğraf gelince `products.json`'da o ürünün `image.temporary` alanını sil.
 - Alan adı gelince `business.json` → `siteUrl` ("https://alanadi.com", sonunda / yok). O zamana kadar sayfalar `noindex`, canonical ve sitemap yazılmaz. Denemek için `SITE_URL=https://ornek.com npm run build`.
-- Hosting Vercel: ayarlar ve güvenlik başlıkları `vercel.json` içinde. CSP satır içi stile izin vermez, `style={{}}` yazma. Alan adı yokken Vercel adresi yalnızca paylaşım etiketlerinde kullanılır, sayfalar `noindex` kalır.
+- Hosting Vercel: ayarlar ve güvenlik başlıkları `vercel.json` içinde. CSP satır içi stile izin vermez, `style={{}}` yazma. Alan adı yokken Vercel adresi (`tempUrl`) yalnızca paylaşım etiketlerinde kullanılır, sayfalar `noindex` kalır.
 - Yasal unvan, vergi no, MERSİS `business.json` → `legal`. "TODO" kaldıkça sitede görünmez, dolunca footer ve yasal sayfalarda çıkar.
 - Paylaşım görselleri ve simgeler `npm run share` ile üretilir (Chrome gerekir). Kategori görseli veya adı değişince yeniden çalıştır.
 - Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.
