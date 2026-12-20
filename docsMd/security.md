@@ -23,15 +23,16 @@ Backend, veritabanı ve üyelik olmadığı için saldırı yüzeyi küçüktür
 - [ ] Alan adı: transfer kilidi + otomatik yenileme, yenileme e-postası takipte
 - [ ] Alan adının yazım benzerleri (`.com.tr` / `.com`) kayıt altına alınır
 
-## 3. HTTP güvenlik başlıkları (`public/_headers`)
+## 3. HTTP güvenlik başlıkları (`vercel.json`)
 
 ```
-/*
+/(.*)
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; form-action 'none'; base-uri 'self'; frame-ancestors 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.google.com; object-src 'none'; form-action 'none'; base-uri 'self'; frame-ancestors 'none'
 ```
 
 | Başlık / direktif | Ne yapar |
@@ -42,22 +43,22 @@ Backend, veritabanı ve üyelik olmadığı için saldırı yüzeyi küçüktür
 | `Permissions-Policy` | Kamera, mikrofon, konum, ödeme API'lerini kapatır |
 | `default-src 'self'` | Aksi belirtilmedikçe her şey yalnızca kendi alan adından yüklenir |
 | `script-src 'self'` | Dış veya satır içi betik çalışmaz (JSON-LD veri bloğu etkilenmez) |
-| `style-src ... 'unsafe-inline'` | React/Tailwind'in satır içi stilleri için gerekli, zayıf nokta olarak not edilir |
+| `style-src 'self'` | Satır içi stil de kapalı. Bileşende `style={{}}` kullanılmaz, Tailwind sınıfı yazılır |
 | `img-src ... data:` | Görseller kendi alanından, küçük `data:` ikonlar serbest |
 | `frame-src https://www.google.com` | Yalnızca Google Haritalar iframe'ine izin verir |
 | `form-action 'none'` | Hiçbir form dışarı gönderilemez (sitede form gönderimi yok) |
 | `base-uri 'self'` | `<base>` etiketiyle bağlantı kaçırmayı engeller |
 | `frame-ancestors 'none'` | Siteyi başka sayfaların içine gömmeyi (clickjacking) engeller |
 
-Notlar: `wa.me` bağlantıları form değil, normal yönlendirmedir, CSP'ye takılmaz. Prerender çıktısı satır içi betik üretirse hash eklenir. **Build sonrası tarayıcı konsolunda CSP ihlali kalmayana kadar test edilir.** Hosting Vercel ise aynı başlıklar `vercel.json` ile verilir.
+Notlar: `wa.me` bağlantıları form değil, normal yönlendirmedir, CSP'ye takılmaz. Prerender çıktısı satır içi betik üretirse hash eklenir. **Build sonrası tarayıcı konsolunda CSP ihlali kalmayana kadar test edilir.** `npm run preview` aynı başlıklarla çalışır.
 
 ## 4. Bağımlılık ve kod güvenliği
 
-- [ ] `package-lock.json` repoda, kurulum `npm ci` ile
+- [x] `package-lock.json` repoda, kurulum `npm ci` ile
 - [ ] Her build'de `npm audit --omit=dev`: yüksek/kritik açık varken yayın yok
-- [ ] Dependabot veya Renovate etkin
-- [ ] Paket sayısı asgari. Eski/bakımsız paket eklenmez
-- [ ] CDN'den betik/CSS/font **yok**. Hepsi paketle gelir (gerekirse SRI)
+- [x] Dependabot veya Renovate etkin
+- [x] Paket sayısı asgari. Eski/bakımsız paket eklenmez
+- [x] CDN'den betik/CSS/font **yok**. Hepsi paketle gelir (gerekirse SRI)
 - [ ] ESLint: `dangerouslySetInnerHTML` ve `eval` yasak
 - [ ] Repoda anahtar/parola/token yok. `.env` `.gitignore`'da. GitHub secret scanning + push protection açık
 
@@ -83,10 +84,10 @@ Notlar: `wa.me` bağlantıları form değil, normal yönlendirmedir, CSP'ye tak�
 
 ## 7. Medya güvenliği ve haklar
 
-- [ ] Tüm görsellerden **EXIF/GPS metaverisi silinir** (`exiftool -all= dosya.jpg` veya derleme adımında `sharp`)
+- [x] Tüm görsellerden **EXIF/GPS metaverisi silinir** (`exiftool -all= dosya.jpg` veya derleme adımında `sharp`)
 - [ ] Müşteri veya çalışan yüzü belirgin görünen fotoğraf/videolarda **yazılı rıza**
 - [ ] Yalnızca işletmeye ait veya lisanslı görsel/müzik/video. Başkasının fotoğrafı, internetten alınmış stok görsel kullanılmaz
-- [ ] Videolardan **ses kanalı silinir** (iç mekân kayıtlarında müşteri konuşmaları olabilir). Müşteri yüzü seçilebiliyorsa kırpılır veya bulanıklaştırılır
+- [x] Videolardan **ses kanalı silinir** (iç mekân kayıtlarında müşteri konuşmaları olabilir). Müşteri yüzü seçilebiliyorsa kırpılır veya bulanıklaştırılır
 - [ ] Yapay zekâ üretimi görsel/video yalnızca tasarım yer tutucusudur. Gerçek ürünü temsil etmiyorsa yayında kullanılmaz (yanıltıcı reklam riski). Kullanılacaksa işletme onayı ve "görseller temsilidir" notu şart
 - [ ] Yorumlar: soyad kısaltılır, tarih yazılmaz, Google kaynağı belirtilir, çalışan adı geçen yorum için onay (`mimari.md` §5.4)
 
@@ -106,7 +107,7 @@ Notlar: `wa.me` bağlantıları form değil, normal yönlendirmedir, CSP'ye tak�
 
 - [ ] securityheaders.com veya Mozilla Observatory: **A** veya üzeri
 - [ ] `npm audit`: yüksek/kritik yok
-- [ ] Tarayıcı konsolunda CSP/karışık içerik hatası yok
+- [x] Tarayıcı konsolunda CSP/karışık içerik hatası yok
 - [ ] Görsellerde EXIF yok, kişi rızaları dosyada
 - [ ] `/gizlilik` ve `/siparis-bilgilendirme` yayında, footer bilgileri dolu
 - [ ] 2FA tüm hesaplarda açık, yedek yönetici tanımlı

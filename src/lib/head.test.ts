@@ -4,7 +4,7 @@ import { notFoundPage, pageFor, pages, trailOf } from '../pages'
 import { headTags, robots, sitemap } from './head'
 
 const base = 'https://ornek.com'
-const head = (path: string, b: string | undefined = base) => headTags(pageFor(path), trailOf(pageFor(path)), b)
+const head = (path: string) => headTags(pageFor(path), trailOf(pageFor(path)), base, true)
 const graph = (path: string) => JSON.parse(head(path).match(/ld\+json">(.*?)<\/script>/)![1])['@graph'] as Record<string, unknown>[]
 const node = (path: string, type: string) => graph(path).find((n) => n['@type'] === type)
 
@@ -19,15 +19,23 @@ describe('sayfa etiketleri', () => {
   })
 
   it('alan adı yokken ve 404 sayfasında arama motorlarına kapalı', () => {
-    const closed = headTags(pageFor('/'), [], undefined)
+    const closed = headTags(pageFor('/'), [], undefined, false)
     expect(closed).toContain('noindex')
     expect(closed).not.toMatch(/canonical|og:|ld\+json/)
-    expect(headTags(notFoundPage, [], base)).toContain('noindex')
+    expect(headTags(notFoundPage, [], base, true)).toContain('noindex')
+  })
+
+  it('geçici adreste paylaşım etiketi var ama arama motorlarına kapalı', () => {
+    const temp = headTags(pageFor('/'), [], base, false)
+    expect(temp).toContain('noindex')
+    expect(temp).toContain('og:image')
+    expect(temp).not.toContain('canonical')
+    expect(robots(base, false)).not.toContain('Sitemap')
   })
 
   it('metin HTML ve betik bloğundan kaçamaz', () => {
     const evil = { ...pageFor('/'), title: '"></title><script>x</script>', schema: () => [{ name: '</script><b>' }] }
-    const html = headTags(evil, [], base)
+    const html = headTags(evil, [], base, true)
     expect(html.match(/<script/g)).toHaveLength(1)
     expect(html.match(/<\/script>/g)).toHaveLength(1)
   })
@@ -57,6 +65,6 @@ it('site haritası bütün sayfaları tarihle listeler, robots haritayı göster
   const xml = sitemap(pages, base)
   expect(xml.match(/<url>/g)).toHaveLength(pages.length)
   expect(xml.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g)).toHaveLength(pages.length)
-  expect(robots(base)).toContain(`Sitemap: ${base}/sitemap.xml`)
-  expect(robots(undefined)).not.toContain('Sitemap')
+  expect(robots(base, true)).toContain(`Sitemap: ${base}/sitemap.xml`)
+  expect(robots(undefined, false)).not.toContain('Sitemap')
 })

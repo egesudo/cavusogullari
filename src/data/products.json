@@ -200,6 +200,11 @@
             "label": "4–6 kişilik",
             "serves": "4–6 kişi",
             "price": 1450
+          },
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
           }
         ]
       }
@@ -304,6 +309,11 @@
       "pricing": {
         "type": "boy",
         "sizes": [
+          {
+            "label": "7–8 kişilik",
+            "serves": "7–8 kişi",
+            "price": 1800
+          },
           {
             "label": "10–12 kişilik",
             "serves": "10–12 kişi",

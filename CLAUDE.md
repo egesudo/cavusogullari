@@ -15,13 +15,15 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Küçük, odaklı değişiklik yap. Tüm dosyayı yeniden yazma.
 
 ## Notlar
-- Görseller `npm run media` ile üretilir (src/data/media.json'u da yazar), `Picture` bileşeniyle basılır. 
+- Görseller `npm run media` ile üretilir (src/data/media.json'u da yazar), `Picture` bileşeniyle basılır.
 - Videolarda oynat/duraklat düğmesi YOK (kullanıcı kararı): görününce bir kez oynar, kendiliğinden durur. Klipler 5 sn'yi geçmez.
 - Videolar `scripts/video.mjs` ile üretilir (ffmpeg geçici klasöre indirilir, projeye eklenmez). Ham video public/ altına KONMAZ: ses ve dükkân videosunda oturan bir kişi var. Python kurulmadı.
 - vite-react-ssg KULLANILMAZ: react-router 6'ya bağlı, o sürümde düzeltmesi olmayan yüksek seviye açık var (GHSA-x8j4-g9rr-8j87).
 - Sepet: `src/lib/cart.ts` (zustand + `localStorage` "sepet"). Fiyat, ad, not ve teslim zamanı cihaza YAZILMAZ.
 - `image-video/urun/` içindeki fotoğrafın adı ürünün kimliği olmalı (`soguk-baklava.jpg`) ve kısa kenarı en az 600 px olmalı, yoksa `npm run media` atlar. Gerçek fotoğraf gelince `products.json`'da o ürünün `image.temporary` alanını sil.
-- Alan adı gelince `business.json` → `siteUrl` ("https://alanadi.com", sonunda / yok). O zamana kadar sayfalar `noindex`, canonical/OG/JSON-LD/sitemap yazılmaz. Denemek için `SITE_URL=https://ornek.com npm run build`.
+- Alan adı gelince `business.json` → `siteUrl` ("https://alanadi.com", sonunda / yok). O zamana kadar sayfalar `noindex`, canonical ve sitemap yazılmaz. Denemek için `SITE_URL=https://ornek.com npm run build`.
+- Hosting Vercel: ayarlar ve güvenlik başlıkları `vercel.json` içinde. CSP satır içi stile izin vermez, `style={{}}` yazma. Alan adı yokken Vercel adresi yalnızca paylaşım etiketlerinde kullanılır, sayfalar `noindex` kalır.
+- Yasal unvan, vergi no, MERSİS `business.json` → `legal`. "TODO" kaldıkça sitede görünmez, dolunca footer ve yasal sayfalarda çıkar.
 - Paylaşım görselleri ve simgeler `npm run share` ile üretilir (Chrome gerekir). Kategori görseli veya adı değişince yeniden çalıştır.
 - Bir oturum = bir faz. Faz sırası ve kabul kriterleri: docsMd/insa.md §4.
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.

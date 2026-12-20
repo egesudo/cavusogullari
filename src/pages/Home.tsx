@@ -132,7 +132,7 @@ export default function Home() {
         <Container className="mb-8 flex items-end gap-4">
           <svg viewBox="0 0 40 60" aria-hidden className="h-16 w-11 shrink-0 text-kakao-700" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path className="buhar" d="M15 16c-3-3 3-5 0-9" />
-            <path className="buhar" style={{ animationDelay: '1s' }} d="M24 16c-3-3 3-5 0-9" />
+            <path className="buhar [animation-delay:1s]" d="M24 16c-3-3 3-5 0-9" />
             <path d="M11 21h18c.6 5-3 8-3 13 0 4.500 4 7 4 12 0 4-2.500 6-6 6h-8c-3.500 0-6-2-6-6 0-5 4-7.500 4-12 0-5-3.600-8-3-13ZM12 28h16M4 56h32" />
           </svg>
           <h2 id="yorumlar" className={headingClass}>Çay eşliğinde yorumlar</h2>

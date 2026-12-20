@@ -3,6 +3,7 @@ import { business, known, publishedCategories } from '../data'
 import { addressLine, directionsUrl } from '../lib/maps'
 import { setStopped, useMotion } from '../lib/motion'
 import { hoursText } from '../lib/open-status'
+import { legalLines } from '../lib/seller'
 import Container from './Container'
 import GoldenTrio from './GoldenTrio'
 import Icon from './Icon'
@@ -13,12 +14,6 @@ const headingClass = 'mb-2 text-lg font-semibold text-altin-300'
 
 export default function Footer() {
   const { stopped, reduced } = useMotion()
-  const { title, taxNo, mersis } = business.legal
-  const legal = [
-    known(title),
-    known(taxNo) && `Vergi no: ${taxNo}`,
-    known(mersis) && `MERSİS: ${mersis}`,
-  ].filter(Boolean)
   const instagram = known(business.instagramUrl)
 
   return (
@@ -80,7 +75,7 @@ export default function Footer() {
 
       <div className="border-t border-kakao-700">
         <Container className="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 text-sm">
-          <p>{[business.name, ...legal].join(' · ')}</p>
+          <p>{[business.name, ...legalLines].join(' · ')}</p>
           {!reduced && (
             <button type="button" onClick={() => setStopped(!stopped)} className={`cursor-pointer ${linkClass}`}>
               <Icon name={stopped ? 'oynat' : 'duraklat'} className="size-5" />

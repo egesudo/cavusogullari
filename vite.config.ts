@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
+import vercel from './vercel.json' with { type: 'json' }
 
 /** Önizlemede bilinmeyen adres, yayındaki gibi 404.html ve 404 durum kodu döner. */
 const preview404: Plugin = {
@@ -22,6 +23,8 @@ const preview404: Plugin = {
 
 export default defineConfig(({ isPreview }) => ({
   appType: isPreview ? 'mpa' : 'spa',
+  // Önizleme, yayındaki güvenlik başlıklarıyla çalışır: CSP hatası burada görünür
+  preview: { headers: Object.fromEntries(vercel.headers[0].headers.map(({ key, value }) => [key, value])) },
   plugins: [react(), tailwindcss(), preview404],
-  test: { include: ['src/**/*.test.ts'], css: true },
+  test: { include: ['{src,scripts}/**/*.test.{ts,tsx,mjs}'], css: true },
 }))

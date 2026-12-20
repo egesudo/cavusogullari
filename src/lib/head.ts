@@ -7,12 +7,13 @@ const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').rep
 const json = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c')
 
 /**
- * Sayfanın <head> etiketleri (seo-geo.md §2–4). Alan adı (business.json → siteUrl) belli değilken
- * mutlak adres isteyen etiketler yazılmaz ve sayfa arama motorlarına kapatılır.
+ * Sayfanın <head> etiketleri (seo-geo.md §2–4). index: yalnızca asıl alan adında true.
+ * Geçici adreste (vercel.app) paylaşım etiketleri yazılır ama sayfa arama motorlarına kapalıdır.
  */
-export function headTags(page: Page, trail: Page[], base: string | undefined): string {
+export function headTags(page: Page, trail: Page[], base: string | undefined, index: boolean): string {
   const tags = [`<title>${escape(page.title)}</title>`, `<meta name="description" content="${escape(page.description)}" />`]
-  if (!base || page.noindex) tags.push('<meta name="robots" content="noindex" />')
+  const open = index && !page.noindex
+  if (!open) tags.push('<meta name="robots" content="noindex" />')
   if (base && !page.noindex) {
     const url = `${base}${page.path}`
     const image = `${base}/og/${page.og ?? 'ana'}.jpg`
@@ -34,8 +35,8 @@ export function headTags(page: Page, trail: Page[], base: string | undefined): s
       { '@type': 'WebPage', '@id': `${url}#sayfa`, url, name: page.title, inLanguage: 'tr', dateModified: page.updated, about: { '@id': `${base}/#bakery` } },
       ...(page.schema?.(base) ?? []),
     ]
+    if (open) tags.push(`<link rel="canonical" href="${escape(url)}" />`)
     tags.push(
-      `<link rel="canonical" href="${escape(url)}" />`,
       ...Object.entries(og).map(([k, v]) => `<meta property="${k}" content="${escape(v)}" />`),
       '<meta name="twitter:card" content="summary_large_image" />',
       `<script type="application/ld+json">${json({ '@context': 'https://schema.org', '@graph': graph })}</script>`,
@@ -49,5 +50,5 @@ export const sitemap = (pages: Page[], base: string) =>
     .map((p) => `  <url><loc>${escape(base + p.path)}</loc><lastmod>${p.updated}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`
 
-/** Arama ve yapay zekâ botları serbest (seo-geo.md §6). Alan adı yokken noindex etiketi korur. */
-export const robots = (base: string | undefined) => `User-agent: *\nAllow: /\n${base ? `\nSitemap: ${base}/sitemap.xml\n` : ''}`
+/** Arama ve yapay zekâ botları serbest (seo-geo.md §6). Geçici adreste noindex etiketi korur; görülebilmesi için tarama kapatılmaz. */
+export const robots = (base: string | undefined, index: boolean) => `User-agent: *\nAllow: /\n${base && index ? `\nSitemap: ${base}/sitemap.xml\n` : ''}`

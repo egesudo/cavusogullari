@@ -32,3 +32,6 @@ dist-server
 
 # Ham medya: müşteri sesi ve konum bilgisi içerebilir (security.md §7)
 image-video/
+
+# Vercel hesap bağlantısı
+.vercel

@@ -79,7 +79,7 @@ export const pages: Page[] = [
     name: 'Sipariş bilgilendirme',
     updated: business.updatedAt,
     title: `Sipariş Bilgilendirme, ${business.name}`,
-    description: 'WhatsApp siparişi, pastaneden teslim, fiyat ve alerjen bilgileri.',
+    description: 'WhatsApp siparişi, ödeme, pastaneden teslim, iptal, cayma hakkı ve alerjen bilgileri.',
     element: <OrderInfo />,
   },
   {
@@ -87,7 +87,7 @@ export const pages: Page[] = [
     name: 'Gizlilik',
     updated: business.updatedAt,
     title: `Gizlilik, ${business.name}`,
-    description: 'Bu site kişisel veri toplamaz. WhatsApp ve Google Haritalar kullanımı hakkında bilgi.',
+    description: 'KVKK aydınlatma metni: WhatsApp siparişi, cihazınızda saklananlar ve haklarınız.',
     element: <Privacy />,
   },
 ]

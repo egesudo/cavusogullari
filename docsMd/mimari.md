@@ -20,7 +20,7 @@
 | Sepet | Zustand + `localStorage` | Sunucu gerekmez |
 | Harita | API anahtarsız Google Maps iframe, tıklayınca yüklenen kapak (facade) | Fatura yok, gizlilik ve hız kazancı |
 | Font | Self-host (woff2, latin + latin-ext) | Dış istek yok, Türkçe karakter desteği |
-| Hosting | Cloudflare Pages veya Netlify | Ücretsiz statik, güvenlik başlıkları dosyayla verilir |
+| Hosting | Vercel | Statik çıktı (`dist/`), güvenlik başlıkları ve ayarlar `vercel.json` içinde |
 
 ## 3. Sayfa haritası
 
