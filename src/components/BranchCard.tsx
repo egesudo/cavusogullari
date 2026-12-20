@@ -13,6 +13,7 @@ export default function BranchCard({ className = '' }: { className?: string }) {
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           <div>
             <h2 id={b.id} className="text-2xl font-semibold">{b.name} şubemiz</h2>
+            <p className="mt-1 text-lg">{b.invite}</p>
             <p className="mt-3 flex gap-2"><Icon name="konum" className="mt-0.5 size-5 text-yesil-700" /> {addressLine}</p>
             <p className="mt-2 flex gap-2"><Icon name="saat" className="mt-0.5 size-5 text-yesil-700" /> <OpenStatus hours={b.hours} /></p>
           </div>
