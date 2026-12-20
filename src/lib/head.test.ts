@@ -61,7 +61,7 @@ describe('yapılandırılmış veri', () => {
   })
 
   it('SSS ana sayfada, gezinti izi iç sayfalarda', () => {
-    expect((node('/', 'FAQPage') as { mainEntity: unknown[] }).mainEntity).toHaveLength(8)
+    expect((node('/', 'FAQPage') as { mainEntity: unknown[] }).mainEntity).toHaveLength(9)
     expect(node('/', 'BreadcrumbList')).toBeUndefined()
     const trail = node('/lezzetlerimiz/yas-pasta', 'BreadcrumbList') as { itemListElement: { item: string }[] }
     expect(trail.itemListElement.map((x) => x.item)).toEqual([`${base}/`, `${base}/lezzetlerimiz`, `${base}/lezzetlerimiz/yas-pasta`])

@@ -72,7 +72,7 @@ describe('buildCakeMessage', () => {
         'Teslim günü: 05.01.2027',
         'Üzerine yazı: Şule & Işıl',
         '',
-        'Yapabilir misiniz, fiyatı ne olur?',
+        'Fiyatı ne olur, kaç gün önceden haber vermeliyim?',
       ].join('\n'),
     )
     expect(message).not.toContain('₺')

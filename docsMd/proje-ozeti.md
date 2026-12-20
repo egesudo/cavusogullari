@@ -90,6 +90,7 @@ Her değişiklikten sonra `npm test` ve `npm run build` çalıştırılır, sonr
 - [ ] Gizlilik ve sipariş metinlerinin avukat veya mali müşavir kontrolü
 - [ ] Ürün bazında alerjen bilgisi
 - [ ] Paket servis bölgesi, ücreti ve alt sınırı
-- [ ] Kuruluş yılının (1985) işletmeye doğrulatılması
+- [x] Kuruluş yılının (1985) işletmeye doğrulatılması
+- [ ] Hikâyemiz sayfasında fotoğrafı olan ustanın yazılı izni (`security.md` §7)
 - [ ] Vercel planının ticari kullanıma uygunluğu
 - [ ] GitHub, Vercel ve alan adı hesaplarında iki adımlı doğrulama

@@ -104,7 +104,7 @@ export default function CakeRequest() {
               </div>
             ))}
           </dl>
-          <p className="mt-5 text-sm">Yapılıp yapılamayacağını, fiyatı ve hazırlık süresini WhatsApp’ta konuşuruz. Mesajı göndermeden önce değiştirebilirsiniz.</p>
+          <p className="mt-5 text-sm">Fiyatı ve hazırlık süresini WhatsApp’ta konuşuruz. Mesajı göndermeden önce değiştirebilirsiniz.</p>
           <Button variant="whatsapp" href={buildCakeLink({ ...form, cake: cake?.name })} icon={<WhatsAppIcon />} onClick={send} className="mt-5 w-full">
             WhatsApp’ta sorun
           </Button>

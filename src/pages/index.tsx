@@ -65,7 +65,7 @@ export const pages: Page[] = [
     updated: business.updatedAt,
     og: 'yas-pasta',
     title: 'Doğum Günü ve Özel Gün Pastası, Çavuşoğulları Halkalı',
-    description: "Halkalı'da doğum günü, nişan ve kutlama pastası için gününüzü ve kişi sayısını seçin, fiyatı WhatsApp'tan sorun.",
+    description: "Halkalı'da doğum günü, nişan ve düğün pastası. Gününüzü, kişi sayısını ve yazıyı seçin, fiyatı WhatsApp'tan sorun.",
     element: <OccasionCake />,
   },
   {
@@ -73,7 +73,7 @@ export const pages: Page[] = [
     name: 'Hikâyemiz',
     updated: business.updatedAt,
     title: `Hikâyemiz, ${business.name}`,
-    description: `${business.founded} yılından bugüne Çavuşoğulları: tabelamız, tezgâhımız ve Halkalı'daki dükkânımızdan gerçek kareler.`,
+    description: `${business.founded} yılından bugüne Çavuşoğulları: Gaziantepli bir pastanenin hikâyesi, ustamız ve Halkalı'daki dükkânımızdan kareler.`,
     element: <About />,
   },
   {

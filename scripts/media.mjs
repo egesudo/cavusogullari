@@ -62,7 +62,7 @@ async function write(name, image) {
 
 await mkdir(out, { recursive: true })
 // Önceki çıktılar silinir ki ölçüsü değişen görselin eski dosyaları kalmasın.
-for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan|kare|logo).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
+for (const f of await readdir(out)) if (/^(urun|dis-cephe|baklava|dukkan|kare|logo|usta).*-\d+\.(avif|webp)$/.test(f)) await rm(join(out, f))
 const jobs = []
 /** Büyütülecek küçük kareler: [ad, görsel] */
 const small = []
@@ -108,6 +108,9 @@ jobs.push(['logo', () => logoImage])
 
 // 2) Gerçek köşe cephe fotoğrafı (D2)
 jobs.push(['dis-cephe-kose', () => sharp(join(raw, 'çavuşoğlu3.webp')).rotate()])
+
+// Usta fotoğrafı (Hikâyemiz): üstteki eğik tabela kadraj dışında kalır
+jobs.push(['usta', () => sharp(join(raw, 'usta.jpg')).rotate().extract({ left: 0, top: 392, width: 900, height: 1200 })])
 
 // 3) Videolardan alınan gerçek kareler (npm run video üretir)
 const stills = join(raw, 'kare')

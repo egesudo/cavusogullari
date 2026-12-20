@@ -113,7 +113,7 @@ export function buildCakeMessage({ occasion, guests, cake, date, inscription, no
     '',
     ...rows.flatMap(([label, value]) => (value ? `${label}: ${value}` : [])),
     '',
-    'Yapabilir misiniz, fiyatı ne olur?',
+    'Fiyatı ne olur, kaç gün önceden haber vermeliyim?',
   ].join('\n')
 }
 export const buildCakeLink = (request: CakeRequest) => buildWaLink(business.whatsapp, buildCakeMessage(request))

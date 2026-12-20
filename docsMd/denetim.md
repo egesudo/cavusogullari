@@ -115,7 +115,7 @@ Karar: altyapı, sepet ve WhatsApp akışı korunur, görünüm büyür ve sakin
 | Açılış ekranı | Siyah granit ve altın, logo, 8 pastane çizimi. Ana sayfada, ziyaret başına bir kez, yaklaşık 2 sn. Dokununca geçilir |
 | Tipografi ve boşluk | Bölüm başlıkları `--metin-h2`, ana başlık `--metin-vitrin`, bölüm arası en çok 8rem |
 | Özel gün pastası | `/ozel-gun-pastasi`: gün, kişi sayısı, örnek pasta, tarih, yazı. Fiyat vermez, WhatsApp'tan sorar |
-| Hikâyemiz | `/hakkimizda`: 1985, tabela, tezgâh, müşteri sözü ve büyüyen "Dükkândan kareler" |
+| Hikâyemiz | `/hakkimizda`: 1985, usta, "Bizde bir gün", müşteri sözü ve büyüyen "Dükkândan kareler" |
 
 | Ölçüm (yavaş 4G, 2 kat yavaş işlemci, 5 ölçümün ortancası) | Önce (`c8566a5`) | Sonra |
 |---|---|---|
@@ -128,4 +128,4 @@ Karar: altyapı, sepet ve WhatsApp akışı korunur, görünüm büyür ve sakin
 
 Yolda çıkan ve düzeltilen: "hareketi azalt" açıkken ana sayfa yana kayıyordu (ekran okuyucu metni yorum şeridinden taşıyordu).
 
-İşletmeden beklenen: ustalar ve aile hikâyesi, 1985 teyidi, hangi özel gün pastalarının yapıldığı ve kaç gün önceden istendiği.
+İşletme doğruladı: kuruluş 1985; doğum günü, nişan ve düğün pastası yapılıyor. Beklenen: özel gün pastasının kaç gün önceden istendiği, ustanın fotoğraf izni.

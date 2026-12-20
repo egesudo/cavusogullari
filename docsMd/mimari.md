@@ -34,7 +34,7 @@
 | `/lezzetlerimiz/tatlilar-ekler` | Tatlılar & Ekler | Soğuk Lezzetler (soğuk baklava), Ekler, İbiza |
 | `/lezzetlerimiz/baklava` | Baklava | Tepsi baklavalar. Çeşit ve fiyat gelene kadar yayınlanmaz |
 | `/ozel-gun-pastasi` | Özel gün pastası | Gün, kişi sayısı ve örnek pasta seçilir, WhatsApp'tan sorulur. Fiyat hesaplanmaz (`occasions.json`) |
-| `/hakkimizda` | Hikâyemiz | 1985, tabela, tezgâh, "Dükkândan kareler" (`shots.json`) |
+| `/hakkimizda` | Hikâyemiz | 1985, usta, "Bizde bir gün", "Dükkândan kareler" (`shots.json`) |
 | `/iletisim` | İletişim & Konum | Harita, saat, telefon |
 | `/siparis-bilgilendirme` | Sipariş koşulları | Teslim, iptal, alerjen, fiyat notu |
 | `/gizlilik` | Gizlilik (KVKK) | Kısa, veri toplanmıyor beyanı |

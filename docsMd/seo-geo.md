@@ -12,7 +12,7 @@
 | 1 | soğuk baklava Halkalı | `/lezzetlerimiz/tatlilar-ekler` |
 | 1 | baklava Halkalı, Halkalı baklavacı | `/lezzetlerimiz/baklava` |
 | 2 | Halkalı ekler, Halkalı kuru pasta, Halkalı sütlü tatlı | İlgili kategori |
-| 2 | Küçükçekmece doğum günü pastası | Yaş pasta (**özel sipariş yapılıyorsa**, teyit gerekli) |
+| 2 | Küçükçekmece doğum günü pastası | Özel gün pastası (yapıldığı teyit edildi, 20 Aralık 2026) |
 | 3 | Çavuşoğulları Pastahanesi (marka araması) | Ana sayfa |
 
 Kelime doldurma yapılmaz. Her sayfa tek bir niyete cevap verir.
@@ -27,8 +27,8 @@ Kelime doldurma yapılmaz. Her sayfa tek bir niyete cevap verir.
 | Sütlü Tatlılar | Sütlü Tatlılar ve Fiyatları, Çavuşoğulları Halkalı | Günlük hazırlanan sütlü tatlılar, gramaj ve porsiyon fiyatlarıyla. |
 | Tatlılar & Ekler | Soğuk Baklava, Ekler ve Tatlılar, Çavuşoğulları | Soğuk baklava, ekler ve geleneksel tatlılar. Fiyatlar KDV dahil, WhatsApp'tan sipariş kolay. |
 | Baklava | Halkalı Baklava Çeşitleri ve Fiyatları, Çavuşoğulları | Tepsi baklava çeşitleri 500 g fiyatlarıyla. Halkalı Merkez'den alın ya da WhatsApp'tan sipariş verin. |
-| Özel gün pastası | Doğum Günü ve Özel Gün Pastası, Çavuşoğulları Halkalı | Halkalı'da doğum günü, nişan ve kutlama pastası için gününüzü ve kişi sayısını seçin, fiyatı WhatsApp'tan sorun. |
-| Hikâyemiz | Hikâyemiz, Çavuşoğulları Pastahanesi | 1985 yılından bugüne Çavuşoğulları: tabelamız, tezgâhımız ve Halkalı'daki dükkânımızdan gerçek kareler. |
+| Özel gün pastası | Doğum Günü ve Özel Gün Pastası, Çavuşoğulları Halkalı | Halkalı'da doğum günü, nişan ve düğün pastası. Gününüzü, kişi sayısını ve yazıyı seçin, fiyatı WhatsApp'tan sorun. |
+| Hikâyemiz | Hikâyemiz, Çavuşoğulları Pastahanesi | 1985 yılından bugüne Çavuşoğulları: Gaziantepli bir pastanenin hikâyesi, ustamız ve Halkalı'daki dükkânımızdan kareler. |
 | İletişim | Adres, Telefon ve Saatler, Çavuşoğulları Pastahanesi | 1. Karadut Sokağı No:14, Halkalı Merkez, Küçükçekmece. Her gün 09:00–00:00. Tel: 0542 327 34 27. |
 
 Her sayfada **tek H1**, benzersiz title/description, kendine işaret eden `canonical`.
@@ -105,7 +105,7 @@ Ek şemalar: kategori sayfalarında `BreadcrumbList`, SSS'te `FAQPage` (zengin s
 ## 6. GEO
 
 - **Cevap önce:** her sayfanın ilk 1–2 cümlesi olgusal ve alıntılanabilir olur. Örnek: *"Çavuşoğulları Pastahanesi, İstanbul Küçükçekmece Halkalı Merkez, 1. Karadut Sokağı No:14'te hizmet veren bir pastanedir. Her gün 09:00–00:00 arası açıktır."*
-- **SSS bölümü (8 soru):** Nerede? Saatler? Nasıl sipariş verilir? Yaş pasta için ne kadar önce sipariş gerekir? Teslimat var mı? (cevap: paket servis var, bölge ve ücret WhatsApp'tan sorulur) Alerjen bilgisi? Soğuk baklava var mı? Fiyatlar KDV dahil mi? (Cevaplar işletmeden teyit edilir, tahminle yazılmaz.)
+- **SSS bölümü (9 soru):** Nerede? Saatler? Nasıl sipariş verilir? Yaş pasta için ne kadar önce sipariş gerekir? Teslimat var mı? (cevap: paket servis var, bölge ve ücret WhatsApp'tan sorulur) Alerjen bilgisi? Soğuk baklava var mı? Fiyatlar KDV dahil mi? (Cevaplar işletmeden teyit edilir, tahminle yazılmaz.)
 - **Yapılandırılmış sunum:** fiyatlar gerçek HTML `<table>` ile, madde işaretli listelerle. Yapay zekâ araçları düz, taranabilir metni daha doğru alıntılar.
 - **Güncellik:** fiyat sayfalarında "Son güncelleme: Aralık 2026" ve `dateModified`.
 - **Tutarlı varlık adı:** sitede, şemada, GBP'de aynı yazım.

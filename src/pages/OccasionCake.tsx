@@ -9,7 +9,7 @@ export default function OccasionCake() {
   return (
     <>
       <PageHeader title="Özel gün pastası">
-        <p>Yaş pastalarımız {sizes} kişilik boylarda hazırlanır, üzerine istediğiniz yazı yazılır. Gününüzü anlatın, gerisini WhatsApp’ta konuşalım.</p>
+        <p>Doğum günü, nişan ve düğün pastaları hazırlıyoruz. Yaş pastalarımız {sizes} kişiliktir, üzerine istediğiniz yazı yazılır. Daha kalabalıksanız onu da WhatsApp’ta konuşalım.</p>
       </PageHeader>
       <Container className="py-12 sm:py-bolum"><CakeRequest /></Container>
     </>
