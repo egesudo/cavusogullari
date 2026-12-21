@@ -1,5 +1,7 @@
 {
   "occasions": ["Doğum günü", "Nişan", "Düğün", "Yıl dönümü", "Başka bir gün"],
+  "toppers": ["mum", "yuzuk", "kurdele", "kalp", "cilek"],
+  "samples": ["İyi ki doğdun", "Bir ömür mutluluk", "Mutluluklar", "Nice yıllara", "Yazınız burada"],
   "teaser": "Doğum günü, nişan ve düğün pastaları yapıyoruz.",
   "moreGuests": "12 kişiden fazla"
 }

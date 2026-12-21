@@ -452,6 +452,142 @@ html:has(dialog[open]) {
   }
 }
 
+/* A21 Canlı pasta (CakeArt.tsx): granit tezgâhta altın ışık, kat kat kurulum, süs ve krema harfleri */
+.pasta-tezgah {
+  background: radial-gradient(70% 55% at 50% 62%, var(--granit-sicak) 0%, var(--granit-900) 100%);
+  box-shadow: var(--golge-kart-ust);
+}
+.pasta-sahne {
+  overflow: visible;
+}
+.yigin {
+  transition: translate var(--dur-slow) var(--ease-out);
+}
+.yigin-1 {
+  translate: 0 -78px;
+}
+.yigin-2 {
+  translate: 0 -40px;
+}
+.yigin-3 {
+  translate: 0 -6px;
+}
+.krema-yazi {
+  font-family: var(--font-baslik);
+  font-style: italic;
+  font-weight: 700;
+  fill: var(--cikolata);
+  stroke: var(--beyaz);
+  stroke-width: 3px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.krema-yazi-bos {
+  fill: var(--mermer-300);
+  stroke: none;
+}
+.pasta-sahne .alev,
+.pasta-sahne .damla,
+.pasta-sahne .kat,
+.pasta-sahne .susleme {
+  transform-box: fill-box;
+}
+.pasta-sahne .alev {
+  transform-origin: 50% 100%;
+}
+.pasta-sahne .damla {
+  transform-origin: 50% 0;
+}
+.pasta-sahne .kat,
+.pasta-sahne .susleme {
+  transform-origin: 50% 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-kur='bekle'] :is(.kat, .susleme, .krema-yazi) {
+    opacity: 0;
+  }
+  :is([data-kur='kur'], [data-kur='hazir']) .kat {
+    animation: kat-in 650ms var(--ease-out) both;
+  }
+  :is([data-kur='kur'], [data-kur='hazir']) .damla {
+    animation: damla-ak 700ms var(--ease-out) 250ms both;
+  }
+  :is([data-kur='kur'], [data-kur='hazir']) .susleme {
+    animation: susle-in 500ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+  [data-kur='kur'] .kat-1 {
+    animation-delay: 180ms;
+  }
+  [data-kur='kur'] .kat-2 {
+    animation-delay: 360ms;
+  }
+  [data-kur='kur'] .kat-1 .damla {
+    animation-delay: 430ms;
+  }
+  [data-kur='kur'] .kat-2 .damla {
+    animation-delay: 610ms;
+  }
+  [data-kur='kur'] .susleme {
+    animation-delay: 750ms;
+  }
+  [data-kur='kur'] .krema-yazi {
+    animation: susle-in 400ms var(--ease-out) 900ms both;
+  }
+  [data-kur] .harf {
+    animation: harf-in 320ms var(--ease-out) both;
+  }
+  [data-kur] .alev {
+    animation: alev 1.4s ease-in-out infinite alternate;
+  }
+}
+/* Hareket durdurulunca yarıda donmasın */
+:root[data-hareket='kapali'] .pasta-sahne :is(.kat, .damla, .susleme, .krema-yazi, .harf) {
+  animation: none !important;
+  opacity: 1 !important;
+}
+@keyframes kat-in {
+  from {
+    opacity: 0;
+    transform: translateY(-60px) scaleY(1.06);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(4px) scaleY(0.96);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes damla-ak {
+  from {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes susle-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.6);
+  }
+}
+@keyframes harf-in {
+  from {
+    fill-opacity: 0;
+    stroke-opacity: 0;
+  }
+  40% {
+    fill-opacity: 0.3;
+    stroke-opacity: 1;
+  }
+}
+@keyframes alev {
+  from {
+    transform: scale(1, 0.92) rotate(-3deg);
+  }
+  to {
+    transform: scale(0.94, 1.06) rotate(3deg);
+  }
+}
+
 /* Footer'daki "Animasyonları durdur" anahtarı <html data-hareket="kapali"> yazar. */
 :root[data-hareket='kapali'] * {
   animation-play-state: paused !important;

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest'
-import { business, categories, pricesUpdatedAt, products, productsIn, publishedCategories, reviews } from '.'
+import { business, categories, occasions, pricesUpdatedAt, products, productsIn, publishedCategories, reviews } from '.'
 import media from './media.json'
 import showcase from './showcase.json'
 
@@ -72,4 +72,9 @@ it('dönen vitrinin ürünleri satışta ve kesilmiş görseli var', () => {
     expect(products.find((p) => p.id === id)?.available, id).toBe(true)
     expect(Object.keys(media)).toContain(`vitrin-${id}`)
   }
+})
+
+it('her özel güne bir pasta süsü var', () => {
+  expect(occasions.toppers).toHaveLength(occasions.occasions.length)
+  expect(occasions.samples).toHaveLength(occasions.occasions.length)
 })

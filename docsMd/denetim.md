@@ -141,3 +141,12 @@ Yolda çıkan ve düzeltilen: "hareketi azalt" açıkken ana sayfa yana kayıyor
 - Bileşende yazılı adres ("Karadut Sokağı") ve sabit kapanış saati ("gece yarısı") veriye bağlandı.
 - Vite 8.4.5 yamasına geçildi.
 - Doğrulama: 7 sayfa, 2 genişlik, görseller gizli, canlıyla piksel karşılaştırması. Fark yalnızca değişen Hikâyemiz cümlesinde, gerisi aynı.
+
+## 11. Canlı pasta (21 Aralık 2026)
+
+Ana sayfadaki Özel gün bölümünde fotoğrafın yerine, seçtikçe değişen bir çizim pasta geldi. Kullanıcı kararı: canlı tezgâh, form sayfasında da aynı pasta, yazı krema el yazısı gibi.
+- Gün seçilince süs değişir: doğum günü mum, nişan kalp ve yüzük, düğün kurdele ve çiçek, yıl dönümü iki kalp, başka gün çilek. Kişi sayısı kat sayısını belirler (1–3). Yazı alt katın gövdesine, sosun altına sığacak boyda, gerekirse iki satır yazılır.
+- Ekrana girince katlar sırayla oturur, sos akar, süs ve yazı gelir (1,6 sn). Mumlar titrer. Hareket azaltılmışsa ve footer anahtarı kapalıysa bitmiş hâliyle durur.
+- Telefonda pasta seçimlerle yazı kutusunun arasındadır, yazarken görünür. Geniş ekranda sağdadır.
+- "Devamını anlatın" seçimleri forma taşır (yalnızca bellekte, bir kez). Formda da aynı pasta özetin üstünde durur, seçilen örnek pasta küçük kare olarak satırında görünür.
+- Doğrulama: 7 birleşim, 6 genişlik taşma yok, CSP 12 sayfa temiz, okunurluk ve klavye temiz, 100 test.

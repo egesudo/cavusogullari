@@ -151,6 +151,34 @@ export function useSunrise(sky: RefObject<SVGSVGElement | null>) {
 }
 
 /**
+ * A21 canlı pasta: ekranın altındaysa gizlenir, ekrana girince kat kat kurulur (index.css). Görünürdeyse hiç gizlenmez.
+ * "hazir": kurulum bitti, sonradan eklenen kat ve süs beklemeden gelir.
+ */
+export function useCakeBuild(svg: RefObject<SVGSVGElement | null>) {
+  const ok = useMotionOk()
+  useEffect(() => {
+    const el = svg.current!
+    if (!ok) return
+    if (el.getBoundingClientRect().top < innerHeight) {
+      el.setAttribute('data-kur', 'hazir')
+      return () => el.removeAttribute('data-kur')
+    }
+    el.setAttribute('data-kur', 'bekle')
+    let timer = 0
+    const stop = inView(el, () => {
+      if (el.getAttribute('data-kur') !== 'bekle') return
+      el.setAttribute('data-kur', 'kur')
+      timer = window.setTimeout(() => el.setAttribute('data-kur', 'hazir'), 1600)
+    }, { amount: 0.35 })
+    return () => {
+      stop()
+      clearTimeout(timer)
+      el.removeAttribute('data-kur')
+    }
+  }, [ok, svg])
+}
+
+/**
  * A15 bölüm girişi: ".belir" öğeleri ekrana girince yükselir, yan yana olanlar sırayla gelir. İçlerindeki dilim rakamı
  * kabarır, ".ikon-ciz" ikonları çizilir. Yalnızca ekranın altında kalan öğe gizlenir, görünen içerik hiç kaybolmaz.
  */

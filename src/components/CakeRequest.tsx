@@ -1,8 +1,10 @@
-import { useId, useState, type MouseEvent } from 'react'
+import { useEffect, useId, useState, type MouseEvent } from 'react'
 import { cakeSizes, occasions, photoNote, productsIn } from '../data'
+import { clearDraft, readDraft } from '../lib/cake-draft'
 import { pickupError, today } from '../lib/pickup'
 import { buildCakeLink, LIMITS } from '../lib/whatsapp'
 import Button from './Button'
+import CakeArt from './CakeArt'
 import ChipGroup from './ChipGroup'
 import Icon from './Icon'
 import Picture from './Picture'
@@ -15,7 +17,9 @@ const fieldClass = 'min-h-12 w-full rounded-xl border-2 border-granit-700 bg-whi
 /** Özel gün pastası isteği. Fiyat hesaplamaz, yazılanlar yalnızca WhatsApp mesajına girer, hiçbir yere kaydedilmez. */
 export default function CakeRequest() {
   const id = useId()
-  const [form, setForm] = useState({ occasion: occasions.occasions[0], guests: cakeSizes[0], cake: '', date: '', inscription: '', note: '' })
+  // Ana sayfadaki canlı pastadan gelindiyse seçimler aynen sürer. Sayfa doğrudan açılınca taslak yoktur, ilk HTML ile aynı başlar.
+  const [form, setForm] = useState(() => ({ occasion: occasions.occasions[0], guests: cakeSizes[0], cake: '', date: '', inscription: '', note: '', ...readDraft() }))
+  useEffect(clearDraft, [])
   const [checked, setChecked] = useState(false)
   const set = (patch: Partial<typeof form>) => setForm({ ...form, ...patch })
   const error = pickupError(form.date, '')
@@ -77,7 +81,7 @@ export default function CakeRequest() {
           </div>
           <div>
             <label htmlFor={`${id}-yazi`} className={labelClass}>Pastanın üzerine yazı</label>
-            <input id={`${id}-yazi`} type="text" autoComplete="off" maxLength={LIMITS.inscription} value={form.inscription} onChange={(e) => set({ inscription: e.target.value })} className={fieldClass} />
+            <input id={`${id}-yazi`} type="text" autoComplete="off" placeholder={occasions.samples[occasions.occasions.indexOf(form.occasion)]} maxLength={LIMITS.inscription} value={form.inscription} onChange={(e) => set({ inscription: e.target.value })} className={fieldClass} />
           </div>
         </div>
         <div>
@@ -88,7 +92,9 @@ export default function CakeRequest() {
       </div>
 
       <section aria-labelledby={`${id}-ozet`} className="overflow-hidden rounded-card bg-granit-900 text-mermer-100 shadow-kart-ust lg:sticky lg:top-32">
-        {cake && <Picture key={cake.id} name={cake.image.src} alt={cake.image.alt} sizes="(min-width: 1024px) 28rem, 92vw" className="aspect-4/3 w-full object-cover" />}
+        <div className="pasta-tezgah">
+          <CakeArt occasion={form.occasion} tiers={cakeSizes.indexOf(form.guests) + 1} inscription={form.inscription} className="mx-auto block w-full max-w-sm px-6 pt-12 pb-2" />
+        </div>
         <div className="p-6 sm:p-8">
           <h2 id={`${id}-ozet`} className="font-serif text-2xl font-semibold text-altin-300">{form.occasion === occasions.occasions.at(-1) ? 'Özel gün' : form.occasion} pastası</h2>
           {form.inscription.trim() && <p className="mt-2 font-serif text-xl break-words">“{form.inscription.trim()}”</p>}
@@ -100,7 +106,10 @@ export default function CakeRequest() {
             ].map(([term, value]) => (
               <div key={term} className="flex justify-between gap-6 py-2.5">
                 <dt>{term}</dt>
-                <dd className="text-right font-semibold">{value}</dd>
+                <dd className="flex items-center justify-end gap-3 text-right font-semibold">
+                  {term === 'Örnek pasta' && cake && <Picture key={cake.id} name={cake.image.src} alt="" sizes="3rem" className="size-10 shrink-0 rounded-lg object-cover" />}
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
