@@ -22,6 +22,8 @@
   --cikolata: #43210F;    /* fotoğraf kenarından akan çikolata: yalnızca süs */
   --sutlu-cikolata: #9A6238;
   --krema: #FFF8EA;
+  --beyaz: #FFFFFF;       /* kart, odak halkasının dış payı, logo zemini */
+  --dokunma: color-mix(in srgb, var(--altin-500) 25%, transparent); /* dokununca altın parıltı */
 
   /* Tipografi */
   --font-baslik: 'Fraunces', Georgia, 'Times New Roman', serif;
@@ -29,6 +31,14 @@
   --metin-h1: clamp(2.25rem, 6vw, 4rem);
   --metin-h2: clamp(2rem, 4.4vw, 3.25rem);       /* bölüm başlığı */
   --metin-vitrin: clamp(2.75rem, 7.2vw, 5.5rem); /* yalnızca ana sayfanın ilk başlığı */
+  --metin-ara: 1.875rem;                         /* ara başlık, saat, fiyat */
+  --metin-vitrin-ad: 1.75rem;                    /* dönen vitrinde öne gelen ürünün adı */
+  --metin-cip: 0.9375rem;                        /* kategori çubuğu, telefonda */
+  --metin-serit: clamp(1.2rem, 6.6vw, 1.9rem);   /* footer "pasta ◆ baklava ◆ fırın", telefonda */
+  --metin-yil: clamp(5.5rem, 19vw, 13rem);       /* Hikâyemiz'deki büyük kuruluş yılı (süs) */
+  --harf-genis: 0.08em;   /* footer şeridi */
+  --harf-daha: 0.12em;    /* altın üçlü (ana sayfa) */
+  --harf-acilis: 0.42em;  /* açılış ekranındaki alt yazı */
 
   /* Yerleşim */
   --genislik: 72rem;                         /* sayfa içeriği */
@@ -36,6 +46,16 @@
   --radius-kart: 1.25rem;
   --golge-kart: 0 1px 2px rgb(74 48 16 / 0.05), 0 10px 24px -16px rgb(74 48 16 / 0.22);
   --golge-kart-ust: 0 2px 4px rgb(74 48 16 / 0.06), 0 20px 36px -18px rgb(74 48 16 / 0.38);
+  --golge-kalkis: 0 8px 20px -14px rgb(74 48 16 / 0.45);       /* kart üzerine gelince */
+  --golge-kalkis-yok: 0 8px 20px -14px rgb(74 48 16 / 0);      /* aynı gölgenin başlangıcı, geçiş için */
+  --golge-baski: 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 36px -10px rgb(0 0 0 / 0.65); /* tezgâhtaki fotoğraf baskısı */
+  --golge-derin: 0 20px 60px rgb(0 0 0 / 0.5);                 /* açılış ekranındaki madalyon */
+
+  /* Katmanlar: üst üste binen öğelerin sırası (bölüm içi z-10 gibi yerel sıralar burada değil) */
+  --z-cubuk: 40;   /* üst çubuk ve mobil sepet çubuğu */
+  --z-atla: 50;    /* "İçeriğe geç" bağlantısı */
+  --z-ucan: 60;    /* sepete uçan dilim */
+  --z-acilis: 100; /* açılış ekranı */
 
   /* Hareket */
   --dur-fast: 150ms;      /* buton, çip */
@@ -48,7 +68,7 @@
 /* Tailwind'in hazır renkleri kapalı: yalnızca marka paleti kullanılabilir. */
 @theme inline {
   --color-*: initial;
-  --color-white: #fff;
+  --color-white: var(--beyaz);
   --color-granit-900: var(--granit-900);
   --color-granit-700: var(--granit-700);
   --color-kirmizi-600: var(--kirmizi-600);
@@ -82,4 +102,13 @@
   --text-h2--line-height: 1.12;
   --text-vitrin: var(--metin-vitrin);
   --text-vitrin--line-height: 1.02;
+  --text-ara: var(--metin-ara);
+  --text-ara--line-height: 1.2;
+  --text-vitrin-ad: var(--metin-vitrin-ad);
+  --text-cip: var(--metin-cip);
+  --text-serit: var(--metin-serit);
+  --text-yil: var(--metin-yil);
+  --tracking-genis: var(--harf-genis);
+  --tracking-daha: var(--harf-daha);
+  --tracking-acilis: var(--harf-acilis);
 }

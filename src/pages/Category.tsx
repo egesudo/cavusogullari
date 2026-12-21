@@ -34,7 +34,7 @@ export default function Category({ category: c }: { category: CategoryInfo }) {
         )}
         {groups.map(([group, items]) => (
           <section key={group} aria-label={group}>
-            <h2 className={groups.length > 1 ? 'mb-6 text-3xl font-semibold' : 'sr-only'}>{groups.length > 1 ? group : 'Çeşitler'}</h2>
+            <h2 className={groups.length > 1 ? 'mb-6 text-ara font-semibold' : 'sr-only'}>{groups.length > 1 ? group : 'Çeşitler'}</h2>
             <ul className="grid gap-5 md:grid-cols-2">
               {items.map((p) => (
                 <li key={p.id}><ProductCard product={p} compact /></li>

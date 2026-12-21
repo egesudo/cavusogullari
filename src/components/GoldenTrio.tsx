@@ -3,7 +3,7 @@ const delays = ['[animation-delay:600ms]', '[animation-delay:1100ms]', '[animati
 
 export default function GoldenTrio({ className = '' }: { className?: string }) {
   return (
-    <p className={`flex flex-wrap gap-x-3 sm:gap-x-5 font-serif font-light tracking-[0.12em] text-altin-300 ${className}`}>
+    <p className={`flex flex-wrap gap-x-3 sm:gap-x-5 font-serif font-light tracking-daha text-altin-300 ${className}`}>
       {['pasta…', 'baklava…', 'fırın…'].map((word, i) => (
         <span key={word} className={`parilti ${delays[i]}`}>{word}</span>
       ))}

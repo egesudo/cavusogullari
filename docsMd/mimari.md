@@ -52,7 +52,7 @@ src/
                CartDrawer, ReviewMarquee, Gallery, MapFacade, Faq, Footer
   pages/       Home, Category, About, Contact, OrderInfo, Privacy, NotFound
   styles/      tokens.css
-public/        images/  video/  fonts/  _headers  robots.txt
+public/        images/ (v/: içerik özetli, bir yıl önbellek)  video/  fonts/  robots.txt
 docs/          bu md dosyaları
 ```
 

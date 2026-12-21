@@ -1,6 +1,6 @@
 import media from '../data/media.json'
 
-const manifest: Record<string, { width: number; height: number; widths: number[] } | undefined> = media
+const manifest: Record<string, { width: number; height: number; widths: number[]; v: string } | undefined> = media
 
 interface Props {
   /** media.json içindeki ad, örn. "urun-ekler-01" */
@@ -24,12 +24,14 @@ export default function Picture({ name, alt, sizes, priority = false, className 
 
   if (!m) return <img src="/images/placeholder-4x5.webp" alt={alt} width={800} height={1000} {...common} />
 
-  const srcSet = (ext: string) => m.widths.map((w) => `/images/${name}-${w}.${ext} ${w}w`).join(', ')
+  // Ad içerik özetini taşır (scripts/media.mjs): görsel değişince adres de değişir
+  const file = (w: number, ext: string) => `/images/v/${name}-${m.v}-${w}.${ext}`
+  const srcSet = (ext: string) => m.widths.map((w) => `${file(w, ext)} ${w}w`).join(', ')
   return (
     <picture>
       <source type="image/avif" srcSet={srcSet('avif')} sizes={sizes} />
       <img
-        src={`/images/${name}-${m.width}.webp`}
+        src={file(m.width, 'webp')}
         alt={alt}
         srcSet={srcSet('webp')}
         sizes={sizes}

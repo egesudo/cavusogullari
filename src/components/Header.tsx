@@ -67,7 +67,7 @@ export default function Header() {
         </Container>
       </div>
 
-      <header className="ust-cubuk sticky top-0 z-40 bg-kutu-50">
+      <header className="ust-cubuk sticky top-0 z-(--z-cubuk) bg-kutu-50">
         <Container className="flex items-center justify-between gap-3 py-2">
           <Link to="/" aria-label={`${business.name}, ana sayfa`} className="shrink-0 rounded-xl">
             <Logo />

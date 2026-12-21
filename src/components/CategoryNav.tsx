@@ -21,7 +21,7 @@ export default function CategoryNav() {
             <NavLink
               to={`/lezzetlerimiz/${c.slug}`}
               className={({ isActive }) =>
-                `flex min-h-12 items-center gap-2 rounded-full border-2 px-3 font-semibold max-sm:text-[0.9375rem] sm:px-5 ${isActive ? 'border-granit-900 bg-granit-900 text-white' : 'border-mermer-300 bg-white hover:border-granit-700'}`
+                `flex min-h-12 items-center gap-2 rounded-full border-2 px-3 font-semibold max-sm:text-cip sm:px-5 ${isActive ? 'border-granit-900 bg-granit-900 text-white' : 'border-mermer-300 bg-white hover:border-granit-700'}`
               }
             >
               <Icon name={icons[c.slug]} className="size-5 sm:size-6" />

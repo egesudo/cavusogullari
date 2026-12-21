@@ -7,7 +7,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "d55f3baf"
   },
   "baklava-tepsileri": {
     "width": 576,
@@ -16,7 +17,8 @@
       320,
       480,
       576
-    ]
+    ],
+    "v": "4bebd670"
   },
   "dis-cephe-kose": {
     "width": 765,
@@ -25,7 +27,8 @@
       320,
       480,
       765
-    ]
+    ],
+    "v": "b2a5ebf0"
   },
   "dukkan-ici": {
     "width": 576,
@@ -34,7 +37,8 @@
       320,
       480,
       576
-    ]
+    ],
+    "v": "89bd8017"
   },
   "kare-pastalar": {
     "width": 1120,
@@ -44,7 +48,8 @@
       480,
       800,
       1120
-    ]
+    ],
+    "v": "18090079"
   },
   "kare-tepsiler": {
     "width": 1200,
@@ -54,7 +59,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "32202524"
   },
   "kare-tezgah": {
     "width": 1200,
@@ -64,7 +70,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "fabff23c"
   },
   "kare-vitrin": {
     "width": 1200,
@@ -74,17 +81,20 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "81c7a38e"
   },
   "logo": {
     "width": 950,
     "height": 502,
     "widths": [
+      160,
       320,
       480,
       800,
       950
-    ]
+    ],
+    "v": "68afc15c"
   },
   "urun-aile-boyu-karisik-ekler": {
     "width": 1200,
@@ -94,7 +104,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "592788d0"
   },
   "urun-antep-fistikli-cikolatali-pasta": {
     "width": 1200,
@@ -104,7 +115,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "b0a2d27e"
   },
   "urun-antep-fistikli-frambuaz-muz-cikolatali-pasta": {
     "width": 1200,
@@ -114,7 +126,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "ae77bfcc"
   },
   "urun-beyaz-inci-pasta": {
     "width": 1200,
@@ -124,7 +137,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "24bf63ea"
   },
   "urun-cikolatali-ekler": {
     "width": 1200,
@@ -134,7 +148,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "3a7d68b6"
   },
   "urun-cilek-muz-cikolata": {
     "width": 1200,
@@ -144,7 +159,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "2e831adb"
   },
   "urun-cilekli-cikolata": {
     "width": 516,
@@ -153,7 +169,8 @@
       320,
       480,
       516
-    ]
+    ],
+    "v": "64c2a90d"
   },
   "urun-findik-cikolatali-pasta": {
     "width": 1200,
@@ -163,7 +180,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "052ad769"
   },
   "urun-frambuaz-muz-vanilyali-pasta": {
     "width": 1200,
@@ -173,7 +191,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "a615bcd0"
   },
   "urun-frambuazli-ekler": {
     "width": 1200,
@@ -183,7 +202,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "e4b44f4f"
   },
   "urun-frambuazli-trilece": {
     "width": 1200,
@@ -193,7 +213,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "7835f649"
   },
   "urun-guvec-sutlac": {
     "width": 1200,
@@ -203,7 +224,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "86d00ad3"
   },
   "urun-ibiza-tatli": {
     "width": 1200,
@@ -213,7 +235,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "a7578e6a"
   },
   "urun-karamelli-trilece": {
     "width": 1200,
@@ -223,7 +246,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "08729afe"
   },
   "urun-karisik-ekler": {
     "width": 1200,
@@ -233,7 +257,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "d51f6118"
   },
   "urun-karisik-kuru-pasta": {
     "width": 1200,
@@ -243,7 +268,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "951b61b2"
   },
   "urun-kazandibi": {
     "width": 1200,
@@ -253,7 +279,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "1502f9b0"
   },
   "urun-kus-yuvasi": {
     "width": 1200,
@@ -263,7 +290,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "340508f3"
   },
   "urun-lotuslu-ekler": {
     "width": 1200,
@@ -273,7 +301,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "af3f11ed"
   },
   "urun-orman-meyveli-cikolatali-pasta": {
     "width": 1200,
@@ -283,7 +312,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "3c649865"
   },
   "urun-orman-meyveli-ekler": {
     "width": 1200,
@@ -293,7 +323,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "b18c3bbf"
   },
   "urun-profiterollu-cikolatali-pasta": {
     "width": 1200,
@@ -303,7 +334,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "41be92f7"
   },
   "urun-soguk-baklava": {
     "width": 1200,
@@ -313,7 +345,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "f5ae89bf"
   },
   "urun-soguk-kadayif": {
     "width": 516,
@@ -322,7 +355,8 @@
       320,
       480,
       516
-    ]
+    ],
+    "v": "56d92df4"
   },
   "urun-tatli-kuru-pasta": {
     "width": 1200,
@@ -332,7 +366,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "43b17b24"
   },
   "urun-tuzlu-kuru-pasta": {
     "width": 516,
@@ -341,7 +376,8 @@
       320,
       480,
       516
-    ]
+    ],
+    "v": "c8041cd2"
   },
   "urun-un-kurabiyesi": {
     "width": 1200,
@@ -351,7 +387,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "23950716"
   },
   "urun-vanilyali-ekler": {
     "width": 1200,
@@ -361,7 +398,8 @@
       480,
       800,
       1200
-    ]
+    ],
+    "v": "cd48fd66"
   },
   "usta": {
     "width": 900,
@@ -371,7 +409,8 @@
       480,
       800,
       900
-    ]
+    ],
+    "v": "a52beb19"
   },
   "vitrin-cilek-muz-cikolata": {
     "width": 1000,
@@ -381,7 +420,8 @@
       480,
       800,
       1000
-    ]
+    ],
+    "v": "e181f116"
   },
   "vitrin-frambuazli-trilece": {
     "width": 640,
@@ -390,7 +430,8 @@
       320,
       480,
       640
-    ]
+    ],
+    "v": "40294e69"
   },
   "vitrin-guvec-sutlac": {
     "width": 640,
@@ -399,7 +440,8 @@
       320,
       480,
       640
-    ]
+    ],
+    "v": "3dda835c"
   },
   "vitrin-ibiza-tatli": {
     "width": 640,
@@ -408,7 +450,8 @@
       320,
       480,
       640
-    ]
+    ],
+    "v": "007258e3"
   },
   "vitrin-karamelli-trilece": {
     "width": 640,
@@ -417,7 +460,8 @@
       320,
       480,
       640
-    ]
+    ],
+    "v": "66e309fa"
   },
   "vitrin-karisik-ekler": {
     "width": 640,
@@ -426,7 +470,8 @@
       320,
       480,
       640
-    ]
+    ],
+    "v": "6a75bcb7"
   },
   "vitrin-kazandibi": {
     "width": 640,
@@ -435,7 +480,8 @@
       320,
       480,
       640
-    ]
+    ],
+    "v": "0afba5bc"
   },
   "vitrin-soguk-baklava": {
     "width": 640,
@@ -444,7 +490,8 @@
       320,
       480,
       640
-    ]
+    ],
+    "v": "2c8b96e2"
   },
   "vitrin-tatli-kuru-pasta": {
     "width": 640,
@@ -453,6 +500,7 @@
       320,
       480,
       640
-    ]
+    ],
+    "v": "0046f7c8"
   }
 }

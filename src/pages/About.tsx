@@ -24,7 +24,7 @@ export default function About() {
 
       <Container className="grid items-center gap-12 py-bolum md:grid-cols-[6fr_5fr] lg:gap-20">
         <div>
-          <p className="font-serif text-[clamp(5.5rem,19vw,13rem)] leading-[0.85] font-semibold tracking-tight">{business.founded}</p>
+          <p className="font-serif text-yil leading-[0.85] font-semibold tracking-tight">{business.founded}</p>
           <h2 className="mt-8 text-h2 font-semibold">Logomuzdaki defnenin arasında bu yıl yazar.</h2>
           <div className="mt-5 max-w-prose space-y-4 text-lg">
             <p>Çavuşoğulları’nın hikâyesi {business.founded}’te başladı. Tabelamızdaki “Gaziantepli” sözü de boşuna durmaz: bizim için baklava, tatlıdan önce memlekettir.</p>

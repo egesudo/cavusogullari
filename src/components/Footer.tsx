@@ -64,7 +64,7 @@ export default function Footer() {
       <Container className="relative pt-14 lg:grid lg:grid-cols-[auto_auto_1fr_auto_auto] lg:items-center lg:gap-4 lg:pt-20">
         <TeaGlass className="hidden w-32 -rotate-3 lg:block" />
         <Cookies className="hidden w-24 translate-y-9 rotate-6 lg:block" />
-        <p className="flex flex-wrap items-center justify-center gap-x-[2.6vw] gap-y-1 font-serif text-[clamp(1.2rem,6.6vw,1.9rem)] font-light tracking-[0.08em] text-altin-300 sm:gap-x-4 sm:text-5xl lg:max-xl:gap-x-3 lg:max-xl:text-4xl">
+        <p className="flex flex-wrap items-center justify-center gap-x-[2.6vw] gap-y-1 font-serif text-serit font-light tracking-genis text-altin-300 sm:gap-x-4 sm:text-5xl lg:max-xl:gap-x-3 lg:max-xl:text-4xl">
           {['pasta', 'baklava', 'fırın'].map((word, i) => (
             <span key={word} className="inline-flex items-center gap-x-[2.6vw] sm:gap-x-4">
               {i > 0 && <Slice className="w-3 sm:w-4" />}
@@ -85,7 +85,7 @@ export default function Footer() {
       <Container className="relative grid grid-cols-2 gap-x-6 gap-y-12 py-14 lg:grid-cols-[1.25fr_1.5fr_1fr_1fr] lg:gap-x-10 lg:py-20">
         <div className="relative flex flex-col items-start max-lg:col-span-2 sm:max-lg:col-span-1">
           <Eclair className="absolute top-4 right-0 w-21 -rotate-12 max-[22.4rem]:hidden lg:hidden" />
-          <span className="inline-block rounded-card bg-white px-5 py-4 shadow-kart-ust"><Logo alt={`Gaziantepli ${business.name} logosu`} className="h-24" /></span>
+          <span className="inline-block rounded-card bg-white px-5 py-4 shadow-kart-ust"><Logo alt={`Gaziantepli ${business.name} logosu`} className="h-24" sizes="11.4rem" /></span>
           <p className="mt-5 font-serif text-2xl leading-snug text-altin-300">{business.brand.slogan}</p>
           <p className="mt-1">{business.founded}’ten beri</p>
           <Button variant="whatsapp" href={buildAskLink()} icon={<WhatsAppIcon />} className="mt-5 whitespace-nowrap lg:max-xl:px-4">WhatsApp ile Sipariş</Button>

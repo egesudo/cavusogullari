@@ -46,3 +46,14 @@ it.each([
 ])('%s / %s kontrastı en az %s', (text, background, min) => {
   expect(contrast(text, background)).toBeGreaterThanOrEqual(min)
 })
+
+// Renk, yazı boyu, harf aralığı ve katman tokendan gelir (tokens.css). Footer çizimleri (Treats.tsx) resimdir, muaf.
+const sources = import.meta.glob(['/src/**/*.{ts,tsx,css}', '!/src/**/*.test.*', '!/src/styles/tokens.css', '!/src/components/Treats.tsx'], { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+it.each([
+  ['ham renk', /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(/],
+  ['elle yazılmış yazı boyu', /\btext-\[(?:\d|clamp|calc|min|max)/],
+  ['elle yazılmış harf aralığı', /\btracking-\[/],
+  ['ham katman sırası', /\bz-(?:[2-9]\d|\d{3,})\b|z-index:\s*(?:[2-9]\d|\d{3,})/],
+])('%s yalnızca tokens.css içinde', (_, pattern) => {
+  expect(Object.entries(sources).filter(([, code]) => pattern.test(code)).map(([file]) => file)).toEqual([])
+})

@@ -129,3 +129,15 @@ Karar: altyapı, sepet ve WhatsApp akışı korunur, görünüm büyür ve sakin
 Yolda çıkan ve düzeltilen: "hareketi azalt" açıkken ana sayfa yana kayıyordu (ekran okuyucu metni yorum şeridinden taşıyordu).
 
 İşletme doğruladı: kuruluş 1985; doğum günü, nişan ve düğün pastası yapılıyor. Beklenen: özel gün pastasının kaç gün önceden istendiği, ustanın fotoğraf izni.
+
+## 10. Genel denetim ve Faz A (21 Aralık 2026)
+
+**Ölçüm (11 sayfa, yavaş 4G ve 4 kat yavaş telefon):** düzen kayması her sayfada 0, ana içerik 1,2–2,7 sn, sayfa 290–490 KB. Güvenlik, klavye, okunurluk, bağlantı ve üst veri denetimleri temiz. Açılışta takılma 0,5–2 sn (tek parça 133 KB JS, 62 KB'ı React): Faz B. Ana sayfa telefonda 15,4 ekran: Faz C.
+
+**Faz A'da yapılanlar**
+- Görseller içerik özetli adla `images/v/` altına taşındı (yeniden kodlanmadan, 348 dosya). Bir yıl önbellekte kalır, görsel değişince adres de değişir. Aynı girdiden aynı bayt çıktığı doğrulandı, yani özet boşuna değişmez.
+- Logoya 160 px boy eklendi, her yerde kendi genişliğine göre seçilir: telefonda 320 yerine 160 px iner.
+- Tokenlar: ham renkler (13), elle yazılmış yazı boyları (4) ve harf aralıkları (3), gölgeler ve katman sırası `tokens.css`'e alındı. Kuralı koruyan 4 test eklendi.
+- Bileşende yazılı adres ("Karadut Sokağı") ve sabit kapanış saati ("gece yarısı") veriye bağlandı.
+- Vite 8.4.5 yamasına geçildi.
+- Doğrulama: 7 sayfa, 2 genişlik, görseller gizli, canlıyla piksel karşılaştırması. Fark yalnızca değişen Hikâyemiz cümlesinde, gerisi aynı.

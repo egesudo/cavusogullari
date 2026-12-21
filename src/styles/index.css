@@ -12,7 +12,7 @@
     color: var(--granit-900);
     font-family: var(--font-govde);
     line-height: 1.6;
-    -webkit-tap-highlight-color: rgb(201 162 74 / 0.25); /* dokununca altın parıltı */
+    -webkit-tap-highlight-color: var(--dokunma);
   }
 
   h1,
@@ -37,7 +37,7 @@
   :focus-visible {
     outline: 2px solid var(--karamel-500);
     outline-offset: 2px;
-    box-shadow: 0 0 0 6px #fff;
+    box-shadow: 0 0 0 6px var(--beyaz);
   }
 }
 
@@ -145,7 +145,7 @@ html:has(dialog[open]) {
   /* Logodaki kırmızı-beyaz-yeşil halkanın düz hali: üst çubuğun altı ve footer */
   .bant {
     height: 6px;
-    background: linear-gradient(var(--kirmizi-600) 0 2px, #fff 2px 4px, var(--yesil-500) 4px);
+    background: linear-gradient(var(--kirmizi-600) 0 2px, var(--beyaz) 2px 4px, var(--yesil-500) 4px);
   }
 
   /* Baklava dilimi deseni: rengi bulunduğu öğenin metin renginden alır. */
@@ -172,7 +172,7 @@ html:has(dialog[open]) {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 60;
+    z-index: var(--z-ucan);
     width: 28px;
     height: 36px;
     background: var(--altin-500);
@@ -202,7 +202,7 @@ html:has(dialog[open]) {
   }
   /* A3: iki kez parlar, 5 saniyeyi geçmez */
   .parilti {
-    background: linear-gradient(100deg, var(--altin-300) 40%, #fff 50%, var(--altin-300) 60%) 100% 0 / 300% 100%;
+    background: linear-gradient(100deg, var(--altin-300) 40%, var(--beyaz) 50%, var(--altin-300) 60%) 100% 0 / 300% 100%;
     background-clip: text;
     color: transparent;
     animation: parilti 1.6s var(--ease-out) 2 both;
@@ -275,10 +275,10 @@ html:has(dialog[open]) {
 }
 @keyframes ust-golge {
   from {
-    box-shadow: 0 8px 20px -14px rgb(74 48 16 / 0);
+    box-shadow: var(--golge-kalkis-yok);
   }
   to {
-    box-shadow: 0 8px 20px -14px rgb(74 48 16 / 0.45);
+    box-shadow: var(--golge-kalkis);
   }
 }
 @keyframes sayfa-git {
@@ -486,7 +486,7 @@ html:has(dialog[open]) {
 [data-acilis] .acilis {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-acilis);
   display: block;
   color: var(--altin-300);
 }
@@ -525,8 +525,8 @@ html:has(dialog[open]) {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px var(--kirmizi-600), 0 0 0 6px #fff, 0 0 0 8px var(--yesil-500), 0 20px 60px rgb(0 0 0 / 0.5);
+  background: var(--beyaz);
+  box-shadow: 0 0 0 3px var(--kirmizi-600), 0 0 0 6px var(--beyaz), 0 0 0 8px var(--yesil-500), var(--golge-derin);
   animation: acilis-otur 700ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 .acilis-logo {
@@ -690,7 +690,7 @@ g:nth-of-type(9) > .acilis-oge > * {
   padding: 4%;
   border-radius: 4px;
   background: linear-gradient(var(--cikolata) 6%, var(--sutlu-cikolata) 22%, var(--krema) 52%);
-  box-shadow: 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 36px -10px rgb(0 0 0 / 0.65);
+  box-shadow: var(--golge-baski);
 }
 /* Üzerine gelinen veya klavyeyle seçilen baskı doğrulur, öne çıkar */
 .baski:is(:hover, :focus-within) {

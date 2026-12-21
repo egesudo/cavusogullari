@@ -21,7 +21,7 @@ export default function InstagramSection() {
         <div>
           <div className="flex items-center gap-4">
             <span className="flex size-20 shrink-0 items-center justify-center rounded-full border-3 border-kirmizi-600 bg-white p-2 ring-3 ring-yesil-500 sm:size-24">
-              <Logo className="h-auto" />
+              <Logo className="h-auto" sizes="5rem" />
             </span>
             <p className="min-w-0">
               <span className="block font-semibold break-words sm:text-lg">@{handle}</span>

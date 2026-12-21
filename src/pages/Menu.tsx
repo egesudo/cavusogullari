@@ -17,7 +17,7 @@ export default function Menu() {
             </li>
           ))}
         </ul>
-        <h2 className="mt-16 mb-4 text-3xl font-semibold">Fiyat listesi</h2>
+        <h2 className="mt-16 mb-4 text-ara font-semibold">Fiyat listesi</h2>
         <PriceTable products={products} />
       </Container>
     </>

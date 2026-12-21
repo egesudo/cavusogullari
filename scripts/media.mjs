@@ -5,6 +5,7 @@
 // yeni kare eklenince bir kez: REALESRGAN=<realesrgan-ncnn-vulkan.exe yolu> npm run media
 // Gerçek fotoğraf gelince: ürün kimliğiyle image-video/urun/ içine koy (örn. soguk-baklava.jpg), komutu yeniden çalıştır.
 import { execFile } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync } from 'node:fs'
 import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -15,9 +16,15 @@ import sharp from 'sharp'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const raw = join(root, 'image-video')
-const out = join(root, 'public', 'images')
+const images = join(root, 'public', 'images')
+// Adında içerik özeti olan dosyalar: değişince adı da değişir, bu yüzden tarayıcı bir yıl saklayabilir (vercel.json)
+const out = join(images, 'v')
 const net = join(raw, 'net')
 const WIDTHS = [320, 480, 800, 1200]
+/** Küçük görünen görsellere ek dar boy */
+const EXTRA = { logo: [160] }
+/** CSS, açılış betiği ve paylaşım görselleri bu dosyaları adıyla çağırır: özetsiz kopyası da yazılır */
+const FIXED = { logo: [480, 800] }
 
 // Ürün panosu (P1, yapay zekâ üretimi, geçici): satırların y aralığı ve karelerin x aralıkları
 const BOARD = 'Gemini_Generated_Image_ukigubukigubukig.jpg'
@@ -41,30 +48,43 @@ const rows = [
   },
 ]
 
-/** name → { width, height, widths }: Picture bileşeni buradan okur. */
+/** name → { width, height, widths, v }: Picture bileşeni buradan okur. v: bütün çıktıların özeti, dosya adında. */
 const only = process.argv[2] ?? ''
 const manifest = only ? JSON.parse(await readFile(join(root, 'src', 'data', 'media.json'), 'utf8')) : {}
+
+/** Boy sırasıyla avif ve webp baytlarının özeti. sharp aynı girdiden aynı baytı üretir, yani görsel değişmedikçe ad değişmez. */
+function versionOf(files) {
+  const hash = createHash('sha256')
+  for (const { avif, webp } of files) hash.update(avif).update(webp)
+  return hash.digest('hex').slice(0, 8)
+}
 
 async function write(name, image) {
   const { data, info } = await image.toBuffer({ resolveWithObject: true })
   // Küçük kaynak büyütülmez: kendi genişliği en büyük seçenek olur.
-  const widths = [...new Set([...WIDTHS.filter((w) => w < info.width), Math.min(info.width, WIDTHS.at(-1))])]
-  await Promise.all(
-    widths.flatMap((w) => {
+  const widths = [...new Set([...(EXTRA[name] ?? []), ...WIDTHS.filter((w) => w < info.width), Math.min(info.width, WIDTHS.at(-1))])].sort((a, b) => a - b)
+  const files = await Promise.all(
+    widths.map(async (w) => {
       const resized = sharp(data).resize(w)
-      return [
-        resized.clone().avif({ quality: 55 }).toFile(join(out, `${name}-${w}.avif`)),
-        resized.clone().webp({ quality: 64 }).toFile(join(out, `${name}-${w}.webp`)),
-      ]
+      return { w, avif: await resized.clone().avif({ quality: 55 }).toBuffer(), webp: await resized.clone().webp({ quality: 64 }).toBuffer() }
     }),
   )
+  const v = versionOf(files)
+  await Promise.all(
+    files.flatMap(({ w, avif, webp }) => [
+      writeFile(join(out, `${name}-${v}-${w}.avif`), avif),
+      writeFile(join(out, `${name}-${v}-${w}.webp`), webp),
+      ...(FIXED[name]?.includes(w) ? [writeFile(join(images, `${name}-${w}.webp`), webp)] : []),
+    ]),
+  )
   const width = widths.at(-1)
-  manifest[name] = { width, height: Math.round((info.height * width) / info.width), widths }
+  manifest[name] = { width, height: Math.round((info.height * width) / info.width), widths, v }
 }
 
 await mkdir(out, { recursive: true })
 // Önceki çıktılar silinir ki ölçüsü değişen görselin eski dosyaları kalmasın.
-for (const f of await readdir(out)) if (/^(urun|vitrin|dis-cephe|baklava|dukkan|kare|logo|usta).*-\d+\.(avif|webp)$/.test(f) && f.startsWith(only)) await rm(join(out, f))
+await mkdir(out, { recursive: true })
+for (const f of await readdir(out)) if (f.startsWith(only)) await rm(join(out, f))
 const jobs = []
 /** Büyütülecek küçük kareler: [ad, görsel] */
 const small = []

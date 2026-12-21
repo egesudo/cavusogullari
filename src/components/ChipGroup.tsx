@@ -24,7 +24,7 @@ export default function ChipGroup<T extends string | number>({ legend, options, 
         {options.map((o) => (
           <label
             key={o.value}
-            className="relative inline-flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center rounded-full border-2 border-granit-700 bg-white px-4 font-semibold whitespace-nowrap transition-colors duration-(--dur-fast) has-checked:border-granit-900 has-checked:bg-granit-900 has-checked:text-white has-checked:[transition:color_150ms,border-color_150ms,background-color_0s_400ms] has-focus-visible:shadow-[0_0_0_6px_#fff] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-karamel-500"
+            className="relative inline-flex min-h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center rounded-full border-2 border-granit-700 bg-white px-4 font-semibold whitespace-nowrap transition-colors duration-(--dur-fast) has-checked:border-granit-900 has-checked:bg-granit-900 has-checked:text-white has-checked:[transition:color_150ms,border-color_150ms,background-color_0s_400ms] has-focus-visible:shadow-[0_0_0_6px_var(--beyaz)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-karamel-500"
           >
             <input
               type="radio"

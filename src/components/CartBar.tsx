@@ -15,7 +15,7 @@ export default function CartBar() {
   }, [shown])
   if (!shown) return null
   return (
-    <div ref={bar} className="alt-cubuk sticky bottom-0 z-40 border-t border-mermer-300 bg-kutu-50 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+    <div ref={bar} className="alt-cubuk sticky bottom-0 z-(--z-cubuk) border-t border-mermer-300 bg-kutu-50 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
       <button
         type="button"
         aria-haspopup="dialog"

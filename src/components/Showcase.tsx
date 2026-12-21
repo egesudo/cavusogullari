@@ -80,7 +80,7 @@ export default function Showcase() {
           <div className="flex flex-col items-start justify-between gap-4 border-t border-white/40 pt-5 sm:max-lg:flex-row sm:max-lg:items-end xl:flex-row xl:items-end">
             <p>
               <span className="block text-sm font-semibold">Vitrinde şimdi</span>
-              <span ref={name} className="block font-serif text-[1.75rem] leading-tight whitespace-nowrap font-semibold text-altin-300">{front.name}</span>
+              <span ref={name} className="block font-serif text-vitrin-ad leading-tight whitespace-nowrap font-semibold text-altin-300">{front.name}</span>
               <Price value={priceFor(front.pricing, firstChoice(front.pricing))} className="text-2xl text-white" />{' '}
               <span className="text-sm">{unitOf(front.pricing)}, KDV dahil</span>
             </p>

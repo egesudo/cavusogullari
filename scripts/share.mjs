@@ -38,7 +38,7 @@ await mkdir(join(pub, 'og'), { recursive: true })
 
 await Promise.all(
   cards.map(async ({ name, title, image }) => {
-    const photo = await embed(`images/${image}-${media[image].width}.webp`, 'image/webp')
+    const photo = await embed(`images/v/${image}-${media[image].v}-${media[image].width}.webp`, 'image/webp')
     const html = `<!doctype html><meta charset="utf-8"><style>
       @font-face{font-family:S;src:url(${serifExt});font-weight:100 900}@font-face{font-family:S;src:url(${serif});font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}
       @font-face{font-family:B;src:url(${sansExt});font-weight:100 900}@font-face{font-family:B;src:url(${sans});font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F}

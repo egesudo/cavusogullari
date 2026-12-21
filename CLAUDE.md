@@ -15,7 +15,7 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Küçük, odaklı değişiklik yap. Tüm dosyayı yeniden yazma.
 
 ## Notlar
-- Görseller `npm run media` ile üretilir (src/data/media.json'u da yazar), `Picture` bileşeniyle basılır.
+- Görseller `npm run media` ile üretilir (src/data/media.json'u da yazar), `Picture` bileşeniyle basılır. Dosyalar `public/images/v/ad-<özet>-<boy>` adını alır, bir yıl önbellekte kalır: görsele elle yol yazma, hep `Picture` (CSS ve açılışın çağırdığı `logo-480/800.webp` istisna, `FIXED`).
 - Küçük ürün kareleri Real-ESRGAN ile büyütülüp `image-video/net/` içinde saklanır (repoda yok, silme). Yeni kare eklenince: `REALESRGAN=<exe yolu> npm run media`.
 - Palet logo, tabela ve Instagram'dan gelir (tasarim-yonu.md §4). Kırmızı yalnızca eylem, fiyat, bağlantı; yeşil buton yalnızca WhatsApp.
 - Videolarda oynat/duraklat düğmesi YOK (kullanıcı kararı): görününce bir kez oynar, kendiliğinden durur. Klipler 5 sn'yi geçmez.
@@ -41,3 +41,4 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.
 - Dönen vitrin (Lezzetlerimiz başı): `components/Showcase.tsx`, ürünler `src/data/showcase.json` (çevrede tam 8 ürün, `index.css` halkayı 8'e böler). Zemini kesilmiş görseller `npm run vitrin` (`scripts/vitrin.mjs`) ile `image-video/vitrin/` içine, sonra `npm run media -- vitrin` ile siteye girer. Kırmızı zemin burada kullanıcı kararıdır, üstünde altın yalnızca büyük yazıda.
 - `npm run media` bütün görselleri baştan üretir (4-5 dakika). Tek grup için adın başını yaz: `npm run media -- vitrin`.
+- Renk, yazı boyu, harf aralığı, gölge ve katman sırası yalnızca `tokens.css` içinde. `tokens.test.ts` başka dosyada ham renk, `text-[…]`, `tracking-[…]` ve 20 üstü `z-` görürse kırılır (Treats.tsx çizim olduğu için muaf). Yeni değer gerekirse önce token ekle.

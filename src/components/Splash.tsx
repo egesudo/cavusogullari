@@ -108,7 +108,7 @@ export default function Splash() {
           </div>
           <p className="acilis-ad">
             <span className="block text-4xl leading-tight font-semibold sm:text-6xl">{first}</span>
-            <span className="mt-1 block text-base font-light tracking-[0.42em] text-mermer-100 sm:text-xl">{rest.join(' ').toLocaleUpperCase('tr')}</span>
+            <span className="mt-1 block text-base font-light tracking-acilis text-mermer-100 sm:text-xl">{rest.join(' ').toLocaleUpperCase('tr')}</span>
           </p>
         </div>
       </div>

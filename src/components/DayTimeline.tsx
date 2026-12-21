@@ -61,9 +61,9 @@ const night = (
 /** Sıra lib/open-status.ts dayStep ile aynıdır */
 const steps: { time: string; title: string; text: string; ink: string; art: ReactNode }[] = [
   { time: meydan.hours.opens, title: 'Meydan uyanır', text: `${meydan.name} şubemiz günün ilk müşterisine kapısını açar.`, ink: 'text-granit-900', art: shop },
-  { time: business.hours.opens, title: 'Vitrin ışıklanır', text: 'Karadut Sokağı’nda raflarda yaş pastalar, tezgâhta tepsi tepsi baklava sizi bekler.', ink: 'text-granit-900', art: showcase },
+  { time: business.hours.opens, title: 'Vitrin ışıklanır', text: 'Merkezde raflarda yaş pastalar, tezgâhta tepsi tepsi baklava sizi bekler.', ink: 'text-granit-900', art: showcase },
   { time: 'Gün boyu', title: 'Çayı da koyarız', text: 'Ayaküstü uğrayana bile bir çay, yanına küçük bir ikram.', ink: 'text-kutu-50', art: tea },
-  { time: business.hours.closes, title: 'Son dilim', text: 'Gece yarısı ışıkları kapatırız. Ertesi gün yine buradayız.', ink: 'text-altin-300', art: night },
+  { time: business.hours.closes, title: 'Son dilim', text: `${business.hours.closes === '00:00' ? 'Gece yarısı ışıkları' : 'Işıkları'} kapatırız. Ertesi gün yine buradayız.`, ink: 'text-altin-300', art: night },
 ]
 
 /** Bizde bir gün: gün doğumundan geceye akan gökyüzü. Bilgisayarda yatay, telefonda ve tablette dikey. */
@@ -98,7 +98,7 @@ export default function DayTimeline() {
                   </svg>
                 </div>
                 <div className="py-4 lg:px-5 lg:pt-7 lg:pb-0">
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-3xl font-semibold">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-ara font-semibold">
                     {s.time}
                     {now === i && <span className="rounded-full bg-granit-900 px-3 py-1 font-sans text-sm text-altin-300">Şu an</span>}
                   </p>

@@ -18,7 +18,7 @@ export default function SignBadge({ spin = false, className = 'size-32' }: Props
   return (
     <svg viewBox="0 0 200 200" aria-hidden className={`shrink-0 ${spin ? 'rozet-don' : ''} ${className}`}>
       {/* Logodaki çift halka: dışta kırmızı, içte yeşil */}
-      <circle cx="100" cy="100" r="98" fill="#fff" stroke="var(--kirmizi-600)" strokeWidth="4" />
+      <circle cx="100" cy="100" r="98" fill="var(--beyaz)" stroke="var(--kirmizi-600)" strokeWidth="4" />
       <circle cx="100" cy="100" r="93" fill="none" stroke="var(--yesil-500)" strokeWidth="2.5" />
       <path id={id} d="M100 177a77 77 0 1 1 .1 0" fill="none" />
       <text fill="var(--kirmizi-600)" fontFamily="var(--font-baslik)" fontSize="17" fontWeight="700">
