@@ -28,7 +28,10 @@ Güncel palet, gerekçesi ve kontrastlar: `tasarim-yonu.md` §4. Tek kaynak `src
 
 ## 4. Tipografi
 
-- **Başlık:** Fraunces (sıcak, yumuşak serif). **Gövde:** Figtree. Alternatif başlık: Playfair Display.
+- **Başlık:** Fraunces, optik boy eksenli değişken dosya: tarayıcı büyük başlıkta ince-kalın kontrastı kendisi açar. Kalınlık 500 (`font-zarif`), büyük başlıkta harf aralığı -0,012em. **Gövde:** Instrument Sans (21 Aralık 2026'ya kadar Figtree).
+- **Bölüm üst etiketi:** `ust-etiket` (küçük, büyük harf, 0,2em aralık, önünde altın çizgi). Açık zeminde `text-granit-700`, koyu zeminde `text-altin-300`. Altın açık zeminde küçük yazıda AA tutmaz, kırmızı yalnızca eylem içindir.
+- Fiyat ve tablo rakamları eşit genişlikte (`tabular-nums`, `.font-serif` ve `table` için tabanda).
+- İtalik dosyası yok: servis çalışanı `fonts/` altındaki her dosyayı herkese indirir (+86 KB). Krema yazıdaki eğiklik tarayıcınındır.
 - Self-host, `font-display: swap`, yalnızca `latin` + `latin-ext` alt kümesi.
 - **Türkçe testi (zorunlu):** `İĞÜŞÖÇ ığüşöç` cümlesi her ağırlıkta denenir. Özellikle büyük **İ** ve küçük **ı**.
 - Ölçek: gövde 16–18 px, H1 `clamp(2.25rem, 6vw, 4rem)`, satır yüksekliği gövdede 1,6.

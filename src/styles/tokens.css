@@ -27,7 +27,11 @@
 
   /* Tipografi */
   --font-baslik: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-govde: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-govde: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --kalinlik-baslik: 500;   /* serif başlık: kalın değil, zarif. Optik boy büyük başlıkta kontrastı kendisi açar */
+  --harf-baslik: -0.012em;  /* büyük başlık biraz sıkı */
+  --metin-etiket: 0.8125rem; /* bölüm üst etiketi: küçük, büyük harf */
+  --harf-etiket: 0.2em;
   --metin-h1: clamp(2.25rem, 6vw, 4rem);
   --metin-h2: clamp(2rem, 4.4vw, 3.25rem);       /* bölüm başlığı */
   --metin-vitrin: clamp(2.75rem, 7.2vw, 5.5rem); /* yalnızca ana sayfanın ilk başlığı */
@@ -111,4 +115,8 @@
   --tracking-genis: var(--harf-genis);
   --tracking-daha: var(--harf-daha);
   --tracking-acilis: var(--harf-acilis);
+  --tracking-baslik: var(--harf-baslik);
+  --tracking-etiket: var(--harf-etiket);
+  --text-etiket: var(--metin-etiket);
+  --font-weight-zarif: var(--kalinlik-baslik);
 }

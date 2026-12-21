@@ -7,7 +7,7 @@ export default function Price({ value, className = 'text-ara text-kirmizi-600' }
   const text = useRef<HTMLSpanElement>(null)
   useOnChange(value, (before) => slideIn(text.current, value > before ? 10 : -10))
   return (
-    <span ref={text} className={`inline-block font-serif font-semibold ${className}`}>
+    <span ref={text} className={`inline-block font-serif font-zarif ${className}`}>
       {formatPrice(value)}
     </span>
   )

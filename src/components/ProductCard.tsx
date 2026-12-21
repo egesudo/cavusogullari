@@ -45,7 +45,7 @@ export default function ProductCard({ product: p, compact = false }: Props) {
         <SliceReveal>{photo}</SliceReveal>
       )}
       <div className={compact ? '' : 'p-5 pb-4'}>
-        <h3 className={`font-semibold ${compact ? 'text-xl' : 'text-2xl'}`}>{p.name}</h3>
+        <h3 className={`font-zarif ${compact ? 'text-xl' : 'text-2xl'}`}>{p.name}</h3>
         {p.short && <p className="mt-1">{p.short}</p>}
       </div>
       <div className={`flex flex-1 flex-col ${compact ? 'col-span-2' : 'px-5 pb-5'}`}>

@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <Container className="flex flex-col items-center py-bolum text-center">
       <SignBadge spin className="size-40" />
-      <h1 className="mt-8 text-h1 font-semibold">Bu tepsi boş çıktı</h1>
+      <h1 className="mt-8 text-h1 font-zarif">Bu tepsi boş çıktı</h1>
       <p className="mt-4 text-lg">Aradığınız sayfa taşınmış ya da hiç olmamış olabilir.</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button href="/lezzetlerimiz">Lezzetlerimize bakın</Button>

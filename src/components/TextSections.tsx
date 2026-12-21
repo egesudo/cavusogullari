@@ -13,7 +13,7 @@ export default function TextSections({ sections, updated }: { sections: Section[
       <div className="max-w-prose space-y-8 text-lg">
         {sections.map((s) => (
           <section key={s.title}>
-            <h2 className="text-2xl font-semibold">{s.title}</h2>
+            <h2 className="text-2xl font-zarif">{s.title}</h2>
             <p className="mt-2">{s.text}</p>
             {s.list && (
               <ul className="mt-3 list-disc space-y-1 pl-6 marker:text-karamel-500">

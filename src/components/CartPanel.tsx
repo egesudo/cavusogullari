@@ -81,7 +81,7 @@ export default function CartPanel() {
       {...{ closedby: 'any' }}
     >
       <div className="flex items-center justify-between border-b border-mermer-300 py-2 pr-3 pl-5">
-        <h2 id={`${id}-baslik`} ref={title} tabIndex={-1} className="text-2xl font-semibold focus-visible:shadow-none focus-visible:outline-none">Sepetiniz</h2>
+        <h2 id={`${id}-baslik`} ref={title} tabIndex={-1} className="text-2xl font-zarif focus-visible:shadow-none focus-visible:outline-none">Sepetiniz</h2>
         <button type="button" onClick={() => dialog.current!.close()} aria-label="Sepeti kapat" className="inline-flex size-12 cursor-pointer items-center justify-center rounded-full text-kirmizi-600 hover:bg-mermer-100">
           <Icon name="kapat" />
         </button>
@@ -116,7 +116,7 @@ export default function CartPanel() {
                     <div>
                       <div className="flex justify-between gap-3">
                         <h3 className="font-sans font-semibold">{p.name}</h3>
-                        <p className="font-serif text-lg font-semibold whitespace-nowrap text-kirmizi-600">{formatPrice(priceFor(p.pricing, item.selection))}</p>
+                        <p className="font-serif text-lg font-zarif whitespace-nowrap text-kirmizi-600">{formatPrice(priceFor(p.pricing, item.selection))}</p>
                       </div>
                       <p className="text-sm">{option}</p>
                       {line.inscription && <p className="text-sm break-words">Yazı: {line.inscription}</p>}
@@ -147,7 +147,7 @@ export default function CartPanel() {
 
             <fieldset className="mt-2 border-t border-mermer-300 pt-5">
               <legend className="sr-only">Teslim bilgileri</legend>
-              <p aria-hidden className="font-serif text-xl font-semibold">Teslim bilgileri</p>
+              <p aria-hidden className="font-serif text-xl font-zarif">Teslim bilgileri</p>
               {business.delivery.courier && (
                 <div className="mt-3">
                   <ChipGroup

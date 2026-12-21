@@ -23,6 +23,17 @@
     text-wrap: balance;
   }
 
+  h1,
+  h2 {
+    letter-spacing: var(--harf-baslik);
+  }
+
+  /* Fiyat ve saat rakamları eşit genişlikte: alt alta hizalanır, değişirken titremez */
+  .font-serif,
+  table {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -851,4 +862,24 @@ g:nth-of-type(9) > .acilis-oge > * {
   color: transparent;
   background: url('/images/baklava-tepsi.svg') center / clamp(16px, 2.6vw, 32px);
   background-clip: text;
+}
+
+/* Bölüm üst etiketi: küçük, büyük harf, geniş aralık; önünde altın çizgi (süs). Açık zeminde granit, koyu zeminde altın (.koyu içinde). */
+@utility ust-etiket {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-govde);
+  font-size: var(--metin-etiket);
+  font-weight: 600;
+  letter-spacing: var(--harf-etiket);
+  line-height: 1.4;
+  text-transform: uppercase;
+  &::before {
+    width: 2rem;
+    height: 2px;
+    flex: none;
+    background: var(--altin-500);
+    content: '';
+  }
 }

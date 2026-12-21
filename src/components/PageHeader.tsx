@@ -17,7 +17,7 @@ export default function PageHeader({ title, children, trail = [] }: Props) {
       <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
       <Container className="relative py-10 sm:py-14">
         <Breadcrumb current={title} trail={trail} />
-        <h1 className="mt-2 text-h1 font-semibold text-altin-300">{title}</h1>
+        <h1 className="mt-2 text-h1 font-zarif text-altin-300">{title}</h1>
         {children && <div className="mt-4 max-w-2xl text-lg">{children}</div>}
       </Container>
     </div>

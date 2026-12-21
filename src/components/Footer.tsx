@@ -26,7 +26,7 @@ const Slice = ({ className = 'w-3' }: { className?: string }) => (
 )
 
 const Heading = ({ id, children }: { id?: string; children: ReactNode }) => (
-  <h2 id={id} className="mb-3 flex items-center gap-3 text-2xl font-semibold text-altin-300"><Slice className="w-4" />{children}</h2>
+  <h2 id={id} className="mb-3 flex items-center gap-3 text-2xl font-zarif text-altin-300"><Slice className="w-4" />{children}</h2>
 )
 
 const PageLink = ({ to, children }: { to: string; children: ReactNode }) => (
@@ -102,7 +102,7 @@ export default function Footer() {
           </ul>
           {places.map((p) => (
             <div key={p.id} className="mt-5 border-l-2 border-altin-500 pl-4">
-              <h3 className="font-semibold text-altin-300">{p.name}</h3>
+              <h3 className="font-zarif text-altin-300">{p.name}</h3>
               <p>{p.line}</p>
               <p><OpenStatus hours={p.hours} /></p>
             </div>

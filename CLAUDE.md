@@ -38,7 +38,8 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - Dükkândan kareler: fotoğrafların üstüne ve büyüyen pencereye yazı KONMAZ (kullanıcı kararı), `shots.json` `title` yalnızca ekran okuyucu içindir. Saçılma yerleri `index.css` `.baski:nth-child` içinde, kare eklenince oraya da yer yazılır.
 - Renkli pastane çizimleri `components/Treats.tsx` içinde (footer). Süstür, `aria-hidden` kalır, yazının üstüne binmez.
 - Site PWA: `scripts/sw.js` derlemede `dist/sw.js` olur. Sayfalar önce ağdan gelir, kayıtlı kopya yalnızca internetsizken. Manifest `npm run share` ile yazılır, elle düzenleme.
-- Figtree'de `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.
+- Gövde fontu Instrument Sans, onda `₺` yok (sistem fontuna düşer). Fiyatlar `font-serif` (Fraunces) ile yazılır. `★` ve `→` iki fontta da yok, SVG ikon kullan.
+- Serif başlıklar `font-zarif` (500) ile yazılır, `font-semibold` yalnızca gövde fontunda (etiket, buton). Bölüm başlığının üstüne `ust-etiket` konur. `public/fonts/` altına konan her dosya servis çalışanıyla herkese iner: kullanılmayan font koyma. Font değişince `npm run share`.
 - Dönen vitrin (Lezzetlerimiz başı): `components/Showcase.tsx`, ürünler `src/data/showcase.json` (çevrede tam 8 ürün, `index.css` halkayı 8'e böler). Zemini kesilmiş görseller `npm run vitrin` (`scripts/vitrin.mjs`) ile `image-video/vitrin/` içine, sonra `npm run media -- vitrin` ile siteye girer. Kırmızı zemin burada kullanıcı kararıdır, üstünde altın yalnızca büyük yazıda.
 - `npm run media` bütün görselleri baştan üretir (4-5 dakika). Tek grup için adın başını yaz: `npm run media -- vitrin`.
 - Renk, yazı boyu, harf aralığı, gölge ve katman sırası yalnızca `tokens.css` içinde. `tokens.test.ts` başka dosyada ham renk, `text-[…]`, `tracking-[…]` ve 20 üstü `z-` görürse kırılır (Treats.tsx çizim olduğu için muaf). Yeni değer gerekirse önce token ekle.

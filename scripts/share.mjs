@@ -17,8 +17,8 @@ const embed = async (file, type) => `data:${type};base64,${(await readFile(join(
 const [business, categories, { products }, media] = await Promise.all(['business.json', 'categories.json', 'products.json', 'media.json'].map(data))
 const font = (f) => embed(`fonts/${f}`, 'font/woff2')
 const [serif, serifExt, sans, sansExt, logo, pattern] = await Promise.all([
-  font('fraunces-latin-wght-normal.woff2'), font('fraunces-latin-ext-wght-normal.woff2'),
-  font('figtree-latin-wght-normal.woff2'), font('figtree-latin-ext-wght-normal.woff2'),
+  font('fraunces-latin-opsz-normal.woff2'), font('fraunces-latin-ext-opsz-normal.woff2'),
+  font('instrument-sans-latin-wght-normal.woff2'), font('instrument-sans-latin-ext-wght-normal.woff2'),
   embed('images/logo-800.webp', 'image/webp'), embed('images/dilim-desen.svg', 'image/svg+xml'),
 ])
 const tokens = await readFile(join(root, 'src', 'styles', 'tokens.css'), 'utf8')
@@ -45,7 +45,7 @@ await Promise.all(
       *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden;background:${color('granit-900')};color:${color('mermer-100')};font:30px/1.4 B}
       i{position:absolute;inset:0;background:${color('altin-500')};opacity:.15;mask:url(${pattern}) center/64px 80px}
       main{position:relative;display:flex;align-items:center;justify-content:space-between;height:630px;padding:0 80px}
-      h1{font:600 ${title.length > 18 ? 76 : 92}px/1.08 S;color:${color('altin-300')};max-width:600px}p{margin-top:28px}
+      h1{font:500 ${title.length > 18 ? 76 : 92}px/1.08 S;color:${color('altin-300')};max-width:600px}p{margin-top:28px}
       header{display:flex;align-items:center;gap:20px;margin-bottom:36px}header img{display:block;width:250px;padding:14px 20px;border-radius:20px;background:#fff;box-sizing:content-box}
       .k{width:384px;height:512px;object-fit:cover;border-radius:50% 50% 20px 20px/37.5% 37.5% 20px 20px;border:3px solid ${color('altin-500')}}
     b{position:absolute;inset:auto 0 0;height:18px;background:linear-gradient(${color('kirmizi-600')} 0 6px,#fff 6px 12px,${color('yesil-500')} 12px)}

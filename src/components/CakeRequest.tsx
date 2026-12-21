@@ -96,7 +96,7 @@ export default function CakeRequest() {
           <CakeArt occasion={form.occasion} tiers={cakeSizes.indexOf(form.guests) + 1} inscription={form.inscription} className="mx-auto block w-full max-w-sm px-6 pt-12 pb-2" />
         </div>
         <div className="p-6 sm:p-8">
-          <h2 id={`${id}-ozet`} className="font-serif text-2xl font-semibold text-altin-300">{form.occasion === occasions.occasions.at(-1) ? 'Özel gün' : form.occasion} pastası</h2>
+          <h2 id={`${id}-ozet`} className="font-serif text-2xl font-zarif text-altin-300">{form.occasion === occasions.occasions.at(-1) ? 'Özel gün' : form.occasion} pastası</h2>
           {form.inscription.trim() && <p className="mt-2 font-serif text-xl break-words">“{form.inscription.trim()}”</p>}
           <dl className="mt-5 divide-y divide-granit-700 border-y border-granit-700">
             {[

@@ -38,7 +38,7 @@ export default function ProductDialog({ product: p, initial, onClose }: Props) {
     >
       <div className="p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
-          <h2 id={`${id}-ad`} className="text-2xl font-semibold">{p.name}</h2>
+          <h2 id={`${id}-ad`} className="text-2xl font-zarif">{p.name}</h2>
           <button
             type="button"
             onClick={() => dialog.current!.close()}

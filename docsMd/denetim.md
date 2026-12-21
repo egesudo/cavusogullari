@@ -22,7 +22,7 @@ Sitenin temeli sağlam: kimliği belli, hızlı, erişilebilir, sipariş akış�
 |---|---|---|---|
 | Renk | Beyaz kart, neredeyse beyaz zeminde kayboluyor | Kart/zemin kontrastı 1,02 | Düzeltilmeli |
 | Renk | Kırmızı yalnızca eylem ve fiyat, yeşil düğme yalnızca WhatsApp | Kural tutarlı uygulanmış | Korunmalı |
-| Tipografi | Fraunces başlık, Figtree metin, akışkan H1 | Kademeler tutarlı | Korunmalı |
+| Tipografi | Fraunces başlık, Figtree metin, akışkan H1 (21 Aralık 2026: Instrument Sans, bkz. §12) | Kademeler tutarlı | Korunmalı |
 | Boşluk | Bölüm aralıkları tek değişkenden geliyor | `--bosluk-bolum` | Korunmalı |
 | İkon | Aynı set farklı kalınlıkta görünüyor | Çizgi 1,17 ile 3,21 px arasında | Düzeltilmeli |
 | İkon | Üç simge yanlış okunuyor | Yol tarifi "gönder" uçağı, çay bardağı satranç taşı, pasta dilimi yazıcı gibi | Düzeltilmeli |
@@ -150,3 +150,20 @@ Ana sayfadaki Özel gün bölümünde fotoğrafın yerine, seçtikçe değişen 
 - Telefonda pasta seçimlerle yazı kutusunun arasındadır, yazarken görünür. Geniş ekranda sağdadır.
 - "Devamını anlatın" seçimleri forma taşır (yalnızca bellekte, bir kez). Formda da aynı pasta özetin üstünde durur, seçilen örnek pasta küçük kare olarak satırında görünür.
 - Doğrulama: 7 birleşim, 6 genişlik taşma yok, CSP 12 sayfa temiz, okunurluk ve klavye temiz, 100 test.
+
+## 12. Tipografi: resmî ve premium (21 Aralık 2026)
+
+**İnceleme:** Fraunces yalnızca kalınlık ekseniyle yüklüydü, optik boy 14'te (küçük metin ayarı) sabitti: büyük başlık tombul ve yumuşak görünüyordu. Başlıklar 600 kalınlıktaydı. Figtree yuvarlak ve samimi, kurumsal ağırlığı azdı. Bölümlerde üst etiket yoktu.
+
+**Yapılanlar**
+- Fraunces optik boy eksenli dosyaya geçti (yumuşak ve oynak harfler kapalı). Başlık kalınlığı 600'den 500'e indi (`font-zarif`, 35 yer), büyük başlıkta harf aralığı biraz sıkı.
+- Gövde Figtree yerine Instrument Sans. Eski font dosyaları kaldırıldı.
+- 13 bölüme üst etiket (LEZZETLERİMİZ, ÖZEL GÜN PASTASI…). Türkçe büyük harf doğru (VİTRİNDEN).
+- Fiyat ve tablo rakamları eşit genişlikte. Paylaşım görselleri yeni fontla yeniden üretildi.
+
+**Plandan sapmalar**
+- Gerçek İtalik eklenmedi: servis çalışanı her font dosyasını herkese indirdiği için +86 KB olurdu.
+- Yazı ölçeği değiştirilmedi: mevcut boylar ölçüldü, 1,25 oranına zaten yakın (20, 24, 30, 52, 64 px). Değiştirmek her sayfanın düzenini oynatırdı.
+- Yük: sayfa başına +60–66 KB (bütçe +60). Düzen kayması 0, ilk görünme süresi kötüleşmedi.
+
+**Doğrulama:** Türkçe harfler iki fontta var, `₺` yalnızca Fraunces'ta (önceki gibi). 6 genişlikte taşma 0, CSP 12 sayfa temiz, okunurluk ve klavye temiz (bilinen iki yanlış alarm), 100 test.

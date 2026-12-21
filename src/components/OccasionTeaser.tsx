@@ -24,7 +24,8 @@ export default function OccasionTeaser() {
     <section aria-labelledby="ozel-gun" className="bg-mermer-100 py-bolum">
       <Container className="grid items-center gap-10 md:grid-cols-[6fr_5fr] lg:gap-16">
         <div>
-          <h2 id="ozel-gun" className="belir text-h2 font-semibold">O günün pastası sizin anlattığınız gibi olsun.</h2>
+          <p className="belir ust-etiket mb-3 text-granit-700">Özel gün pastası</p>
+          <h2 id="ozel-gun" className="belir text-h2 font-zarif">O günün pastası sizin anlattığınız gibi olsun.</h2>
           <p className="mt-5 max-w-prose text-lg">
             {occasions.teaser} Günü ve kişi sayısını seçin, üzerine yazılacak sözü yazın, pasta burada şekillensin. Fiyatı WhatsApp’ta konuşalım.
           </p>

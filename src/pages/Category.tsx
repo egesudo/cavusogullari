@@ -26,7 +26,7 @@ export default function Category({ category: c }: { category: CategoryInfo }) {
         {c.slug === 'yas-pasta' && (
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-card bg-mermer-100 p-6 sm:px-8">
             <div>
-              <h2 className="text-2xl font-semibold">Özel bir gün mü var?</h2>
+              <h2 className="text-2xl font-zarif">Özel bir gün mü var?</h2>
               <p className="mt-1">Günü, kişi sayısını ve yazıyı seçin, size özel pastayı konuşalım.</p>
             </div>
             <Button variant="ikincil" href="/ozel-gun-pastasi">Özel gün pastası</Button>
@@ -34,7 +34,7 @@ export default function Category({ category: c }: { category: CategoryInfo }) {
         )}
         {groups.map(([group, items]) => (
           <section key={group} aria-label={group}>
-            <h2 className={groups.length > 1 ? 'mb-6 text-ara font-semibold' : 'sr-only'}>{groups.length > 1 ? group : 'Çeşitler'}</h2>
+            <h2 className={groups.length > 1 ? 'mb-6 text-ara font-zarif' : 'sr-only'}>{groups.length > 1 ? group : 'Çeşitler'}</h2>
             <ul className="grid gap-5 md:grid-cols-2">
               {items.map((p) => (
                 <li key={p.id}><ProductCard product={p} compact /></li>

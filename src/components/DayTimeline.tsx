@@ -74,7 +74,8 @@ export default function DayTimeline() {
   return (
     <section aria-labelledby="gun" className="py-bolum">
       <Container>
-        <h2 id="gun" className="belir text-h2 font-semibold">Bizde bir gün</h2>
+        <p className="belir ust-etiket mb-3 text-granit-700">Gün boyu</p>
+        <h2 id="gun" className="belir text-h2 font-zarif">Bizde bir gün</h2>
         <p className="mt-3 text-lg">Sabahın ilk ışığından gece yarısına.</p>
         <div className="relative mt-10">
           <div aria-hidden className="gokyuzu absolute inset-y-0 left-0 w-30 overflow-hidden rounded-card sm:w-44 lg:inset-x-0 lg:bottom-auto lg:h-88 lg:w-full">
@@ -98,11 +99,11 @@ export default function DayTimeline() {
                   </svg>
                 </div>
                 <div className="py-4 lg:px-5 lg:pt-7 lg:pb-0">
-                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-ara font-semibold">
+                  <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-serif text-ara font-zarif">
                     {s.time}
                     {now === i && <span className="rounded-full bg-granit-900 px-3 py-1 font-sans text-sm text-altin-300">Şu an</span>}
                   </p>
-                  <h3 className="mt-2 text-xl font-semibold">{s.title}</h3>
+                  <h3 className="mt-2 text-xl font-zarif">{s.title}</h3>
                   <p className="mt-1 text-lg">{s.text}</p>
                 </div>
               </li>

@@ -24,8 +24,8 @@ export default function About() {
 
       <Container className="grid items-center gap-12 py-bolum md:grid-cols-[6fr_5fr] lg:gap-20">
         <div>
-          <p className="font-serif text-yil leading-[0.85] font-semibold tracking-tight">{business.founded}</p>
-          <h2 className="mt-8 text-h2 font-semibold">Logomuzdaki defnenin arasında bu yıl yazar.</h2>
+          <p className="font-serif text-yil leading-[0.85] font-zarif tracking-tight">{business.founded}</p>
+          <h2 className="mt-8 text-h2 font-zarif">Logomuzdaki defnenin arasında bu yıl yazar.</h2>
           <div className="mt-5 max-w-prose space-y-4 text-lg">
             <p>Çavuşoğulları’nın hikâyesi {business.founded}’te başladı. Tabelamızdaki “Gaziantepli” sözü de boşuna durmaz: bizim için baklava, tatlıdan önce memlekettir.</p>
             <p>Vitrinimizde baklavanın yanında yaş pastalar, ekler ve sütlü tatlılar da var. Hepsinin tarifi ayrı, ama kuralı bir: kapıdan giren misafirdir.</p>
@@ -49,7 +49,8 @@ export default function About() {
             className="mx-auto aspect-3/4 w-full max-w-md rounded-card object-cover shadow-kart-ust"
           />
           <div>
-            <h2 id="usta" className="belir text-h2 font-semibold">Kutu kapanmadan usta bir kez daha bakar.</h2>
+            <p className="belir ust-etiket mb-3 text-granit-700">Ustalık</p>
+            <h2 id="usta" className="belir text-h2 font-zarif">Kutu kapanmadan usta bir kez daha bakar.</h2>
             <div className="mt-5 max-w-prose space-y-4 text-lg">
               <p>Önlüğün yakası kırmızı, kolu yeşildir. Logomuzun renkleri, işin başındakinin üstünde durur.</p>
               <p>Dilimler kutuya yan yana, sıkı sıkı dizilir. Acele etmeyiz, çünkü o kutu birazdan bir bayram sofrasına, bir kız istemeye ya da içten bir teşekküre gidecek.</p>
@@ -65,7 +66,8 @@ export default function About() {
       <section aria-labelledby="kareler" className="relative overflow-clip bg-granit-900 py-bolum text-mermer-100">
         <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
         <Container className="relative">
-          <h2 id="kareler" className="belir text-h2 font-semibold text-altin-300">Dükkândan kareler</h2>
+          <p className="belir ust-etiket mb-3 text-altin-300">Dükkândan</p>
+          <h2 id="kareler" className="belir text-h2 font-zarif text-altin-300">Dükkândan kareler</h2>
           <p className="mt-3 mb-10 max-w-prose text-lg">Hepsi kendi dükkânımızdan. Büyütmek için dokunun.</p>
           <Gallery />
         </Container>

@@ -21,7 +21,7 @@ export default function Contact() {
       </PageHeader>
       <Container className="grid gap-10 pt-bolum pb-10 lg:grid-cols-2">
         <div>
-          <h2 className="text-2xl font-semibold">{business.name}</h2>
+          <h2 className="text-2xl font-zarif">{business.name}</h2>
           <dl className="mt-6 space-y-6 text-lg">
             <div>
               <dt className={termClass}><Icon name="konum" /> Adres</dt>

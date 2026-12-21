@@ -34,7 +34,7 @@ export default function PriceTable({ products }: { products: Product[] }) {
                   <th scope="rowgroup" rowSpan={rows.length} className="py-3 pr-4 align-top font-semibold">{group}</th>
                 )}
                 <td className="py-3 pr-4">{r.label}</td>
-                <td className="py-3 text-right font-serif text-lg font-semibold whitespace-nowrap text-kirmizi-600">{r.price}</td>
+                <td className="py-3 text-right font-serif text-lg font-zarif whitespace-nowrap text-kirmizi-600">{r.price}</td>
               </tr>
             ))}
           </tbody>

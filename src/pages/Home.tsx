@@ -21,7 +21,7 @@ import { addressLine, directionsUrl } from '../lib/maps'
 import { hoursText } from '../lib/open-status'
 import { buildAskLink } from '../lib/whatsapp'
 
-const headingClass = 'belir text-h2 font-semibold'
+const headingClass = 'belir text-h2 font-zarif'
 const featured = products.filter((p) => p.featured)
 
 // Alıntılar reviews.json'daki yorumlardan kelimesi kelimesine alınır.
@@ -60,6 +60,7 @@ export default function Home() {
 
       <section aria-labelledby="tepsiler" className="pt-8 pb-bolum">
         <Container>
+          <p className="belir ust-etiket mb-3 text-granit-700">Lezzetlerimiz</p>
           <h2 id="tepsiler" className={headingClass}>Beş tepsi, beş lezzet</h2>
         </Container>
         <ul className="mx-auto mt-8 grid max-w-site gap-5 px-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:pb-3 sm:grid-cols-2 sm:px-8 lg:grid-cols-6">
@@ -73,6 +74,7 @@ export default function Home() {
 
       <section aria-labelledby="one-cikanlar" className="bg-mermer-100 py-bolum">
         <Container>
+          <p className="belir ust-etiket mb-3 text-granit-700">Vitrinden</p>
           <h2 id="one-cikanlar" className={headingClass}>Öne çıkanlar</h2>
           <p className="mt-2 max-w-prose">Müşteri yorumlarında adı geçen yaş pasta, soğuk baklava ve eklerden birer çeşit. Miktarı seçin, sepete ekleyin.</p>
           <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -86,13 +88,14 @@ export default function Home() {
 
       <section aria-labelledby="nasil" className="py-bolum">
         <Container>
+          <p className="belir ust-etiket mb-3 text-granit-700">Sipariş</p>
           <h2 id="nasil" className={headingClass}>Nasıl sipariş verilir?</h2>
           <ol className="mt-8 grid gap-8 md:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="belir flex gap-4">
-                <span aria-hidden className="dilim-rakam flex h-16 w-14 shrink-0 items-center justify-center bg-kirmizi-600 font-serif text-xl font-semibold text-white">{i + 1}</span>
+                <span aria-hidden className="dilim-rakam flex h-16 w-14 shrink-0 items-center justify-center bg-kirmizi-600 font-serif text-xl font-zarif text-white">{i + 1}</span>
                 <div>
-                  <h3 className="text-xl font-semibold">{s.title}</h3>
+                  <h3 className="text-xl font-zarif">{s.title}</h3>
                   <p className="mt-1">{s.text}</p>
                 </div>
               </li>
@@ -113,6 +116,7 @@ export default function Home() {
             className="mx-auto aspect-4/5 w-full max-w-md rounded-card border border-altin-500"
           />
           <div>
+            <p className="belir ust-etiket mb-3 text-altin-300">Ustalık</p>
             <h2 id="tezgah" className={`${headingClass} text-altin-300`}>Tepsiden tezgâha</h2>
             <p className="mt-4 max-w-prose text-lg">
               Baklavalar tezgâhta tepsi tepsi durur. Günün çeşitlerini ve fiyatlarını WhatsApp’tan sorabilirsiniz.
@@ -133,6 +137,7 @@ export default function Home() {
             className="kemer mx-auto aspect-3/4 w-full max-w-md"
           />
           <div>
+            <p className="belir ust-etiket mb-3 text-granit-700">Pastanemiz</p>
             <h2 id="ruh" className={headingClass}>İçeri buyurun</h2>
             <p className="mt-3 text-lg">Pastanemizi en iyi müşterilerimiz anlatıyor.</p>
             <ul className="mt-8 space-y-7">
@@ -140,7 +145,7 @@ export default function Home() {
                 <li key={v.title} className="belir flex gap-4">
                   <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-mermer-100 text-yesil-700"><Icon name={v.icon} className="size-7" draw /></span>
                   <div>
-                    <h3 className="text-xl font-semibold">{v.title}</h3>
+                    <h3 className="text-xl font-zarif">{v.title}</h3>
                     <p>“{v.quote}” <span className="whitespace-nowrap">{v.author}</span></p>
                   </div>
                 </li>
@@ -158,6 +163,7 @@ export default function Home() {
             <path className="buhar [animation-delay:1s]" d="M24 16c-3-3 3-5 0-9" />
             <path d="M11 21h18c.6 5-3 8-3 13 0 4.500 4 7 4 12 0 4-2.500 6-6 6h-8c-3.500 0-6-2-6-6 0-5 4-7.500 4-12 0-5-3.600-8-3-13ZM12 28h16M4 56h32" />
           </svg>
+          <p className="belir ust-etiket mb-3 text-granit-700">Misafirlerimiz</p>
           <h2 id="yorumlar" className={headingClass}>Çay eşliğinde yorumlar</h2>
         </Container>
         <ReviewMarquee />
@@ -168,6 +174,7 @@ export default function Home() {
       <section aria-labelledby="konum" className="py-bolum">
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
+            <p className="belir ust-etiket mb-3 text-granit-700">Bize uğrayın</p>
             <h2 id="konum" className={headingClass}>Konum ve saatler</h2>
             <p className="mt-4 max-w-prose text-lg">{business.name}, {addressLine} adresindedir.</p>
             <div className="mt-6"><OpenSign /></div>
@@ -184,6 +191,7 @@ export default function Home() {
       <section aria-labelledby="sss" className="pb-bolum">
         <Container><Divider className="mb-bolum" /></Container>
         <Container className="grid gap-6 lg:grid-cols-[1fr_2fr]">
+          <p className="belir ust-etiket mb-3 text-granit-700">Merak edilenler</p>
           <h2 id="sss" className={headingClass}>Sık sorulanlar</h2>
           <Faq />
         </Container>

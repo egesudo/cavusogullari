@@ -28,7 +28,7 @@ export default function CategoryCard({ category: c, wide = false }: Props) {
         />
       </SliceReveal>
       <div className={`flex flex-1 flex-col p-5 ${wide ? 'lg:justify-center lg:p-8' : ''}`}>
-        <h3 className="text-2xl font-semibold">{c.name}</h3>
+        <h3 className="text-2xl font-zarif">{c.name}</h3>
         <p className="mt-1">{c.teaser}</p>
         <span className={`inline-flex items-center gap-2 pt-4 font-semibold text-kirmizi-600 group-hover:underline ${wide ? 'max-lg:mt-auto' : 'mt-auto'}`}>
           {published ? (
