@@ -35,8 +35,8 @@ export default function CakeRequest() {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[7fr_5fr] lg:gap-16">
       <div className="space-y-9">
-        <ChipGroup legend="Hangi gün için?" options={occasions.occasions.map((o) => ({ value: o, label: o }))} value={form.occasion} onChange={(occasion) => set({ occasion })} />
-        <ChipGroup legend="Kaç kişilik?" options={cakeSizes.map((s) => ({ value: s, label: s.replace(' kişilik', '') }))} value={form.guests} onChange={(guests) => set({ guests })} />
+        <ChipGroup step="01" legend="Hangi gün için?" options={occasions.occasions.map((o) => ({ value: o, label: o }))} value={form.occasion} onChange={(occasion) => set({ occasion })} />
+        <ChipGroup step="02" legend="Kaç kişilik?" options={cakeSizes.map((s) => ({ value: s, label: s.replace(' kişilik', '') }))} value={form.guests} onChange={(guests) => set({ guests })} />
 
         <fieldset>
           <legend className="mb-2 text-sm font-semibold">Beğendiğiniz bir pasta var mı? (isteğe bağlı)</legend>

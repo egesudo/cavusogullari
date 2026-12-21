@@ -2,7 +2,6 @@ import BranchCard from '../components/BranchCard'
 import Button from '../components/Button'
 import CategoryCard from '../components/CategoryCard'
 import Container from '../components/Container'
-import Divider from '../components/Divider'
 import Faq from '../components/Faq'
 import Hero from '../components/Hero'
 import Icon, { type IconName } from '../components/Icon'
@@ -188,11 +187,17 @@ export default function Home() {
         </Container>
       </section>
 
-      <section aria-labelledby="sss" className="pb-bolum">
-        <Container><Divider className="mb-bolum" /></Container>
-        <Container className="grid gap-6 lg:grid-cols-[1fr_2fr]">
-          <p className="belir ust-etiket mb-3 text-granit-700">Merak edilenler</p>
-          <h2 id="sss" className={headingClass}>Sık sorulanlar</h2>
+      <section aria-labelledby="sss" className="bg-mermer-100 py-bolum">
+        <Container className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
+          {/* Başlık bloğu geniş ekranda sorular kayarken yerinde durur */}
+          <div className="lg:sticky lg:top-32 lg:self-start">
+            <p className="belir ust-etiket mb-3 text-granit-700">Merak edilenler</p>
+            <h2 id="sss" className={headingClass}>Sık sorulanlar</h2>
+            <p className="mt-4 max-w-prose text-lg">Sipariş, saatler ve teslimat hakkında en çok sorulanlar. Aradığınızı bulamazsanız WhatsApp’tan sorabilirsiniz.</p>
+            <Button variant="whatsapp" href={buildAskLink('sitede bulamadığım bir konu')} icon={<WhatsAppIcon />} className="mt-8">
+              WhatsApp’tan sorun
+            </Button>
+          </div>
           <Faq />
         </Container>
       </section>

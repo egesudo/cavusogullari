@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useId, useRef } from 'react'
 import { occasions } from '../data'
 import { useCakeBuild } from '../lib/effects'
 
@@ -123,6 +123,10 @@ function TopperArt({ kind, y }: { kind: Topper; y: number }) {
 export default function CakeArt({ occasion, tiers, inscription, className = '' }: Props) {
   const svg = useRef<SVGSVGElement>(null)
   useCakeBuild(svg)
+  // Sayfada iki çizim olabilir (telefon ve geniş ekran): degrade kimlikleri çakışmasın
+  const g = `pasta${useId().replace(/[^a-zA-Z0-9]/g, '')}`
+  const shade = `url(#${g}-golge)`
+  const gold = `url(#${g}-altin)`
   const day = Math.max(0, occasions.occasions.indexOf(occasion))
   const topper = occasions.toppers[day] as Topper
   const stack = TIERS.slice(0, Math.min(3, Math.max(1, tiers)))
@@ -146,11 +150,28 @@ export default function CakeArt({ occasion, tiers, inscription, className = '' }
   return (
     <svg ref={svg} viewBox="0 0 400 440" role="img" aria-label={`${stack.length} katlı ${occasionName} pastası çizimi${empty ? '' : `, üzerinde “${inscription.trim()}” yazıyor`}`} className={`pasta-sahne ${className}`}>
       {/* Kat azken pasta aşağıda kalmasın: bütün sahne kat sayısına göre ortaya kayar (index.css .yigin-*) */}
+      <defs>
+        {/* Silindir ışığı: kenarlar koyu, sol-ortada parlak şerit */}
+        <linearGradient id={`${g}-golge`}>
+          <stop offset="0" stopColor="var(--sutlu-cikolata)" stopOpacity="0.32" />
+          <stop offset="0.2" stopColor="var(--sutlu-cikolata)" stopOpacity="0.04" />
+          <stop offset="0.36" stopColor="var(--beyaz)" stopOpacity="0.6" />
+          <stop offset="0.52" stopColor="var(--beyaz)" stopOpacity="0" />
+          <stop offset="0.8" stopColor="var(--sutlu-cikolata)" stopOpacity="0.1" />
+          <stop offset="1" stopColor="var(--sutlu-cikolata)" stopOpacity="0.38" />
+        </linearGradient>
+        <linearGradient id={`${g}-altin`}>
+          <stop offset="0" stopColor="var(--altin-500)" />
+          <stop offset="0.4" stopColor="var(--altin-300)" />
+          <stop offset="0.55" stopColor="var(--altin-300)" />
+          <stop offset="1" stopColor="var(--altin-500)" />
+        </linearGradient>
+      </defs>
       <g className={`yigin yigin-${stack.length}`}>
       {/* Altın stand */}
       <ellipse cx={CX} cy="428" rx="70" ry="9" fill="var(--altin-500)" />
-      <path d={`M${CX - 16} ${PLATE + 14}C${CX - 10} 400 ${CX - 14} 416 ${CX - 54} 426H${CX + 54}C${CX + 14} 416 ${CX + 10} 400 ${CX + 16} ${PLATE + 14}Z`} fill="var(--altin-500)" />
-      <ellipse cx={CX} cy={PLATE + 8} rx="178" ry="24" fill="var(--altin-500)" />
+      <path d={`M${CX - 16} ${PLATE + 14}C${CX - 10} 400 ${CX - 14} 416 ${CX - 54} 426H${CX + 54}C${CX + 14} 416 ${CX + 10} 400 ${CX + 16} ${PLATE + 14}Z`} fill={gold} />
+      <ellipse cx={CX} cy={PLATE + 8} rx="178" ry="24" fill={gold} />
       <ellipse cx={CX} cy={PLATE + 2} rx="172" ry="20" fill="var(--altin-300)" />
 
       {placed.map((t, i) => {
@@ -159,6 +180,8 @@ export default function CakeArt({ occasion, tiers, inscription, className = '' }
           <g key={i} className={`kat kat-${i}`}>
             <ellipse cx={CX} cy={t.bottom} rx={t.w / 2} ry="14" fill="var(--krema)" />
             <rect x={x} y={t.top} width={t.w} height={t.bottom - t.top} fill="var(--krema)" />
+            <ellipse cx={CX} cy={t.bottom} rx={t.w / 2} ry="14" fill={shade} />
+            <rect x={x} y={t.top} width={t.w} height={t.bottom - t.top} fill={shade} />
             <path className="damla" d={drip(x, t.top, t.w)} fill={t.glaze} />
             <ellipse cx={CX} cy={t.top} rx={t.w / 2} ry="14" fill={t.glaze} />
             <ellipse cx={CX} cy={t.top - 2} rx={t.w / 2 - 8} ry="9" fill="none" stroke="var(--beyaz)" strokeOpacity="0.25" strokeWidth="2" />

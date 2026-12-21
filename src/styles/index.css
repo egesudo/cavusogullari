@@ -465,8 +465,19 @@ html:has(dialog[open]) {
 
 /* A21 Canlı pasta (CakeArt.tsx): granit tezgâhta altın ışık, kat kat kurulum, süs ve krema harfleri */
 .pasta-tezgah {
-  background: radial-gradient(70% 55% at 50% 62%, var(--granit-sicak) 0%, var(--granit-900) 100%);
+  /* Düz renk önce: degrade çizilemezse de altın yazı koyu zeminde kalır */
+  background-color: var(--granit-900);
+  background-image: radial-gradient(70% 55% at 50% 62%, var(--granit-sicak) 0%, var(--granit-900) 100%);
   box-shadow: var(--golge-kart-ust);
+}
+/* Kemerin içinde ince altın iç çerçeve: aynı kemer biçimi, kenardan biraz içeride */
+.pasta-tezgah.kemer::after {
+  position: absolute;
+  inset: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--altin-500) 45%, transparent);
+  border-radius: inherit;
+  content: '';
+  pointer-events: none;
 }
 .pasta-sahne {
   overflow: visible;
@@ -488,8 +499,8 @@ html:has(dialog[open]) {
   font-style: italic;
   font-weight: 700;
   fill: var(--cikolata);
-  stroke: var(--beyaz);
-  stroke-width: 3px;
+  stroke: var(--krema);
+  stroke-width: 2px;
   paint-order: stroke;
   stroke-linejoin: round;
 }
@@ -881,5 +892,30 @@ g:nth-of-type(9) > .acilis-oge > * {
     flex: none;
     background: var(--altin-500);
     content: '';
+  }
+}
+
+/* Sık sorulanlar: cevap yükseklik animasyonuyla açılır (destekleyen tarayıcıda; desteklemeyen anında açar). */
+@supports (interpolate-size: allow-keywords) {
+  .sss {
+    interpolate-size: allow-keywords;
+  }
+  .sss details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height var(--dur-base) var(--ease-out),
+      content-visibility var(--dur-base) allow-discrete;
+  }
+  .sss details[open]::details-content {
+    height: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sss details::details-content {
+      transition: none;
+    }
+  }
+  :root[data-hareket='kapali'] .sss details::details-content {
+    transition: none;
   }
 }

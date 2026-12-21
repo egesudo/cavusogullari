@@ -15,8 +15,9 @@ export default function OccasionTeaser() {
   const [inscription, setInscription] = useState('')
   // Telefonda seçimlerin arasında, geniş ekranda sağda: yazarken pasta hep görünür. Gizli olan display:none, ekran okuyucu bir kez duyar.
   const cake = (className: string) => (
-    <div className={`pasta-tezgah kemer mx-auto w-full ${className}`}>
-      <CakeArt occasion={occasion} tiers={cakeSizes.indexOf(guests) + 1} inscription={inscription} className="size-full px-4 pt-8 pb-3 md:pt-14 md:pb-6" />
+    <div className={`pasta-tezgah kemer relative mx-auto w-full ${className}`}>
+      <CakeArt occasion={occasion} tiers={cakeSizes.indexOf(guests) + 1} inscription={inscription} className="size-full px-6 pt-8 pb-10 md:px-8 md:pt-16 md:pb-16" />
+      <p className="ust-etiket absolute inset-x-0 bottom-4 justify-center text-altin-300 md:bottom-7">Taslak çizim</p>
     </div>
   )
 
@@ -27,14 +28,18 @@ export default function OccasionTeaser() {
           <p className="belir ust-etiket mb-3 text-granit-700">Özel gün pastası</p>
           <h2 id="ozel-gun" className="belir text-h2 font-zarif">O günün pastası sizin anlattığınız gibi olsun.</h2>
           <p className="mt-5 max-w-prose text-lg">
-            {occasions.teaser} Günü ve kişi sayısını seçin, üzerine yazılacak sözü yazın, pasta burada şekillensin. Fiyatı WhatsApp’ta konuşalım.
+            {occasions.teaser} Seçtikçe pastanız burada şekillenir, fiyatını WhatsApp’ta konuşuruz.
           </p>
-          <div className="mt-8 space-y-6">
-            <ChipGroup legend="Hangi gün için?" options={occasions.occasions.map((o) => ({ value: o, label: o }))} value={occasion} onChange={setOccasion} />
-            <ChipGroup legend="Kaç kişilik?" options={cakeSizes.map((s) => ({ value: s, label: s.replace(' kişilik', '') }))} value={guests} onChange={setGuests} />
-            {cake('aspect-square max-w-72 md:hidden')}
-            <div>
-              <label htmlFor={`${id}-yazi`} className="mb-2 block text-sm font-semibold">Pastanın üzerine yazı</label>
+          {/* Üç adım, aralarında ince çizgi */}
+          <div className="mt-8 divide-y divide-mermer-300 border-y border-mermer-300">
+            <div className="py-6"><ChipGroup step="01" legend="Hangi gün için?" options={occasions.occasions.map((o) => ({ value: o, label: o }))} value={occasion} onChange={setOccasion} /></div>
+            <div className="py-6"><ChipGroup step="02" legend="Kaç kişilik?" options={cakeSizes.map((s) => ({ value: s, label: s.replace(' kişilik', '') }))} value={guests} onChange={setGuests} /></div>
+            <div className="py-6 md:hidden">{cake('aspect-square max-w-80')}</div>
+            <div className="py-6">
+              <label htmlFor={`${id}-yazi`} className="mb-3 flex items-baseline gap-3 text-sm font-semibold">
+                <span aria-hidden className="font-serif text-base font-zarif text-granit-700">03</span>
+                Pastanın üzerine yazı
+              </label>
               <input
                 id={`${id}-yazi`}
                 type="text"
@@ -43,11 +48,14 @@ export default function OccasionTeaser() {
                 value={inscription}
                 onChange={(e) => setInscription(e.target.value)}
                 placeholder={occasions.samples[occasions.occasions.indexOf(occasion)]}
-                className="min-h-12 w-full max-w-md rounded-xl border-2 border-granit-700 bg-white px-4"
+                className="min-h-12 w-full max-w-md border-0 border-b border-granit-700 bg-transparent px-0 font-serif text-xl transition-[border-color] duration-(--dur-fast) placeholder:text-granit-700 placeholder:italic hover:border-granit-900"
               />
             </div>
           </div>
-          <Button href="/ozel-gun-pastasi" onClick={() => saveDraft({ occasion, guests, inscription })} className="mt-8">Devamını anlatın</Button>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Button href="/ozel-gun-pastasi" onClick={() => saveDraft({ occasion, guests, inscription })}>Devamını anlatın</Button>
+            <p className="text-sm text-granit-700">Teslim günü ve ayrıntılar bir sonraki adımda.</p>
+          </div>
         </div>
         {cake('aspect-4/5 max-w-md max-md:hidden')}
       </Container>

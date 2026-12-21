@@ -167,3 +167,10 @@ Ana sayfadaki Özel gün bölümünde fotoğrafın yerine, seçtikçe değişen 
 - Yük: sayfa başına +60–66 KB (bütçe +60). Düzen kayması 0, ilk görünme süresi kötüleşmedi.
 
 **Doğrulama:** Türkçe harfler iki fontta var, `₺` yalnızca Fraunces'ta (önceki gibi). 6 genişlikte taşma 0, CSP 12 sayfa temiz, okunurluk ve klavye temiz (bilinen iki yanlış alarm), 100 test.
+
+## 13. Özel gün ve Sık sorulanlar: zarif yeniden tasarım (21 Aralık 2026)
+
+- **Sık sorulanlar:** Üst etiket iki sütunlu ızgarada ayrı hücreye düşüp başlığı sağa itmişti (§12'nin hatası). Bölüm yeniden kuruldu: solda yapışkan başlık bloğu, açıklama ve "WhatsApp'tan sorun"; sağda koyu krem zemin üstünde beyaz kart, numaralı serif sorular, ince çerçeveli artı düğmesi (açılınca çarpı). Cevap destekleyen tarayıcıda yumuşak açılır; hareket azaltılmışsa ve footer anahtarı kapalıysa anında. Arama motoru için SSS verisi aynı.
+- **Özel gün:** Seçimler numaralı üç adım (01 gün, 02 kişi, 03 yazı), aralarında ince çizgi. Yazı kutusu alt çizgili serif. Kemerin içinde ince altın iç çerçeve ve "Taslak çizim" notu. Pastaya sütlü çikolata tonunda gölge ve ışık şeridi, standa altın parlaklık.
+- **Seçim düğmeleri (sitenin her yerinde):** 2 px yerine 1 px çerçeve, yarı kalın yerine orta kalınlık. `ChipGroup` isteğe bağlı `step` alır.
+- Doğrulama: taşma yok (6 genişlik), CSP 12 sayfa, okunurluk ve klavye temiz, 100 test.
