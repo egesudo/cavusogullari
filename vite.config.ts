@@ -21,10 +21,12 @@ const preview404: Plugin = {
   },
 }
 
-export default defineConfig(({ isPreview }) => ({
+export default defineConfig(({ isPreview, isSsrBuild }) => ({
   appType: isPreview ? 'mpa' : 'spa',
   // Önizleme, yayındaki güvenlik başlıklarıyla çalışır: CSP hatası burada görünür
   preview: { headers: Object.fromEntries(vercel.headers[0].headers.map(({ key, value }) => [key, value])) },
   plugins: [react(), tailwindcss(), preview404],
+  // React ayrı dosyada: site güncellense de değişmez, geri gelen ziyaretçinin önbelleğinde kalır
+  build: isSsrBuild ? {} : { rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'react', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ }] } } } },
   test: { include: ['{src,scripts}/**/*.test.{ts,tsx,mjs}'], css: true },
 }))

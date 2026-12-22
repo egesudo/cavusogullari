@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { Suspense, useRef, useState } from 'react'
 import { photoNote, products } from '../data'
 import showcase from '../data/showcase.json'
 import { slideIn, useOnChange } from '../lib/effects'
@@ -8,7 +8,7 @@ import Button from './Button'
 import Container from './Container'
 import Picture from './Picture'
 import Price from './Price'
-import ProductDialog from './ProductDialog'
+import { ProductDialog } from './lazy'
 
 const find = (id: string) => products.find((p) => p.id === id)!
 const center = find(showcase.center)
@@ -90,7 +90,7 @@ export default function Showcase() {
           </div>
         </div>
       </Container>
-      {open && <ProductDialog key={open.id} product={open} initial={firstChoice(open.pricing)} onClose={() => setOpen(null)} />}
+      {open && <Suspense><ProductDialog key={open.id} product={open} initial={firstChoice(open.pricing)} onClose={() => setOpen(null)} /></Suspense>}
     </section>
   )
 }

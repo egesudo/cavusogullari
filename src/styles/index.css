@@ -483,13 +483,19 @@ html:has(dialog[open]) {
   overflow: visible;
 }
 .yigin {
-  transition: translate var(--dur-slow) var(--ease-out);
+  transform-origin: 200px 400px;
+  transition:
+    translate var(--dur-slow) var(--ease-out),
+    scale var(--dur-slow) var(--ease-out);
 }
+/* Az katta pasta kemerde küçük kalmasın: ortaya kayar ve biraz büyür */
 .yigin-1 {
-  translate: 0 -78px;
+  translate: 0 -64px;
+  scale: 1.1;
 }
 .yigin-2 {
-  translate: 0 -40px;
+  translate: 0 -34px;
+  scale: 1.04;
 }
 .yigin-3 {
   translate: 0 -6px;
@@ -504,8 +510,9 @@ html:has(dialog[open]) {
   paint-order: stroke;
   stroke-linejoin: round;
 }
+/* Örnek yazı: gerçek yazıdan açık ama okunur */
 .krema-yazi-bos {
-  fill: var(--mermer-300);
+  fill: color-mix(in srgb, var(--cikolata) 45%, var(--krema));
   stroke: none;
 }
 .pasta-sahne .alev,
@@ -610,12 +617,25 @@ html:has(dialog[open]) {
   }
 }
 
+/* Teşekkür (components/ThankYou.tsx): yumuşakça yükselir */
+@media (prefers-reduced-motion: no-preference) {
+  .tesekkur {
+    animation: tesekkur-gel var(--dur-slow) var(--ease-out) both;
+  }
+}
+@keyframes tesekkur-gel {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
 /* Footer'daki "Animasyonları durdur" anahtarı <html data-hareket="kapali"> yazar. */
 :root[data-hareket='kapali'] * {
   animation-play-state: paused !important;
 }
 /* Bunlar yarıda donmasın, içerik tam görünsün */
-:root[data-hareket='kapali'] .ust-cubuk {
+:root[data-hareket='kapali'] :is(.ust-cubuk, .tesekkur) {
   animation: none !important;
 }
 /* Pencere, menü ve sorular geçişsiz açılır */
@@ -637,7 +657,7 @@ html:has(dialog[open]) {
   }
 }
 
-/* Açılış ekranı (components/Splash.tsx, public/acilis.js). Toplam 2 sn: logo 0, çizimler 0,15–1,2, açılma 1,4–2. */
+/* Açılış ekranı (components/Splash.tsx, public/acilis.js). Toplam 1,5 sn: logo 0, çizimler 0,1–0,9, açılma 1,05–1,5. Dokunan beklemez. */
 .acilis {
   display: none;
 }
@@ -652,7 +672,7 @@ html:has(dialog[open]) {
 .acilis-kenar {
   position: absolute;
   inset: 0;
-  animation: acilis-ac 600ms cubic-bezier(0.65, 0, 0.25, 1) 1.4s both;
+  animation: acilis-ac 450ms cubic-bezier(0.65, 0, 0.25, 1) 1.05s both;
 }
 .acilis-zemin {
   background: radial-gradient(circle at 50% 42%, var(--granit-sicak), var(--granit-900) 65%);
@@ -660,7 +680,7 @@ html:has(dialog[open]) {
 /* Açılan baklava diliminin altın kenarı: aynı hareket, biraz geriden */
 .acilis-kenar {
   background: var(--altin-500);
-  animation-delay: 1.435s;
+  animation-delay: 1076ms;
 }
 .acilis-ic {
   position: absolute;
@@ -670,7 +690,7 @@ html:has(dialog[open]) {
   align-items: center;
   justify-content: center;
   gap: 1.25rem;
-  animation: acilis-cekil 350ms ease-in 1.35s both;
+  animation: acilis-cekil 263ms ease-in 1013ms both;
 }
 .acilis-halka {
   position: relative;
@@ -685,7 +705,7 @@ html:has(dialog[open]) {
   border-radius: 50%;
   background: var(--beyaz);
   box-shadow: 0 0 0 3px var(--kirmizi-600), 0 0 0 6px var(--beyaz), 0 0 0 8px var(--yesil-500), var(--golge-derin);
-  animation: acilis-otur 700ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  animation: acilis-otur 525ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 .acilis-logo {
   width: 84%;
@@ -694,30 +714,30 @@ html:has(dialog[open]) {
 }
 .acilis-cizgi {
   stroke-dasharray: 1;
-  animation: acilis-ciz 700ms ease-in-out both;
+  animation: acilis-ciz 525ms ease-in-out both;
 }
 .acilis-renk {
   stroke: none;
   opacity: 0.85;
-  animation: acilis-belir 350ms ease-out both;
+  animation: acilis-belir 263ms ease-out both;
 }
 .acilis-boncuk {
   transform-origin: 50% 50%;
-  animation: acilis-don 1.6s var(--ease-out) both;
+  animation: acilis-don 1.2s var(--ease-out) both;
 }
 .acilis-ad {
   font-family: var(--font-baslik);
   text-align: center;
-  animation: acilis-yuksel 600ms var(--ease-out) 0.35s both;
+  animation: acilis-yuksel 450ms var(--ease-out) 263ms both;
 }
 [data-acilis='acik'] .hero-metin {
-  animation: acilis-kay 800ms var(--ease-out) 1.5s both;
+  animation: acilis-kay 600ms var(--ease-out) 1125ms both;
 }
 [data-acilis='gec'] :is(.acilis-zemin, .acilis-kenar) {
-  animation: acilis-gec 350ms ease-in-out both;
+  animation: acilis-gec 263ms ease-in-out both;
 }
 [data-acilis='gec'] .acilis-kenar {
-  animation-delay: 40ms;
+  animation-delay: 30ms;
 }
 
 @keyframes acilis-ac {
@@ -782,28 +802,28 @@ html:has(dialog[open]) {
 
 /* Çizimler tepeden başlayıp saat yönünde sırayla gelir */
 g:nth-of-type(2) > .acilis-oge > * {
-  animation-delay: 150ms;
+  animation-delay: 113ms;
 }
 g:nth-of-type(3) > .acilis-oge > * {
-  animation-delay: 210ms;
+  animation-delay: 158ms;
 }
 g:nth-of-type(4) > .acilis-oge > * {
-  animation-delay: 270ms;
+  animation-delay: 203ms;
 }
 g:nth-of-type(5) > .acilis-oge > * {
-  animation-delay: 330ms;
+  animation-delay: 248ms;
 }
 g:nth-of-type(6) > .acilis-oge > * {
-  animation-delay: 390ms;
+  animation-delay: 293ms;
 }
 g:nth-of-type(7) > .acilis-oge > * {
-  animation-delay: 450ms;
+  animation-delay: 338ms;
 }
 g:nth-of-type(8) > .acilis-oge > * {
-  animation-delay: 510ms;
+  animation-delay: 383ms;
 }
 g:nth-of-type(9) > .acilis-oge > * {
-  animation-delay: 570ms;
+  animation-delay: 428ms;
 }
 
 /* Bizde bir gün (components/DayTimeline.tsx): sabahtan geceye, telefonda yukarıdan aşağı */

@@ -174,3 +174,18 @@ Ana sayfadaki Özel gün bölümünde fotoğrafın yerine, seçtikçe değişen 
 - **Özel gün:** Seçimler numaralı üç adım (01 gün, 02 kişi, 03 yazı), aralarında ince çizgi. Yazı kutusu alt çizgili serif. Kemerin içinde ince altın iç çerçeve ve "Taslak çizim" notu. Pastaya sütlü çikolata tonunda gölge ve ışık şeridi, standa altın parlaklık.
 - **Seçim düğmeleri (sitenin her yerinde):** 2 px yerine 1 px çerçeve, yarı kalın yerine orta kalınlık. `ChipGroup` isteğe bağlı `step` alır.
 - Doğrulama: taşma yok (6 genişlik), CSP 12 sayfa, okunurluk ve klavye temiz, 100 test.
+
+## 14. Premium ama samimi: yol haritası 1–6 (22 Aralık 2026)
+
+Kullanıcı kararları: footer çizimleri tek rafta, "İçeri buyurun" ile yorumlar birleşir, teşekkür ekranı ("Bizi tercih ettiğiniz için teşekkürler, afiyet olsun!"), ana sayfayı kısaltan dört öneri.
+
+- **Tutarlılık:** Üst etiket, başlık ve açıklama 13 yerde elle yazılıydı (§13'teki SSS hatası buradan çıkmıştı). Hepsi `SectionHeading` bileşenine geçti, tek kutuda durur, açıklama aralığı her yerde aynı. Sürekli dönen hareketler sayıldı: yorum şeridinin yanındaki buhar bölümle birlikte kalktı, kalanlar zaten ayrı ekranlarda.
+- **Özel gün:** Kemer ekran yüksekliğine sığar ve geniş ekranda adımlar boyunca yerinde durur. Tek ve iki katlı pasta biraz büyür, örnek yazı okunur tonda, gün seçenekleri geniş ekranda eşit üç sütun.
+- **Footer:** Yedi çizim tek sırada, ince altın rafın üstünde (telefonda beşi). Desen daha silik, adresler düz satır kırılır. Telefonda "Lezzetler" ve "Bilgi" başlığa dokununca açılır.
+- **Hız:** Hidrasyon geçiş önceliğinde (tek uzun iş yerine küçük parçalar). Sepet paneli ve ürün penceresi ayrı dosyada, sayfa oturunca boşta iner. React ayrı dosyada, site güncellenince önbellekte kalır. Ölçüm (yavaş 4G, 4 kat yavaş telefon, eski ve yeni sırayla 4 tur, medyan): kategori sayfası takılma 700 → 245 ms, iletişim 677 → 167 ms. Ana sayfada açılış ekranı yüzünden ölçüm güvenilir değil. Kalan yük çoğunlukla ilk yerleşim hesabı (sayfa uzunluğu).
+  - Denenip geri alınan: ekran altı bölümleri sonradan çizmek (`content-visibility`). Ana sayfada ölçülebilir kazanç vermedi, ek yerleşim turları ekledi.
+  - Yapılmayan: özel gün formu ve galerinin ayrı dosyaya alınması. İkisi küçük (8 KB), ilk HTML'de oldukları için ayrı yüklemek hidrasyonu karmaşıklaştırırdı.
+- **Mobil ritim (390 px):** Ana sayfa 15,4 → 13,2 ekran. "Öne çıkanlar" yana kaydırılır. Yorumlar "İçeri buyurun" içinde. Baklava videosu ve Instagram tek koyu bölümde (`InstagramStrip`). Telefonda konumda harita yok (İletişim sayfasında var). SSS'de 4 soru, kalanı "Tüm soruları göster" ile aynı yerde açılır, arama motoru verisi aynı. Videolar telefonda kare. Açılış ekranı 2 → 1,5 sn, dokunan beklemez.
+- **Müşteri ilişkisi:** Sepette ve özel gün formunda WhatsApp açılınca teşekkür ekranı; "WhatsApp açılmadıysa yeniden açın", sepette "Siparişe dön" ve "Sepeti boşalt". Cevap süresi sözü yok. Yorum şeridinin altında "Siz de yorum bırakın" (Google'ın yorum yazma penceresi).
+- **Doğrulama:** 11 sayfa × 6 genişlik ve sepet paneli taşma yok, konsol hatası yok. CSP 12 sayfa temiz, okunurluk ve klavye temiz (bilinen iki yanlış alarm), 100 test. Sepette ve formda teşekkür akışı denendi (WhatsApp'a gidilmeden). Gerçek telefon ve Safari denenmedi.
+- **Hedeften sapma:** Ana sayfa için 11 ekran hedefine ulaşılmadı (13,2). Daha fazlası içerik çıkarmayı gerektirir.

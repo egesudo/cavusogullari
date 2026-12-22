@@ -11,6 +11,7 @@ import { business, reviews } from '../data'
 import { addressLine, directionsUrl } from '../lib/maps'
 import { hoursText } from '../lib/open-status'
 import { buildAskLink } from '../lib/whatsapp'
+import SectionHeading from '../components/SectionHeading'
 
 // Hikâye logo, tabela, dükkân ve yorumlardaki bilgilerle anlatılır. Kişi adı ve aile geçmişi işletme vermeden yazılmaz.
 const quote = reviews.find((r) => r.id === 'r5')!
@@ -49,9 +50,8 @@ export default function About() {
             className="mx-auto aspect-3/4 w-full max-w-md rounded-card object-cover shadow-kart-ust"
           />
           <div>
-            <p className="belir ust-etiket mb-3 text-granit-700">Ustalık</p>
-            <h2 id="usta" className="belir text-h2 font-zarif">Kutu kapanmadan usta bir kez daha bakar.</h2>
-            <div className="mt-5 max-w-prose space-y-4 text-lg">
+            <SectionHeading id="usta" label="Ustalık" title="Kutu kapanmadan usta bir kez daha bakar." />
+            <div className="mt-4 max-w-prose space-y-4 text-lg">
               <p>Önlüğün yakası kırmızı, kolu yeşildir. Logomuzun renkleri, işin başındakinin üstünde durur.</p>
               <p>Dilimler kutuya yan yana, sıkı sıkı dizilir. Acele etmeyiz, çünkü o kutu birazdan bir bayram sofrasına, bir kız istemeye ya da içten bir teşekküre gidecek.</p>
               <p>Siz kapağı açınca ilk gördüğünüz şey özen olsun isteriz. {business.brand.slogan} dediğimiz tam olarak bu.</p>
@@ -66,9 +66,7 @@ export default function About() {
       <section aria-labelledby="kareler" className="relative overflow-clip bg-granit-900 py-bolum text-mermer-100">
         <div aria-hidden className="dilim-desen absolute inset-0 text-altin-500 opacity-15" />
         <Container className="relative">
-          <p className="belir ust-etiket mb-3 text-altin-300">Dükkândan</p>
-          <h2 id="kareler" className="belir text-h2 font-zarif text-altin-300">Dükkândan kareler</h2>
-          <p className="mt-3 mb-10 max-w-prose text-lg">Hepsi kendi dükkânımızdan. Büyütmek için dokunun.</p>
+          <SectionHeading id="kareler" label="Dükkândan" title="Dükkândan kareler" dark className="mb-10" lead="Hepsi kendi dükkânımızdan. Büyütmek için dokunun." />
           <Gallery />
         </Container>
       </section>

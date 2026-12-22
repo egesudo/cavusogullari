@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { business, reviews } from '../data'
 import { formatMonth } from '../lib/format'
-import { mapsUrl } from '../lib/maps'
+import { mapsUrl, reviewUrl } from '../lib/maps'
 import { useMotionOk } from '../lib/motion'
 import Icon from './Icon'
 
@@ -63,6 +63,9 @@ export default function ReviewMarquee() {
         </p>
         <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold text-kirmizi-600 underline underline-offset-4">
           Google’da tüm yorumlar <Icon name="disari" className="size-5" />
+        </a>
+        <a href={reviewUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 font-semibold text-kirmizi-600 underline underline-offset-4">
+          Siz de yorum bırakın <Icon name="disari" className="size-5" />
         </a>
       </div>
     </>

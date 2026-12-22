@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import type { Product } from '../data/types'
 import { firstChoice, priceFor } from '../lib/pricing'
 import { buildAskLink } from '../lib/whatsapp'
@@ -7,7 +7,7 @@ import Button from './Button'
 import Card from './Card'
 import Picture from './Picture'
 import Price from './Price'
-import ProductDialog from './ProductDialog'
+import { ProductDialog } from './lazy'
 import ProductOptions from './ProductOptions'
 import SliceReveal from './SliceReveal'
 import WhatsAppIcon from './WhatsAppIcon'
@@ -79,7 +79,7 @@ export default function ProductCard({ product: p, compact = false }: Props) {
           )}
         </div>
       </div>
-      {open && <ProductDialog product={p} initial={selection} onClose={() => setOpen(false)} />}
+      {open && <Suspense><ProductDialog product={p} initial={selection} onClose={() => setOpen(false)} /></Suspense>}
     </Card>
   )
 }

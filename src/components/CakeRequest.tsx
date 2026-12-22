@@ -8,6 +8,7 @@ import CakeArt from './CakeArt'
 import ChipGroup from './ChipGroup'
 import Icon from './Icon'
 import Picture from './Picture'
+import ThankYou from './ThankYou'
 import WhatsAppIcon from './WhatsAppIcon'
 
 const cakes = productsIn('yas-pasta')
@@ -21,13 +22,14 @@ export default function CakeRequest() {
   const [form, setForm] = useState(() => ({ occasion: occasions.occasions[0], guests: cakeSizes[0], cake: '', date: '', inscription: '', note: '', ...readDraft() }))
   useEffect(clearDraft, [])
   const [checked, setChecked] = useState(false)
+  const [sent, setSent] = useState(false)
   const set = (patch: Partial<typeof form>) => setForm({ ...form, ...patch })
   const error = pickupError(form.date, '')
   const cake = cakes.find((p) => p.id === form.cake)
 
   const send = (e: MouseEvent<HTMLElement>) => {
     setChecked(true)
-    if (!error) return
+    if (!error) return void setSent(true)
     e.preventDefault()
     document.getElementById(`${id}-tarih`)?.focus()
   }
@@ -117,6 +119,7 @@ export default function CakeRequest() {
           <Button variant="whatsapp" href={buildCakeLink({ ...form, cake: cake?.name })} icon={<WhatsAppIcon />} onClick={send} className="mt-5 w-full">
             WhatsApp’ta sorun
           </Button>
+          {sent && <ThankYou again={buildCakeLink({ ...form, cake: cake?.name })} className="mt-8 border-t border-granit-700 pt-8" />}
         </div>
       </section>
     </div>

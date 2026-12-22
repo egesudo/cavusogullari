@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useCart, watchCart } from '../lib/cart'
 import { useReveals } from '../lib/effects'
@@ -6,9 +6,9 @@ import { watchMotion } from '../lib/motion'
 import { usePageTransition } from '../lib/page-transition'
 import { pageFor } from '../pages'
 import CartBar from './CartBar'
-import CartPanel from './CartPanel'
 import Footer from './Footer'
 import Header from './Header'
+import { CartPanel, preloadParts } from './lazy'
 import Splash from './Splash'
 import OfflineNote from './OfflineNote'
 
@@ -22,6 +22,7 @@ export default function Layout({ children }: { children: ReactNode }) {
 
   useEffect(watchMotion, [])
   useEffect(watchCart, [])
+  useEffect(preloadParts, [])
 
   // Sayfa değişince: başlık güncellenir, en üste çıkılır, odak içeriğe geçer (ekran okuyucu yeni sayfayı duyurur).
   useLayoutEffect(() => {
@@ -56,7 +57,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       </main>
       <Footer />
       <CartBar />
-      {cartOpen && <CartPanel />}
+      {cartOpen && <Suspense><CartPanel /></Suspense>}
       <output className="sr-only">{message}</output>
     </>
   )

@@ -5,12 +5,13 @@ import Container from '../components/Container'
 import Faq from '../components/Faq'
 import Hero from '../components/Hero'
 import Icon, { type IconName } from '../components/Icon'
-import InstagramSection from '../components/InstagramSection'
+import InstagramStrip from '../components/InstagramStrip'
 import MapFacade from '../components/MapFacade'
 import OccasionTeaser from '../components/OccasionTeaser'
 import OpenSign from '../components/OpenSign'
 import ProductCard from '../components/ProductCard'
 import ReviewMarquee from '../components/ReviewMarquee'
+import SectionHeading from '../components/SectionHeading'
 import SyrupDrip from '../components/SyrupDrip'
 import VideoCard from '../components/VideoCard'
 import WhatsAppIcon from '../components/WhatsAppIcon'
@@ -20,7 +21,6 @@ import { addressLine, directionsUrl } from '../lib/maps'
 import { hoursText } from '../lib/open-status'
 import { buildAskLink } from '../lib/whatsapp'
 
-const headingClass = 'belir text-h2 font-zarif'
 const featured = products.filter((p) => p.featured)
 
 // Alıntılar reviews.json'daki yorumlardan kelimesi kelimesine alınır.
@@ -59,8 +59,7 @@ export default function Home() {
 
       <section aria-labelledby="tepsiler" className="pt-8 pb-bolum">
         <Container>
-          <p className="belir ust-etiket mb-3 text-granit-700">Lezzetlerimiz</p>
-          <h2 id="tepsiler" className={headingClass}>Beş tepsi, beş lezzet</h2>
+          <SectionHeading id="tepsiler" label="Lezzetlerimiz" title="Beş tepsi, beş lezzet" />
         </Container>
         <ul className="mx-auto mt-8 grid max-w-site gap-5 px-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:pb-3 sm:grid-cols-2 sm:px-8 lg:grid-cols-6">
           {categories.map((c, i) => (
@@ -73,12 +72,11 @@ export default function Home() {
 
       <section aria-labelledby="one-cikanlar" className="bg-mermer-100 py-bolum">
         <Container>
-          <p className="belir ust-etiket mb-3 text-granit-700">Vitrinden</p>
-          <h2 id="one-cikanlar" className={headingClass}>Öne çıkanlar</h2>
-          <p className="mt-2 max-w-prose">Müşteri yorumlarında adı geçen yaş pasta, soğuk baklava ve eklerden birer çeşit. Miktarı seçin, sepete ekleyin.</p>
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading id="one-cikanlar" label="Vitrinden" title="Öne çıkanlar" lead="Müşteri yorumlarında adı geçen yaş pasta, soğuk baklava ve eklerden birer çeşit. Miktarı seçin, sepete ekleyin." />
+          {/* Telefonda yana kaydırılır: sonraki kartın ucu görünür, sayfa üç kart boyu uzamaz */}
+          <ul className="mt-8 grid gap-6 max-sm:-mx-5 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:gap-4 max-sm:overflow-x-auto max-sm:px-5 max-sm:pb-3 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((p) => (
-              <li key={p.id}><ProductCard product={p} /></li>
+              <li key={p.id} className="max-sm:w-[82vw] max-sm:shrink-0 max-sm:snap-start"><ProductCard product={p} /></li>
             ))}
           </ul>
           {photoNote && <p className="mt-6 text-sm">{photoNote}</p>}
@@ -87,8 +85,7 @@ export default function Home() {
 
       <section aria-labelledby="nasil" className="py-bolum">
         <Container>
-          <p className="belir ust-etiket mb-3 text-granit-700">Sipariş</p>
-          <h2 id="nasil" className={headingClass}>Nasıl sipariş verilir?</h2>
+          <SectionHeading id="nasil" label="Sipariş" title="Nasıl sipariş verilir?" />
           <ol className="mt-8 grid gap-8 md:grid-cols-3">
             {steps.map((s, i) => (
               <li key={s.title} className="belir flex gap-4">
@@ -112,18 +109,16 @@ export default function Home() {
             name="baklava-tepsileri"
             alt="Pastanenin tezgâhında yan yana dizili baklava tepsileri"
             sizes="(min-width: 768px) 30rem, 100vw"
-            className="mx-auto aspect-4/5 w-full max-w-md rounded-card border border-altin-500"
+            className="mx-auto aspect-square w-full max-w-md rounded-card border border-altin-500 md:aspect-4/5"
           />
           <div>
-            <p className="belir ust-etiket mb-3 text-altin-300">Ustalık</p>
-            <h2 id="tezgah" className={`${headingClass} text-altin-300`}>Tepsiden tezgâha</h2>
-            <p className="mt-4 max-w-prose text-lg">
-              Baklavalar tezgâhta tepsi tepsi durur. Günün çeşitlerini ve fiyatlarını WhatsApp’tan sorabilirsiniz.
-            </p>
+            <SectionHeading id="tezgah" label="Ustalık" title="Tepsiden tezgâha" dark lead="Baklavalar tezgâhta tepsi tepsi durur. Günün çeşitlerini ve fiyatlarını WhatsApp’tan sorabilirsiniz." />
             <Button variant="whatsapp" href={buildAskLink('baklava çeşitleri ve fiyatları')} icon={<WhatsAppIcon />} className="mt-8">
               Baklava çeşitlerini sorun
             </Button>
           </div>
+          {/* Instagram aynı koyu bölümde: tepsiler hem tezgâhta hem paylaşımlarda */}
+          <InstagramStrip className="mt-6 md:col-span-2" />
         </Container>
       </section>
 
@@ -133,12 +128,10 @@ export default function Home() {
             name="dukkan-ici"
             alt="Pastanenin içi: yaş pastalar ve tatlılarla dolu aydınlık vitrin"
             sizes="(min-width: 768px) 28rem, 100vw"
-            className="kemer mx-auto aspect-3/4 w-full max-w-md"
+            className="kemer mx-auto aspect-square w-full max-w-md md:aspect-3/4"
           />
           <div>
-            <p className="belir ust-etiket mb-3 text-granit-700">Pastanemiz</p>
-            <h2 id="ruh" className={headingClass}>İçeri buyurun</h2>
-            <p className="mt-3 text-lg">Pastanemizi en iyi müşterilerimiz anlatıyor.</p>
+            <SectionHeading id="ruh" label="Pastanemiz" title="İçeri buyurun" lead="Pastanemizi en iyi misafirlerimiz anlatıyor." />
             <ul className="mt-8 space-y-7">
               {values.map((v) => (
                 <li key={v.title} className="belir flex gap-4">
@@ -153,36 +146,25 @@ export default function Home() {
             <Button variant="ikincil" href="/hakkimizda" className="mt-9">Hikâyemiz ve dükkândan kareler</Button>
           </div>
         </Container>
-      </section>
-
-      <section aria-labelledby="yorumlar" className="bg-mermer-100 py-bolum">
-        <Container className="mb-8 flex items-end gap-4">
-          <svg viewBox="0 0 40 60" aria-hidden className="h-16 w-11 shrink-0 text-karamel-500" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path className="buhar" d="M15 16c-3-3 3-5 0-9" />
-            <path className="buhar [animation-delay:1s]" d="M24 16c-3-3 3-5 0-9" />
-            <path d="M11 21h18c.6 5-3 8-3 13 0 4.500 4 7 4 12 0 4-2.500 6-6 6h-8c-3.500 0-6-2-6-6 0-5 4-7.500 4-12 0-5-3.600-8-3-13ZM12 28h16M4 56h32" />
-          </svg>
-          <p className="belir ust-etiket mb-3 text-granit-700">Misafirlerimiz</p>
-          <h2 id="yorumlar" className={headingClass}>Çay eşliğinde yorumlar</h2>
+        {/* Yorumlar aynı bölümde: pastaneyi misafirler anlatır */}
+        <Container className="mt-14 sm:mt-20">
+          <h3 className="belir ust-etiket mb-6 text-granit-700">Misafirlerimizden</h3>
         </Container>
         <ReviewMarquee />
       </section>
 
-      <InstagramSection />
-
       <section aria-labelledby="konum" className="py-bolum">
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
-            <p className="belir ust-etiket mb-3 text-granit-700">Bize uğrayın</p>
-            <h2 id="konum" className={headingClass}>Konum ve saatler</h2>
-            <p className="mt-4 max-w-prose text-lg">{business.name}, {addressLine} adresindedir.</p>
+            <SectionHeading id="konum" label="Bize uğrayın" title="Konum ve saatler" lead={<>{business.name}, {addressLine} adresindedir.</>} />
             <div className="mt-6"><OpenSign /></div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={directionsUrl} icon={<Icon name="yolTarifi" />}>Yol tarifi al</Button>
               <Button variant="ikincil" href={`tel:${business.phone}`} icon={<Icon name="telefon" />}>{business.phoneDisplay}</Button>
             </div>
           </div>
-          <MapFacade />
+          {/* Telefonda harita yok: yol tarifi ve telefon düğmesi yeter, harita İletişim sayfasında */}
+          <div className="max-md:hidden"><MapFacade /></div>
           <BranchCard className="lg:col-span-2" />
         </Container>
       </section>
@@ -191,14 +173,12 @@ export default function Home() {
         <Container className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
           {/* Başlık bloğu geniş ekranda sorular kayarken yerinde durur */}
           <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="belir ust-etiket mb-3 text-granit-700">Merak edilenler</p>
-            <h2 id="sss" className={headingClass}>Sık sorulanlar</h2>
-            <p className="mt-4 max-w-prose text-lg">Sipariş, saatler ve teslimat hakkında en çok sorulanlar. Aradığınızı bulamazsanız WhatsApp’tan sorabilirsiniz.</p>
+            <SectionHeading id="sss" label="Merak edilenler" title="Sık sorulanlar" lead="Sipariş, saatler ve teslimat hakkında en çok sorulanlar. Aradığınızı bulamazsanız WhatsApp’tan sorabilirsiniz." />
             <Button variant="whatsapp" href={buildAskLink('sitede bulamadığım bir konu')} icon={<WhatsAppIcon />} className="mt-8">
               WhatsApp’tan sorun
             </Button>
           </div>
-          <Faq />
+          <Faq first={4} />
         </Container>
       </section>
     </>

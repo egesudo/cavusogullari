@@ -12,6 +12,7 @@ import Icon from './Icon'
 import Picture from './Picture'
 import Price from './Price'
 import QtyStepper from './QtyStepper'
+import ThankYou from './ThankYou'
 import WhatsAppIcon from './WhatsAppIcon'
 
 const fieldClass = 'min-h-12 w-full rounded-xl border-2 border-granit-700 bg-white px-4 aria-invalid:border-kirmizi-600'
@@ -88,6 +89,14 @@ export default function CartPanel() {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4">
+        {sent && lines.length > 0 ? (
+          <ThankYou again={buildOrderLink(order)} className="py-10">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button variant="ikincil" onClick={() => setSent(false)}>Siparişe dön</Button>
+              <Button variant="ikincil" onClick={() => { clearCart(); setSent(false); title.current!.focus() }}>Sepeti boşalt</Button>
+            </div>
+          </ThankYou>
+        ) : (<>
         {undo && (
           <p className="mb-4 flex items-center justify-between gap-4 rounded-xl bg-mermer-100 px-4 py-1">
             {lines.length ? 'Ürün çıkarıldı.' : 'Sepet boşaltıldı.'}
@@ -192,9 +201,10 @@ export default function CartPanel() {
             )}
           </>
         )}
+        </>)}
       </div>
 
-      {lines.length > 0 && (
+      {lines.length > 0 && !sent && (
         <div className="border-t border-mermer-300 bg-mermer-100 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
           <p className="flex items-baseline justify-between gap-4">
             <span className="font-semibold">Tahmini toplam <span className="text-sm font-normal">(KDV dahil)</span></span>
@@ -209,7 +219,6 @@ export default function CartPanel() {
           >
             WhatsApp’ta Siparişi Tamamla
           </Button>
-          <output className={`block text-sm ${sent ? 'mt-2' : ''}`}>{sent && 'WhatsApp yeni sekmede açıldı. Mesajı gönderince siparişiniz bize ulaşır.'}</output>
         </div>
       )}
     </dialog>

@@ -8,10 +8,12 @@ interface Props<T extends string | number> {
   onChange: (value: T) => void
   /** Adımlı formda soru numarası ("01"), ekran okuyucuya okunmaz */
   step?: string
+  /** Geniş ekranda eşit sütunlar: tek seçenek alt satırda yalnız kalmasın */
+  columns?: 3
 }
 
 /** Gramaj/boy seçici. Gerçek radyo düğmeleri: ok tuşları ve ekran okuyucu kendiliğinden çalışır. */
-export default function ChipGroup<T extends string | number>({ legend, options, value, onChange, step }: Props<T>) {
+export default function ChipGroup<T extends string | number>({ legend, options, value, onChange, step, columns }: Props<T>) {
   const name = useId()
   const pills = useRef(new Map<T, HTMLSpanElement>())
   useOnChange(value, (before) => {
@@ -25,7 +27,7 @@ export default function ChipGroup<T extends string | number>({ legend, options, 
         {step && <span aria-hidden className="font-serif text-base font-zarif text-granit-700">{step}</span>}
         {legend}
       </legend>
-      <div className="flex flex-wrap gap-2">
+      <div className={`flex flex-wrap gap-2 ${columns ? 'sm:grid sm:grid-cols-3' : ''}`}>
         {options.map((o) => (
           <label
             key={o.value}

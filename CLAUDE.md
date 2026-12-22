@@ -44,3 +44,7 @@ Ham medya: image-video/ (repoya girmez). Siteye yalnızca işlenmiş hali public
 - `npm run media` bütün görselleri baştan üretir (4-5 dakika). Tek grup için adın başını yaz: `npm run media -- vitrin`.
 - Renk, yazı boyu, harf aralığı, gölge ve katman sırası yalnızca `tokens.css` içinde. `tokens.test.ts` başka dosyada ham renk, `text-[…]`, `tracking-[…]` ve 20 üstü `z-` görürse kırılır (Treats.tsx çizim olduğu için muaf). Yeni değer gerekirse önce token ekle.
 - Canlı pasta (ana sayfa Özel gün bölümü ve Özel gün pastası formu): `components/CakeArt.tsx`, çizimdir, fotoğraf değil. Gün süsü `occasions.json` → `toppers`, boşken görünen örnek yazı `samples` (ikisi de `occasions` ile aynı sırada, test denetler). Kat sayısı kişi seçeneğinin sırası (en çok 3). Ana sayfadaki seçimler `lib/cake-draft.ts` ile yalnızca bellekte forma geçer, cihaza ve adrese yazılmaz. Kurulum hareketi `effects.ts` `useCakeBuild` + `index.css` "Canlı pasta".
+- Bölüm başı (üst etiket + h2 + açıklama) `components/SectionHeading.tsx` ile yazılır, elle `ust-etiket` + h2 dizme.
+- Hidrasyon `startTransition` içinde (main.tsx). Yalnızca açılınca gereken parçalar `components/lazy.ts` üzerinden `lazy` + `Suspense` ile gelir ve boşta önceden iner. İlk HTML'de olan bir bileşeni lazy yapma. React `vite.config.ts` ile ayrı dosyadadır.
+- WhatsApp açılınca `ThankYou` gösterilir (sepet, özel gün formu). Cevap süresi sözü yazılmaz.
+- Ana sayfa telefonda kısa tutulur (denetim.md §14): yeni bölüm eklemeden önce mevcut bir bölüme katmayı düşün.

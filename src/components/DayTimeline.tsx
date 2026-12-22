@@ -3,6 +3,7 @@ import { business } from '../data'
 import { useSunrise } from '../lib/effects'
 import { useDayStep } from '../lib/open-status'
 import Container from './Container'
+import SectionHeading from './SectionHeading'
 
 const [meydan] = business.branches
 
@@ -74,9 +75,7 @@ export default function DayTimeline() {
   return (
     <section aria-labelledby="gun" className="py-bolum">
       <Container>
-        <p className="belir ust-etiket mb-3 text-granit-700">Gün boyu</p>
-        <h2 id="gun" className="belir text-h2 font-zarif">Bizde bir gün</h2>
-        <p className="mt-3 text-lg">Sabahın ilk ışığından gece yarısına.</p>
+        <SectionHeading id="gun" label="Gün boyu" title="Bizde bir gün" lead="Sabahın ilk ışığından gece yarısına." />
         <div className="relative mt-10">
           <div aria-hidden className="gokyuzu absolute inset-y-0 left-0 w-30 overflow-hidden rounded-card sm:w-44 lg:inset-x-0 lg:bottom-auto lg:h-88 lg:w-full">
             <svg ref={sky} viewBox="0 0 1088 352" preserveAspectRatio="xMidYMid slice" className="hidden size-full lg:block">

@@ -9,7 +9,7 @@ import Picture from './Picture'
 export default function MapFacade() {
   const [shown, setShown] = useState(false)
   return (
-    <div className="relative min-h-96 overflow-hidden rounded-card border border-mermer-300 bg-mermer-100">
+    <div className="relative min-h-72 overflow-hidden sm:min-h-96 rounded-card border border-mermer-300 bg-mermer-100">
       {shown ? (
         <iframe
           src={mapsEmbedUrl}

@@ -13,9 +13,11 @@ export function placeOf({ mapsName, address: a, maps }: Place) {
   return {
     addressLine,
     mapsUrl: `https://www.google.com/maps?cid=${maps.cid}`,
+    /** Google'ın yorum yazma penceresi */
+    reviewUrl: `https://search.google.com/local/writereview?placeid=${maps.placeId}`,
     directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${mapsName}, ${addressLine}`)}&destination_place_id=${maps.placeId}`,
   }
 }
 
-export const { addressLine, mapsUrl, directionsUrl } = placeOf({ ...business, mapsName: business.name })
+export const { addressLine, mapsUrl, reviewUrl, directionsUrl } = placeOf({ ...business, mapsName: business.name })
 export const mapsEmbedUrl = `${mapsUrl}&hl=tr&output=embed`
